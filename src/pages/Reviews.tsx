@@ -2,9 +2,7 @@ import React, { useState } from 'react';
 import { useRouter } from '../context/RouterContext';
 import {
   clientVideosData,
-  freelanceReviewsScreenshots,
-  croProofsData,
-  salesProofsData
+  freelanceReviewsScreenshots
 } from '../data/cloudinary_assets';
 import {
   Star,
@@ -184,54 +182,6 @@ export default function Reviews() {
               </div>
             </div>
           ))}
-        </div>
-      </section>
-
-      {/* 4. CRO PROOFS AND SALES DASHBOARDS */}
-      <section className="bg-slate-900 py-20 border-y border-white/5 text-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
-          <div className="space-y-3">
-            <span className="text-xs font-mono font-bold tracking-widest uppercase text-brand-accent bg-white/5 px-2.5 py-1 rounded-md border border-white/10">DIRECT CONVERSION EVIDENCE</span>
-            <h2 className="font-display font-extrabold text-3xl sm:text-4xl text-white">Shopify CRO & Sales Proof</h2>
-            <p className="text-sm text-slate-400 max-w-2xl leading-relaxed">
-              We don't just promise aesthetic designs; we deliver high-performing revenue machines. Check out verified client dashboard results showing 4.8%+ conversion rates and surging sale spikes.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            {salesProofsData.map((proof) => (
-              <div
-                key={proof.id}
-                onClick={() => setLightboxImg(proof.url)}
-                className="bg-slate-950 rounded-2xl overflow-hidden border border-white/10 hover:border-brand-primary/40 shadow-2xl hover:scale-[1.01] transition-all duration-300 cursor-pointer group"
-              >
-                <div className="relative aspect-[16/10] bg-slate-900 overflow-hidden">
-                  <img
-                    src={proof.url}
-                    alt={proof.title}
-                    referrerPolicy="no-referrer"
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-transparent to-transparent opacity-80" />
-                  <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
-                    <div className="p-3 rounded-full bg-brand-primary text-white shadow-xl">
-                      <Maximize2 className="w-5 h-5" />
-                    </div>
-                  </div>
-                </div>
-                <div className="p-6 text-left space-y-2 border-t border-white/5 bg-slate-950">
-                  <h3 className="font-display font-extrabold text-base text-white">{proof.title}</h3>
-                  <p className="text-xs text-slate-400 font-sans leading-relaxed">
-                    {proof.description}
-                  </p>
-                  <div className="flex items-center gap-2 pt-2 text-[10px] text-emerald-400 font-mono font-bold">
-                    <ShieldCheck className="w-4 h-4 text-emerald-400" />
-                    <span>Verified Shopify Client Dashboard Result</span>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
         </div>
       </section>
 

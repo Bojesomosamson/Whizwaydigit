@@ -43,6 +43,30 @@ export const founderImages = {
 
 export const cloudinaryPortfolioData: CloudinaryPortfolioItem[] = [
   {
+    id: 'cp-mock1',
+    url: 'https://res.cloudinary.com/h4ihjmt1/image/upload/v1786647408/MOCKUP_9_qszaa3.jpg',
+    title: 'FreshMills E-Commerce Store Architecture',
+    category: 'e-commerce'
+  },
+  {
+    id: 'cp-mock2',
+    url: 'https://res.cloudinary.com/h4ihjmt1/image/upload/v1786647408/MOCKUP_10_7_q4h81v.jpg',
+    title: 'dietollemode German Gifting Platform',
+    category: 'e-commerce'
+  },
+  {
+    id: 'cp-mock3',
+    url: 'https://res.cloudinary.com/h4ihjmt1/image/upload/v1786647094/Gemini_Generated_Image_403qtn403qtn403q_1_doolqa.png',
+    title: 'GRIPJOY Premium Storefront & Cart',
+    category: 'e-commerce'
+  },
+  {
+    id: 'cp-mock4',
+    url: 'https://res.cloudinary.com/h4ihjmt1/image/upload/v1786648020/Untitled_design_i6ed1s.png',
+    title: 'Mister Tee Custom Apparel Catalog',
+    category: 'custom-dev'
+  },
+  {
     id: 'cp1',
     url: 'https://res.cloudinary.com/h4ihjmt1/image/upload/v1784637250/packagefreeshop_store_oxttvs.jpg',
     title: 'Package Free Shop Store Redesign',

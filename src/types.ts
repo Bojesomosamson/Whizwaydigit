@@ -117,6 +117,9 @@ export type PageName =
   | 'home'
   | 'about'
   | 'services'
+  | 'website-development'
+  | 'optimization'
+  | 'automation'
   | 'portfolio'
   | 'case-studies'
   | 'reviews'
@@ -131,7 +134,6 @@ export type PageName =
   | 'refund-policy'
   | 'cookies-policy'
   | 'thank-you'
-  | 'client-portal'
   | '404';
 
 export interface RouterState {

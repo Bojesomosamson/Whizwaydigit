@@ -48,3 +48,46 @@
   background: radial-gradient(circle at center, var(--tw-gradient-stops));
 }
 
+/* Accessibility & Eye-Care Themes */
+html.theme-bw-contrast {
+  filter: grayscale(100%) contrast(140%);
+  background-color: #000000 !important;
+}
+
+html.theme-bw-contrast img,
+html.theme-bw-contrast video {
+  filter: grayscale(100%) contrast(115%);
+}
+
+html.theme-bw-contrast button,
+html.theme-bw-contrast a {
+  outline-offset: 2px;
+}
+
+html.theme-eye-care {
+  filter: sepia(30%) contrast(92%) brightness(96%);
+  background-color: #0f172a !important;
+}
+
+html.theme-dark-mode {
+  filter: invert(90%) hue-rotate(180deg);
+  background-color: #061128 !important;
+}
+
+html.theme-dark-mode img,
+html.theme-dark-mode video {
+  filter: invert(100%) hue-rotate(180deg);
+}
+
+@keyframes marqueeLeft {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(-50%); }
+}
+
+.animate-marquee-left {
+  display: flex;
+  width: max-content;
+  animation: marqueeLeft 30s linear infinite;
+}
+
+

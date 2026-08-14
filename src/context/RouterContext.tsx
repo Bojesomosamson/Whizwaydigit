@@ -21,8 +21,26 @@ export function parsePath(pathname: string): RouterState {
   if (cleanPath === '/services') {
     return { page: 'services' };
   }
+  if (cleanPath === '/services/website-development' || cleanPath === '/website-development' || cleanPath === '/services/web-development') {
+    return { page: 'website-development' };
+  }
+  if (cleanPath === '/services/optimization' || cleanPath === '/optimization') {
+    return { page: 'optimization' };
+  }
+  if (cleanPath === '/services/automation' || cleanPath === '/automation') {
+    return { page: 'automation' };
+  }
   if (cleanPath.startsWith('/services/')) {
     const slug = cleanPath.split('/services/')[1];
+    if (['ecommerce-website-development', 'custom-website-development', 'website-redesign-development', 'landing-page-development'].includes(slug)) {
+      return { page: 'website-development', serviceSlug: slug };
+    }
+    if (['conversion-rate-optimization', 'seo-search-optimization', 'speed-performance-optimization', 'ux-ui-optimization'].includes(slug)) {
+      return { page: 'optimization', serviceSlug: slug };
+    }
+    if (['ai-business-automation', 'ecommerce-automation', 'marketing-automation'].includes(slug)) {
+      return { page: 'automation', serviceSlug: slug };
+    }
     return { page: 'services', serviceSlug: slug };
   }
   if (cleanPath === '/portfolio') {
@@ -57,9 +75,6 @@ export function parsePath(pathname: string): RouterState {
   if (cleanPath === '/contact') {
     return { page: 'contact' };
   }
-  if (cleanPath === '/client-portal') {
-    return { page: 'client-portal' };
-  }
   if (cleanPath === '/book-a-call') {
     return { page: 'book-a-call' };
   }
@@ -89,7 +104,13 @@ export function formatStateToPath(state: RouterState): string {
     case 'about':
       return '/about';
     case 'services':
-      return state.serviceSlug ? `/services/${state.serviceSlug}` : '/services';
+      return '/services';
+    case 'website-development':
+      return state.serviceSlug ? `/services/website-development` : '/services/website-development';
+    case 'optimization':
+      return state.serviceSlug ? `/services/optimization` : '/services/optimization';
+    case 'automation':
+      return state.serviceSlug ? `/services/automation` : '/services/automation';
     case 'portfolio':
       return '/portfolio';
     case 'case-studies':
@@ -106,8 +127,6 @@ export function formatStateToPath(state: RouterState): string {
       return '/faq';
     case 'contact':
       return '/contact';
-    case 'client-portal':
-      return '/client-portal';
     case 'book-a-call':
       return '/book-a-call';
     case 'privacy-policy':
@@ -216,8 +235,6 @@ export const RouterProvider = ({ children }: { children: ReactNode }) => {
       title = 'Frequently Asked Questions | WhizwayDigit Support';
     } else if (state.page === 'contact') {
       title = 'Start Your Project | Contact WhizwayDigit';
-    } else if (state.page === 'client-portal') {
-      title = 'Secure Client Workspace Portal | WhizwayDigit';
     } else if (state.page === 'book-a-call') {
       title = 'Book a Free Consultation Call | WhizwayDigit';
     } else if (state.page === 'privacy-policy') {

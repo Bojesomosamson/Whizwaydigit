@@ -5,6 +5,7 @@
 
 import React from 'react';
 import { RouterProvider, useRouter } from './context/RouterContext';
+import { ThemeProvider } from './context/ThemeContext';
 import Header from './components/Header';
 import Footer from './components/Footer';
 import WhatsAppButton from './components/WhatsAppButton';
@@ -15,6 +16,9 @@ import CustomCursor from './components/CustomCursor';
 import Home from './pages/Home';
 import About from './pages/About';
 import Services from './pages/Services';
+import WebsiteDevelopment from './pages/WebsiteDevelopment';
+import Optimization from './pages/Optimization';
+import Automation from './pages/Automation';
 import Portfolio from './pages/Portfolio';
 import CaseStudies from './pages/CaseStudies';
 import Reviews from './pages/Reviews';
@@ -26,7 +30,6 @@ import Contact from './pages/Contact';
 import BookACall from './pages/BookACall';
 import Legal from './pages/Legal';
 import ThankYou from './pages/ThankYou';
-import ClientPortal from './pages/ClientPortal';
 import NotFound from './pages/NotFound';
 
 function AppContent() {
@@ -40,6 +43,12 @@ function AppContent() {
         return <About />;
       case 'services':
         return <Services />;
+      case 'website-development':
+        return <WebsiteDevelopment />;
+      case 'optimization':
+        return <Optimization />;
+      case 'automation':
+        return <Automation />;
       case 'portfolio':
         return <Portfolio />;
       case 'case-studies':
@@ -56,8 +65,6 @@ function AppContent() {
         return <FAQ />;
       case 'contact':
         return <Contact />;
-      case 'client-portal':
-        return <ClientPortal />;
       case 'book-a-call':
         return <BookACall />;
       case 'privacy-policy':
@@ -100,9 +107,10 @@ function AppContent() {
 
 export default function App() {
   return (
-    <RouterProvider>
-      <AppContent />
-    </RouterProvider>
+    <ThemeProvider>
+      <RouterProvider>
+        <AppContent />
+      </RouterProvider>
+    </ThemeProvider>
   );
 }
-

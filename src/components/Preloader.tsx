@@ -40,26 +40,14 @@ export default function Preloader() {
       }`}
     >
       <div className="flex flex-col items-center text-center space-y-6 max-w-sm mx-auto">
-        {/* Pulsing Logo Container */}
-        <div className="relative">
-          <div className="absolute -inset-4 rounded-full bg-brand-primary/20 blur-xl animate-pulse" />
-          <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl bg-slate-900 border border-white/10 p-3 shadow-2xl flex items-center justify-center relative z-10">
-            <img
-              src="https://res.cloudinary.com/h4ihjmt1/image/upload/v1784822212/my_logo-removebg-preview_mj5zdb.png"
-              alt="WhizwayDigit Logo"
-              className="w-full h-full object-contain drop-shadow-md animate-pulse"
-            />
-          </div>
-        </div>
-
-        {/* Brand Name & Tagline */}
-        <div className="space-y-1.5">
-          <h1 className="font-display font-black text-2xl sm:text-3xl tracking-tight text-white">
-            Whizway<span className="text-brand-primary">Digit</span>
-          </h1>
-          <p className="font-mono text-[10px] tracking-widest text-slate-400 uppercase font-bold">
-            HIGH-CONVERTING DIGITAL ARCHITECTURE
-          </p>
+        {/* Clean Typography Branding */}
+        <div className="flex flex-col items-center select-none py-2">
+          <span className="font-display font-black text-3xl sm:text-4xl text-white tracking-tight leading-none animate-pulse">
+            WhizwayDigit
+          </span>
+          <span className="font-mono text-[10px] sm:text-[11px] text-cyan-400 font-extrabold tracking-[0.25em] uppercase leading-none mt-2">
+            BY SAMSON B
+          </span>
         </div>
 
         {/* Loading Progress Line */}

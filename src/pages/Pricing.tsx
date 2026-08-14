@@ -1,416 +1,473 @@
 import React, { useState } from 'react';
 import { useRouter } from '../context/RouterContext';
-import { resourcesData } from '../data/blog';
 import { 
   Sparkles, 
   ArrowRight, 
-  ShieldCheck, 
+  CheckCircle2, 
   HelpCircle, 
-  Landmark, 
-  Wallet, 
-  Download, 
-  Mail, 
-  Shield, 
-  X, 
-  CheckCircle2 
+  ChevronDown, 
+  Calculator, 
+  Calendar, 
+  Check, 
+  ShieldCheck,
+  Zap,
+  Globe,
+  Layers,
+  PhoneCall
 } from 'lucide-react';
 
 export default function Pricing() {
   const { navigate } = useRouter();
 
-  // Selected resource for email verification modal
-  const [selectedResource, setSelectedResource] = useState<string | null>(null);
-  const [email, setEmail] = useState('');
-  const [downloadSuccess, setDownloadSuccess] = useState(false);
-  const [downloading, setDownloading] = useState(false);
+  // Selected tier for interactive project estimator
+  const [selectedBaseTier, setSelectedBaseTier] = useState<'starter' | 'growth' | 'custom'>('growth');
+  
+  // Selected add-ons for interactive project estimator
+  const [selectedAddons, setSelectedAddons] = useState<string[]>(['speed']);
 
-  const tiers = [
+  // FAQ open accordion state
+  const [openFaq, setOpenFaq] = useState<number | null>(0);
+
+  const baseTierPrices = {
+    starter: 699,
+    growth: 1999,
+    custom: 0 // Indicates custom quotation
+  };
+
+  const addonsList = [
+    { id: 'maintenance', name: 'Monthly Care & Maintenance Plan', price: 149, unit: '/mo', desc: 'Plugin updates, daily backups, uptime checks & priority support.' },
+    { id: 'copywriting', name: 'Conversion Copywriting', price: 450, unit: 'one-time', desc: 'Persuasive headlines, product copy & call-to-actions.' },
+    { id: 'branding', name: 'Logo & Brand Visual Refresh', price: 350, unit: 'one-time', desc: 'Color palettes, font pairings, logo vector files & style guide.' },
+    { id: 'revision', name: 'Extra Design Revision Round', price: 200, unit: 'one-time', desc: 'Additional structured feedback round for design refinement.' },
+    { id: 'speed', name: 'Speed & Core Web Vitals Guarantee', price: 290, unit: 'one-time', desc: 'Sub-400ms loading speed and 95+ Mobile Lighthouse score.' },
+  ];
+
+  const toggleAddon = (id: string) => {
+    if (selectedAddons.includes(id)) {
+      setSelectedAddons(selectedAddons.filter((item) => item !== id));
+    } else {
+      setSelectedAddons([...selectedAddons, id]);
+    }
+  };
+
+  // Calculate estimated total
+  const baseCost = baseTierPrices[selectedBaseTier];
+  const addonsCost = selectedAddons.reduce((sum, addonId) => {
+    const item = addonsList.find((a) => a.id === addonId);
+    return sum + (item ? item.price : 0);
+  }, 0);
+
+  const totalEstimate = baseCost + addonsCost;
+
+  const faqs = [
     {
-      title: 'Conversion Campaign',
-      tagline: 'Perfect for specific landing campaigns or focused funnels.',
-      features: [
-        '100% Custom visual layout',
-        'Persuasive conversion copywriting',
-        'Sub-second mobile PageSpeed',
-        'Conditional CRM lead forms',
-        'Meta/Google tracking integration',
-        'Interactive receipt board setup'
-      ],
-      ctaText: 'Request a Quote'
+      q: 'Do you charge any hidden fees or extra monthly charges?',
+      a: 'Zero hidden fees. All quotes provided by Samson B (WhizwayDigit) are fixed and upfront. The amount agreed upon during consultation is the exact total you pay.'
     },
     {
-      title: 'Premium E-Commerce',
-      tagline: 'Bespoke Shopify Liquid or WooCommerce open-source code.',
-      features: [
-        'Bespoke visual collections',
-        'Instant sliding cart drawers',
-        'Custom product variation grids',
-        'Tax & regional shipping logic',
-        'CRM/Inventory API synchronization',
-        'Interactive variant previews'
-      ],
-      ctaText: 'Contact for Pricing',
-      popular: true
+      q: 'How does payment work?',
+      a: 'We typically split projects into 2 milestones: a 50% deposit to initiate design and architectural strategy, and the final 50% balance upon successful review and live launch walkthrough.'
     },
     {
-      title: 'Enterprise Custom App',
-      tagline: 'Tailor-coded React/Next.js portals for massive scale.',
-      features: [
-        'Modular React component systems',
-        'Dynamic secure routing schemas',
-        'Advanced bento-grid dashboards',
-        'Hardened server safety protocols',
-        'Offsite cloud database syncs',
-        'Interactive SVG telemetry graphs'
-      ],
-      ctaText: 'Get Custom Pricing'
+      q: 'What platform will my website be built on?',
+      a: 'We build on WordPress/Elementor, Shopify Liquid, Squarespace, or custom React/Next.js code depending on your business goals and technical requirements.'
+    },
+    {
+      q: 'How long does a website build take?',
+      a: 'Starter Sites take 5–7 business days, Growth Sites take 10–14 business days, and Custom Enterprise projects take 2–4 weeks.'
+    },
+    {
+      q: 'Do you provide training after launch?',
+      a: 'Yes! Every project includes a personalized video walkthrough recording showing you and your team how to update content, products, and manage inquiries easily.'
     }
   ];
 
-  const handlePricingClick = () => {
-    navigate('/contact');
-  };
-
-  const handleResourceClick = (slug: string) => {
-    setSelectedResource(slug);
-    setEmail('');
-    setDownloadSuccess(false);
-    setDownloading(false);
-  };
-
-  const handleDownloadSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!email || !email.includes('@')) return;
-
-    setDownloading(true);
-    setTimeout(() => {
-      setDownloading(false);
-      setDownloadSuccess(true);
-      setTimeout(() => {
-        setSelectedResource(null);
-        setDownloadSuccess(false);
-      }, 3500);
-    }, 1800);
-  };
-
-  const activeItem = resourcesData.find((r) => r.slug === selectedResource);
-
   return (
-    <div className="space-y-24 py-16 animate-fade-in text-slate-800 text-left relative">
+    <div className="space-y-20 py-12 animate-fade-in text-slate-800 text-left relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       
-      {/* 1. HERO */}
-      <section className="relative overflow-hidden pt-12 pb-8 text-center">
-        <div className="absolute inset-0 bg-slate-50/50" />
-        <div className="absolute top-0 right-1/4 w-[300px] h-[300px] bg-brand-primary/5 rounded-full filter blur-[80px]" />
-
-        <div className="max-w-4xl mx-auto px-4 relative z-10 space-y-4">
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-brand-primary/10 border border-brand-primary/20 rounded-full text-xs font-semibold text-brand-primary">
-            INVESTMENT & BLUEPRINTS
-          </span>
-          <h1 className="font-display font-extrabold text-4xl sm:text-5xl text-brand-secondary tracking-tight">
-            Pricing & Resources
-          </h1>
-          <p className="text-slate-500 font-sans max-w-2xl mx-auto text-sm sm:text-base leading-relaxed">
-            See our custom scoping guidelines and download our high-performing design assets, optimization checklists, and development guidelines below.
-          </p>
-        </div>
+      {/* 1. HEADER SECTION */}
+      <section className="text-center max-w-3xl mx-auto space-y-4 pt-4">
+        <span className="inline-flex items-center gap-1.5 px-3.5 py-1 bg-brand-primary/10 border border-brand-primary/20 rounded-full text-xs font-mono font-extrabold text-brand-primary tracking-widest uppercase">
+          INVESTMENT & PACKAGES
+        </span>
+        <h1 className="font-display font-extrabold text-4xl sm:text-5xl text-brand-secondary tracking-tight">
+          Transparent Pricing.
+        </h1>
+        <p className="text-slate-500 font-sans text-sm sm:text-base leading-relaxed">
+          Every project with Samson B (WhizwayDigit) begins with a free consultation call to confirm scope and goals. Zero hidden fees, no unexpected upsells — just clear deliverables and fixed investment options.
+        </p>
       </section>
 
-      {/* 2. PRICELESS TIERS GRID */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
-        <div>
-          <h2 className="font-display font-extrabold text-2xl text-brand-secondary text-center">Tailor-Formulated Scopes</h2>
-          <p className="text-xs text-slate-500 text-center font-sans mt-1">We draft pricing quotes exclusively to match your custom API syncing, catalog depth, and load-speed goals.</p>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          {tiers.map((tier, idx) => (
-            <div
-              key={idx}
-              className={`bg-white rounded-2xl border p-8 flex flex-col justify-between space-y-6 shadow-sm transition-all duration-300 relative ${
-                tier.popular
-                  ? 'border-brand-primary ring-2 ring-brand-primary/20 shadow-xl scale-[1.02]'
-                  : 'border-slate-100'
-              }`}
-            >
-              {tier.popular && (
-                <span className="absolute -top-3 left-1/2 -translate-x-1/2 px-3 py-1 bg-brand-primary text-white text-[9px] font-mono tracking-widest font-bold uppercase rounded-full shadow-md">
-                  MOST REQUESTED
-                </span>
-              )}
-
-              <div className="space-y-4">
-                <h3 className="font-display font-extrabold text-xl text-brand-secondary">{tier.title}</h3>
-                <p className="text-[11px] text-slate-500 font-sans leading-relaxed">{tier.tagline}</p>
-                
-                <div className="py-4 border-y border-slate-50">
-                  <span className="block text-[10px] text-slate-400 uppercase tracking-wider font-mono">COST SPECIFICATION</span>
-                  <span className="font-display font-extrabold text-2xl text-brand-secondary">Request Quote</span>
-                </div>
-
-                <ul className="space-y-3 pt-2">
-                  {tier.features.map((feat, fIdx) => (
-                    <li key={fIdx} className="flex items-start gap-2.5 text-xs text-slate-600 font-sans">
-                      <ShieldCheck className="w-4 h-4 text-emerald-500 mt-0.5 shrink-0" />
-                      <span>{feat}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              <button
-                onClick={handlePricingClick}
-                className={`w-full py-3 rounded-xl font-bold text-xs flex items-center justify-center gap-1.5 transition-all duration-300 cursor-pointer ${
-                  tier.popular
-                    ? 'bg-gradient-to-r from-brand-primary to-brand-accent text-white shadow-[0_0_15px_rgba(13,110,253,0.35)]'
-                    : 'bg-slate-900 hover:bg-slate-800 text-white'
-                }`}
-              >
-                {tier.ctaText}
-                <ArrowRight className="w-3.5 h-3.5" />
-              </button>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* 3. FREE RESOURCES DOWNLOAD BAR */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8 border-t border-slate-100 pt-16">
-        <div className="text-center space-y-2 max-w-xl mx-auto">
-          <h2 className="font-display font-extrabold text-2xl text-brand-secondary">
-            Free Checklists, Templates & Guides
-          </h2>
-          <p className="text-xs text-slate-500 font-sans">
-            Download our curated audits and Figma wireframes to speed up load times, secure optimization wins, and boost order values.
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          {resourcesData.map((res) => (
-            <div
-              key={res.slug}
-              className="bg-white p-6 rounded-2xl border border-slate-100 shadow-sm flex flex-col justify-between space-y-5 hover:shadow-md transition-all duration-300"
-            >
-              <div className="space-y-3">
-                <div className="flex items-center justify-between">
-                  <span className="text-[9px] font-mono tracking-widest uppercase text-brand-primary font-bold">{res.category}</span>
-                  <span className="text-[10px] text-slate-400 font-mono">{res.fileSize}</span>
-                </div>
-                
-                <h3 className="font-display font-bold text-base text-brand-secondary leading-snug">{res.title}</h3>
-                <p className="text-xs text-slate-500 leading-relaxed font-sans">{res.description}</p>
-              </div>
-
-              <div className="pt-5 border-t border-slate-50 flex items-center justify-between">
-                <span className="text-[10px] text-slate-400 font-mono">{res.downloadCount} Downloads</span>
-                
-                <button
-                  onClick={() => handleResourceClick(res.slug)}
-                  className="px-4 py-2 bg-slate-900 hover:bg-brand-primary text-white text-xs font-bold rounded-lg flex items-center gap-1.5 transition-colors cursor-pointer"
-                >
-                  <Download className="w-3.5 h-3.5" />
-                  Download Free
-                </button>
-              </div>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* 4. PAYMENT COMPLIANCE BLOCK */}
-      <section className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 border-t border-slate-100 pt-16">
-        <div className="bg-slate-950 text-white rounded-2xl p-8 sm:p-12 relative overflow-hidden border border-white/5 shadow-2xl space-y-6">
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_left_bottom,#2563EB,transparent_55%)] opacity-30" />
-          
-          <div className="relative z-10 space-y-4">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-white/5 border border-white/10 rounded-full text-[10px] font-mono tracking-widest uppercase text-brand-primary font-bold">
-              PAYMENT INFORMATION
-            </span>
-            <h2 className="font-display font-extrabold text-2xl sm:text-3xl tracking-tight leading-snug pb-2 border-b border-white/10">
-              Payment Information & Protocol
-            </h2>
-            
-            <div className="space-y-4 font-sans text-xs sm:text-sm text-slate-300 leading-relaxed">
-              <p>
-                Every project is unique. We provide clear deliverables and custom estimates based on your parameters. After approval, payment settles through secure global tunnels:
+      {/* 2. THREE MAIN PRICING CARDS */}
+      <section className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-stretch">
+        
+        {/* Tier 1: Starter Site */}
+        <div className="bg-white rounded-3xl border border-slate-200 p-8 flex flex-col justify-between shadow-sm hover:shadow-xl transition-all duration-300 relative">
+          <div className="space-y-6">
+            <div>
+              <span className="text-xs font-bold text-slate-400 uppercase font-mono tracking-wider">ENTRY TIER</span>
+              <h3 className="font-display font-extrabold text-2xl text-brand-secondary mt-1">Starter Site</h3>
+              <p className="text-xs text-slate-500 mt-2 leading-relaxed">
+                Perfect for single-page sites or small brochure websites on Squarespace or WordPress.
               </p>
-              
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
-                <div className="p-4 rounded-xl bg-white/5 border border-white/10 space-y-2 flex items-start gap-3">
-                  <span className="p-2 bg-brand-primary/15 rounded-lg text-brand-primary shrink-0">
-                    <Landmark className="w-5 h-5" />
-                  </span>
-                  <div>
-                    <h4 className="font-display font-bold text-sm text-white">Bank Transfer</h4>
-                    <p className="text-[11px] text-slate-400">Direct international wire & bank transfers accepted.</p>
-                  </div>
-                </div>
+            </div>
 
-                <div className="p-4 rounded-xl bg-white/5 border border-white/10 space-y-2 flex items-start gap-3">
-                  <span className="p-2 bg-brand-primary/15 rounded-lg text-brand-primary shrink-0">
-                    <Wallet className="w-5 h-5" />
-                  </span>
-                  <div>
-                    <h4 className="font-display font-bold text-sm text-white">Cryptocurrency</h4>
-                    <p className="text-[11px] text-slate-400">Instant global settlements using secure stablecoins: USDT, BTC, ETH.</p>
-                  </div>
-                </div>
+            <div className="py-4 border-y border-slate-100 flex items-baseline gap-2">
+              <span className="font-display font-extrabold text-4xl text-brand-secondary">$699</span>
+              <span className="text-xs font-mono font-bold text-slate-400">/ FIXED TOTAL</span>
+            </div>
 
-                <div className="p-4 rounded-xl bg-white/5 border border-white/10 space-y-2 flex items-start gap-3">
-                  <span className="p-2 bg-emerald-500/15 rounded-lg text-emerald-400 shrink-0">
-                    <ShieldCheck className="w-5 h-5" />
-                  </span>
-                  <div>
-                    <h4 className="font-display font-bold text-sm text-white">Freelance Platforms</h4>
-                    <p className="text-[11px] text-slate-400">Order via Fiverr or Upwork with 100% platform escrow protection.</p>
-                    <div className="flex items-center gap-2 pt-2">
-                      <a
-                        href="https://www.fiverr.com/whizwaydigit0?public_mode=true"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-[10px] font-bold text-emerald-400 hover:underline"
-                      >
-                        Fiverr Order ↗
-                      </a>
-                      <span className="text-slate-600">•</span>
-                      <a
-                        href="https://www.upwork.com/freelancers/~014763bef730442a8f?mp_source=share"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-[10px] font-bold text-emerald-400 hover:underline"
-                      >
-                        Upwork Hire ↗
-                      </a>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <p className="text-[11px] text-slate-400 italic pt-2">
-                Payment instructions will be provided after consultation.
-              </p>
+            <div className="space-y-3">
+              <span className="text-[11px] font-bold text-slate-900 uppercase tracking-wider block font-mono">WHAT'S INCLUDED:</span>
+              <ul className="space-y-2.5 text-xs text-slate-600">
+                {[
+                  'Up to 5 custom pages',
+                  'Mobile-responsive design system',
+                  'Basic on-page SEO & meta tags',
+                  'Contact form & booking link integration',
+                  '1 round of design revisions',
+                  'Launch support & platform walkthrough'
+                ].map((item, i) => (
+                  <li key={i} className="flex items-start gap-2.5">
+                    <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0 mt-0.5" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
             </div>
           </div>
 
-          <div className="relative z-10 pt-4 border-t border-white/5">
+          <div className="pt-8 mt-6 border-t border-slate-100">
             <button
-              onClick={handlePricingClick}
-              className="px-6 py-3.5 bg-gradient-to-r from-brand-primary to-brand-accent text-white font-bold text-xs rounded-xl hover:scale-105 transition-transform duration-200 cursor-pointer"
+              onClick={() => navigate('/contact')}
+              className="w-full py-3.5 bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs rounded-xl flex items-center justify-center gap-2 transition-all cursor-pointer shadow-md"
             >
-              Request Payment Details
+              <span>Get Started</span>
+              <ArrowRight className="w-4 h-4" />
             </button>
           </div>
         </div>
+
+        {/* Tier 2: Growth Site (POPULAR CHOICE) */}
+        <div className="bg-slate-900 text-white rounded-3xl border-2 border-brand-primary p-8 flex flex-col justify-between shadow-2xl relative scale-[1.02] z-10">
+          
+          <div className="absolute -top-4 left-1/2 -translate-x-1/2 px-4 py-1 bg-gradient-to-r from-brand-primary to-brand-accent text-white text-[10px] font-mono font-extrabold uppercase tracking-widest rounded-full shadow-lg flex items-center gap-1.5">
+            <Sparkles className="w-3 h-3 text-amber-300 fill-amber-300" />
+            <span>MOST POPULAR CHOICE</span>
+          </div>
+
+          <div className="space-y-6 pt-2">
+            <div>
+              <span className="text-xs font-bold text-cyan-400 uppercase font-mono tracking-wider">FULL STORE / BUSINESS</span>
+              <h3 className="font-display font-extrabold text-2xl text-white mt-1">Growth Site</h3>
+              <p className="text-xs text-slate-300 mt-2 leading-relaxed">
+                Full custom WordPress/Elementor or Shopify build for established brands seeking maximum conversions.
+              </p>
+            </div>
+
+            <div className="py-4 border-y border-white/10 flex items-baseline gap-2">
+              <span className="font-display font-extrabold text-4xl text-white">$1,999</span>
+              <span className="text-xs font-mono font-bold text-cyan-300">/ FIXED TOTAL</span>
+            </div>
+
+            <div className="space-y-3">
+              <span className="text-[11px] font-bold text-cyan-400 uppercase tracking-wider block font-mono">WHAT'S INCLUDED:</span>
+              <ul className="space-y-2.5 text-xs text-slate-200">
+                {[
+                  'Up to 10 bespoke custom pages',
+                  '100% custom design (zero template feel)',
+                  'Advanced PageSpeed & Core Web Vitals tuning',
+                  'Lead capture forms & CRM integrations',
+                  '2 rounds of design revisions',
+                  '30-day post-launch care & guarantee',
+                  'Video training library for your team'
+                ].map((item, i) => (
+                  <li key={i} className="flex items-start gap-2.5">
+                    <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+
+          <div className="pt-8 mt-6 border-t border-white/10">
+            <button
+              onClick={() => navigate('/contact')}
+              className="w-full py-3.5 bg-gradient-to-r from-brand-primary to-brand-accent hover:opacity-95 text-white font-extrabold text-xs rounded-xl flex items-center justify-center gap-2 transition-all cursor-pointer shadow-[0_0_25px_rgba(13,110,253,0.4)]"
+            >
+              <span>Get Started</span>
+              <ArrowRight className="w-4 h-4" />
+            </button>
+          </div>
+        </div>
+
+        {/* Tier 3: Custom / Enterprise */}
+        <div className="bg-white rounded-3xl border border-slate-200 p-8 flex flex-col justify-between shadow-sm hover:shadow-xl transition-all duration-300 relative">
+          <div className="space-y-6">
+            <div>
+              <span className="text-xs font-bold text-slate-400 uppercase font-mono tracking-wider">ENTERPRISE SCOPE</span>
+              <h3 className="font-display font-extrabold text-2xl text-brand-secondary mt-1">Custom / Enterprise</h3>
+              <p className="text-xs text-slate-500 mt-2 leading-relaxed">
+                For larger websites, e-commerce, multi-location clinics, or AI-to-live conversion projects.
+              </p>
+            </div>
+
+            <div className="py-4 border-y border-slate-100 flex items-baseline gap-2">
+              <span className="font-display font-extrabold text-3xl sm:text-4xl text-brand-secondary">Let's Talk</span>
+              <span className="text-xs font-mono font-bold text-slate-400">/ CUSTOM QUOTE</span>
+            </div>
+
+            <div className="space-y-3">
+              <span className="text-[11px] font-bold text-slate-900 uppercase tracking-wider block font-mono">WHAT'S INCLUDED:</span>
+              <ul className="space-y-2.5 text-xs text-slate-600">
+                {[
+                  'Unlimited pages & complex directory structures',
+                  'Pixel-perfect Figma / AI design conversion',
+                  'Custom e-commerce & API integrations',
+                  'Priority turnaround & dedicated manager',
+                  'Ongoing care plan & SLA options',
+                  'Unlimited revision rounds during build phase'
+                ].map((item, i) => (
+                  <li key={i} className="flex items-start gap-2.5">
+                    <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0 mt-0.5" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+
+          <div className="pt-8 mt-6 border-t border-slate-100">
+            <button
+              onClick={() => navigate('/book-a-call')}
+              className="w-full py-3.5 bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs rounded-xl flex items-center justify-center gap-2 transition-all cursor-pointer shadow-md"
+            >
+              <span>Book a Call</span>
+              <ArrowRight className="w-4 h-4" />
+            </button>
+          </div>
+        </div>
+
       </section>
 
-      {/* 5. PRICING FAQS */}
-      <section className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-left space-y-6">
-        <div className="text-center space-y-2 max-w-xl mx-auto">
-          <h2 className="font-display font-extrabold text-2xl text-brand-secondary">
+      {/* 3. INTERACTIVE PROJECT ESTIMATOR */}
+      <section className="bg-slate-900 text-white rounded-3xl p-8 sm:p-12 border border-white/10 shadow-2xl space-y-8 relative overflow-hidden">
+        <div className="absolute top-0 right-0 w-96 h-96 bg-brand-primary/10 rounded-full filter blur-[100px] pointer-events-none" />
+
+        <div className="space-y-2 max-w-2xl">
+          <div className="inline-flex items-center gap-2 text-cyan-400 text-xs font-mono font-bold uppercase tracking-widest">
+            <Calculator className="w-4 h-4" />
+            <span>INTERACTIVE ESTIMATOR</span>
+          </div>
+          <h2 className="font-display font-extrabold text-2xl sm:text-3xl text-white">
+            Calculate Your Custom Project Investment
+          </h2>
+          <p className="text-xs sm:text-sm text-slate-300 leading-relaxed font-sans">
+            Select your base platform requirement and toggle optional add-ons to see a clear, instant price estimate before booking a call.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          
+          {/* Left Controls: Select Tier & Add-ons */}
+          <div className="lg:col-span-7 space-y-6">
+            
+            {/* Step 1: Base Tier */}
+            <div className="space-y-3">
+              <label className="text-xs font-bold text-slate-300 font-mono uppercase tracking-wider block">
+                STEP 1: SELECT YOUR BASE PACKAGE
+              </label>
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                {[
+                  { id: 'starter', name: 'Starter Site', price: '$699' },
+                  { id: 'growth', name: 'Growth Site', price: '$1,999' },
+                  { id: 'custom', name: 'Custom Enterprise', price: 'Let\'s Talk' }
+                ].map((tier) => (
+                  <button
+                    key={tier.id}
+                    onClick={() => setSelectedBaseTier(tier.id as any)}
+                    className={`p-4 rounded-2xl border text-left transition-all cursor-pointer flex flex-col justify-between gap-2 ${
+                      selectedBaseTier === tier.id
+                        ? 'bg-brand-primary/20 border-brand-primary text-white ring-2 ring-brand-primary/40'
+                        : 'bg-white/5 border-white/10 text-slate-300 hover:bg-white/10'
+                    }`}
+                  >
+                    <span className="text-xs font-bold font-display">{tier.name}</span>
+                    <span className="text-lg font-black font-display text-cyan-300">{tier.price}</span>
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            {/* Step 2: Add-ons */}
+            <div className="space-y-3 pt-2">
+              <label className="text-xs font-bold text-slate-300 font-mono uppercase tracking-wider block">
+                STEP 2: CHOOSE OPTIONAL ADD-ONS & EXTRAS
+              </label>
+              <div className="space-y-2.5">
+                {addonsList.map((addon) => {
+                  const isChecked = selectedAddons.includes(addon.id);
+                  return (
+                    <div
+                      key={addon.id}
+                      onClick={() => toggleAddon(addon.id)}
+                      className={`p-4 rounded-2xl border transition-all cursor-pointer flex items-center justify-between gap-4 ${
+                        isChecked
+                          ? 'bg-white/10 border-cyan-400/50 text-white'
+                          : 'bg-white/5 border-white/10 text-slate-400 hover:bg-white/8'
+                      }`}
+                    >
+                      <div className="flex items-center gap-3">
+                        <div className={`w-5 h-5 rounded-md border flex items-center justify-center shrink-0 transition-colors ${
+                          isChecked ? 'bg-cyan-500 border-cyan-500 text-slate-950' : 'border-white/20 bg-transparent'
+                        }`}>
+                          {isChecked && <Check className="w-3.5 h-3.5 stroke-[3]" />}
+                        </div>
+                        <div>
+                          <div className="text-xs font-bold text-white">{addon.name}</div>
+                          <div className="text-[10px] text-slate-400 font-sans mt-0.5">{addon.desc}</div>
+                        </div>
+                      </div>
+                      <div className="text-xs font-mono font-bold text-cyan-300 shrink-0">
+                        +${addon.price} <span className="text-[10px] text-slate-400">{addon.unit}</span>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+
+          </div>
+
+          {/* Right Live Estimate Summary Box */}
+          <div className="lg:col-span-5 bg-slate-950 border border-white/15 rounded-3xl p-6 sm:p-8 space-y-6 shadow-2xl relative">
+            <div className="space-y-1">
+              <span className="text-[10px] font-mono text-cyan-400 font-bold uppercase tracking-widest">SUMMARY BREAKDOWN</span>
+              <h3 className="font-display font-bold text-lg text-white">Estimated Investment</h3>
+            </div>
+
+            <div className="space-y-3 py-4 border-y border-white/10 text-xs">
+              <div className="flex items-center justify-between text-slate-300">
+                <span>Base Tier: <strong className="text-white capitalize">{selectedBaseTier} Site</strong></span>
+                <span className="font-mono font-bold text-white">
+                  {selectedBaseTier === 'custom' ? 'Custom Quote' : `$${baseCost}`}
+                </span>
+              </div>
+
+              {selectedAddons.length > 0 && (
+                <div className="space-y-1.5 pt-2 border-t border-white/5">
+                  <span className="text-[10px] text-slate-400 font-mono uppercase block">Selected Extras ({selectedAddons.length}):</span>
+                  {selectedAddons.map((id) => {
+                    const item = addonsList.find((a) => a.id === id);
+                    if (!item) return null;
+                    return (
+                      <div key={id} className="flex items-center justify-between text-[11px] text-slate-400">
+                        <span>• {item.name}</span>
+                        <span className="font-mono font-semibold text-slate-300">+${item.price}</span>
+                      </div>
+                    );
+                  })}
+                </div>
+              )}
+            </div>
+
+            <div className="space-y-2">
+              <div className="flex items-baseline justify-between">
+                <span className="text-xs font-mono font-bold text-slate-400 uppercase">ESTIMATED TOTAL</span>
+                <span className="font-display font-extrabold text-3xl text-cyan-300">
+                  {selectedBaseTier === 'custom' ? 'Custom Quote' : `$${totalEstimate}`}
+                </span>
+              </div>
+              <p className="text-[10px] text-slate-400 leading-relaxed italic">
+                *Final scope confirmed after a quick 15-minute consultation call with Samson B.
+              </p>
+            </div>
+
+            <button
+              onClick={() => navigate('/contact')}
+              className="w-full py-4 bg-gradient-to-r from-brand-primary to-brand-accent hover:opacity-95 text-white font-extrabold text-xs rounded-xl flex items-center justify-center gap-2 transition-all cursor-pointer shadow-lg"
+            >
+              <span>Book Call For This Estimate</span>
+              <ArrowRight className="w-4 h-4" />
+            </button>
+          </div>
+
+        </div>
+      </section>
+
+      {/* 4. FREQUENTLY ASKED QUESTIONS */}
+      <section className="space-y-8 max-w-4xl mx-auto">
+        <div className="text-center space-y-2">
+          <h2 className="font-display font-extrabold text-2xl sm:text-3xl text-brand-secondary">
             Pricing FAQs
           </h2>
-          <p className="text-xs text-slate-500 font-sans">
-            Clear guidelines surrounding our bespoke scoping frameworks.
+          <p className="text-xs sm:text-sm text-slate-500 font-sans">
+            Have questions about pricing, payment milestones, or timelines? Here are clear answers.
           </p>
         </div>
 
-        <div className="space-y-4">
-          {[
-            { q: 'Why do you avoid displaying standardized pricing cards?', a: 'Standard packages assume all businesses require identical solutions. In reality, a custom Shopify Liquids theme requires different engineering pathways than an enterprise React portal. Custom quotes guarantee your budget only goes toward features you actually need.' },
-            { q: 'Are there any hidden platform fees or markups?', a: 'None. We manage all visual assets, styling, and coding natively. The quote we agree upon during scoping is the complete, static figure for the milestone.' },
-            { q: 'How long are custom quotations valid?', a: 'Due to our scheduling pipeline, custom quotes and timeline proposals are valid for 14 calendar days from delivery.' }
-          ].map((faq, index) => (
-            <div
-              key={index}
-              className="bg-white border border-slate-100 rounded-xl p-5 space-y-2 shadow-sm"
-            >
-              <h4 className="font-display font-bold text-sm text-brand-secondary flex items-start gap-2">
-                <HelpCircle className="w-4 h-4 text-brand-primary mt-0.5 shrink-0" />
-                <span>{faq.q}</span>
-              </h4>
-              <p className="text-xs text-slate-500 leading-relaxed font-sans pl-6">{faq.a}</p>
-            </div>
-          ))}
+        <div className="space-y-3">
+          {faqs.map((faq, index) => {
+            const isOpen = openFaq === index;
+            return (
+              <div
+                key={index}
+                className="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-xs transition-all"
+              >
+                <button
+                  onClick={() => setOpenFaq(isOpen ? null : index)}
+                  className="w-full px-6 py-4 text-left flex items-center justify-between gap-4 cursor-pointer hover:bg-slate-50 transition-colors"
+                >
+                  <span className="font-display font-bold text-sm text-brand-secondary">{faq.q}</span>
+                  <ChevronDown className={`w-4 h-4 text-slate-400 shrink-0 transition-transform duration-300 ${isOpen ? 'rotate-180' : ''}`} />
+                </button>
+                {isOpen && (
+                  <div className="px-6 pb-5 text-xs text-slate-500 leading-relaxed border-t border-slate-100 pt-3 animate-fade-in">
+                    {faq.a}
+                  </div>
+                )}
+              </div>
+            );
+          })}
         </div>
       </section>
 
-      {/* EMAIL CAPTURE MODAL OVERLAY */}
-      {selectedResource && activeItem && (
-        <div className="fixed inset-0 z-50 bg-brand-dark/60 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-white border border-slate-100 rounded-2xl max-w-md w-full shadow-2xl relative overflow-hidden p-6 sm:p-8 animate-scale-up">
-            
-            <button
-              onClick={() => setSelectedResource(null)}
-              className="absolute right-4 top-4 p-1 rounded-lg text-slate-400 hover:bg-slate-100 transition-colors"
-              aria-label="Close download window"
-            >
-              <X className="w-5 h-5" />
-            </button>
-
-            {downloadSuccess ? (
-              <div className="py-6 text-center space-y-4 animate-fade-in">
-                <CheckCircle2 className="w-12 h-12 text-emerald-500 mx-auto animate-bounce" />
-                <div className="space-y-1">
-                  <h3 className="font-display font-extrabold text-lg text-brand-secondary">Download Started!</h3>
-                  <p className="text-xs text-slate-500 leading-relaxed font-sans px-4">
-                    The secure PDF resource, <span className="font-semibold text-brand-secondary">"{activeItem.title}"</span>, is fetching now. We have also forwarded a copy to your email inbox.
-                  </p>
-                </div>
-                <div className="w-full bg-slate-100 rounded-full h-1.5 overflow-hidden">
-                  <div className="bg-brand-primary h-1.5 rounded-full animate-progress" style={{ width: '100%' }} />
-                </div>
-              </div>
-            ) : (
-              <form onSubmit={handleDownloadSubmit} className="space-y-5">
-                <div className="space-y-2">
-                  <span className="text-[9px] font-mono tracking-widest uppercase text-brand-primary font-bold">SECURE RESOURCE ACCESS</span>
-                  <h3 className="font-display font-extrabold text-lg text-brand-secondary leading-tight">
-                    Submit Your Work Email to Start Download
-                  </h3>
-                  <p className="text-xs text-slate-500 leading-relaxed font-sans">
-                    Please provide your business email. We will instantly begin the direct download of <span className="font-semibold text-brand-secondary">"{activeItem.title}"</span>.
-                  </p>
-                </div>
-
-                <div className="space-y-3">
-                  <div className="relative">
-                    <input
-                      type="email"
-                      value={email}
-                      onChange={(e) => setEmail(e.target.value)}
-                      placeholder="Enter your corporate email"
-                      className="w-full bg-slate-50 border border-slate-100 rounded-lg px-3.5 py-3 text-xs text-brand-secondary focus:outline-none focus:border-brand-primary focus:ring-1 focus:ring-brand-primary transition-all duration-200"
-                      required
-                    />
-                    <Mail className="absolute right-3.5 top-3.5 w-4 h-4 text-slate-400" />
-                  </div>
-
-                  <button
-                    type="submit"
-                    disabled={downloading}
-                    className="w-full py-3 bg-slate-900 hover:bg-brand-primary disabled:bg-slate-300 text-white font-bold text-xs rounded-xl flex items-center justify-center gap-1.5 transition-all duration-200 cursor-pointer"
-                  >
-                    {downloading ? (
-                      <span>Preparing File Download...</span>
-                    ) : (
-                      <>
-                        <span>Verify Email & Start Download</span>
-                        <ArrowRight className="w-4 h-4" />
-                      </>
-                    )}
-                  </button>
-                </div>
-
-                <div className="flex items-center gap-2 text-[10px] text-slate-400 border-t border-slate-50 pt-4 font-mono">
-                  <Shield className="w-4 h-4 text-emerald-500" />
-                  <span>No visual spam. Absolute privacy compliance standard.</span>
-                </div>
-              </form>
-            )}
-
-          </div>
+      {/* 5. BOTTOM CTA BANNER (Matching video layout) */}
+      <section className="bg-brand-secondary text-white rounded-3xl p-8 sm:p-12 text-center space-y-6 relative overflow-hidden shadow-2xl border border-white/10">
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_bottom_left,#0D6EFD,transparent_50%)] opacity-30" />
+        
+        <div className="relative z-10 max-w-xl mx-auto space-y-3">
+          <span className="px-3 py-1 bg-white/10 text-cyan-300 text-[10px] font-mono font-bold tracking-widest uppercase rounded-full">
+            FREE CONSULTATION
+          </span>
+          <h3 className="font-display font-bold text-2xl sm:text-3xl text-white">
+            Not sure which plan fits? Let's figure it out together.
+          </h3>
+          <p className="text-xs sm:text-sm text-slate-300 font-sans leading-relaxed">
+            Schedule a free 15-minute strategy call with Samson B. We will review your goals, clarify your scope, and give you an exact price quote with no obligation.
+          </p>
         </div>
-      )}
+
+        <div className="relative z-10 flex flex-wrap items-center justify-center gap-4 pt-2">
+          <button
+            onClick={() => navigate('/book-a-call')}
+            className="px-6 py-3.5 bg-gradient-to-r from-brand-primary to-brand-accent text-white font-bold text-xs rounded-xl hover:scale-105 transition-transform duration-200 cursor-pointer flex items-center gap-2 shadow-lg"
+          >
+            <Calendar className="w-4 h-4" />
+            <span>Schedule Call on Calendly</span>
+            <ArrowRight className="w-4 h-4" />
+          </button>
+          
+          <button
+            onClick={() => navigate('/contact')}
+            className="px-6 py-3.5 bg-white/10 hover:bg-white/20 text-white font-bold text-xs rounded-xl transition-all cursor-pointer flex items-center gap-2 border border-white/15"
+          >
+            <PhoneCall className="w-4 h-4" />
+            <span>Fill Contact Form</span>
+          </button>
+        </div>
+      </section>
 
     </div>
   );

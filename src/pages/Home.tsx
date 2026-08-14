@@ -28,6 +28,8 @@ import {
   ChevronRight,
   Maximize2,
   Play,
+  ArrowUpRight,
+  ExternalLink,
   X,
   Volume2,
   VolumeX,
@@ -100,19 +102,19 @@ export default function Home() {
 
   const highlights = [
     {
-      title: 'Zero Bloat Builders',
-      desc: 'We strictly ban Elementor or heavy page plugins. Every block is crafted natively in React or Liquid for sub-second page loads.',
-      icon: <Zap className="w-5 h-5 text-amber-400" />
+      title: 'Lightning Fast Loading Speed',
+      desc: 'We build clean websites without slow plugins. Your pages open instantly so visitors stay on your site and buy.',
+      icon: <Zap className="w-5 h-5 text-amber-500" />
     },
     {
-      title: 'Awards',
-      desc: 'Elegant Inter & Poppins typography, generous negative space, and premium glassmorphic grids that establish immediate authority.',
-      icon: <Award className="w-5 h-5 text-blue-400" />
+      title: 'Modern & Professional Look',
+      desc: 'Beautiful layouts, clear typography, and easy navigation that make your brand look established and trustworthy right away.',
+      icon: <Award className="w-5 h-5 text-blue-500" />
     },
     {
-      title: 'Conversion-First Layouts',
-      desc: 'We design sticky mobile menus, sliding cart modules, and custom budget filters mapped directly around human purchase psychology.',
-      icon: <TrendingUp className="w-5 h-5 text-emerald-400" />
+      title: 'Built To Increase Your Sales',
+      desc: 'Every page is designed to guide visitors smoothly toward taking action, booking calls, and placing orders.',
+      icon: <TrendingUp className="w-5 h-5 text-emerald-500" />
     }
   ];
 
@@ -139,10 +141,26 @@ export default function Home() {
     <div className="space-y-24 pb-20 animate-fade-in">
       
       {/* 1. DARK PREMIUM HERO SECTION */}
-      <section className="relative bg-brand-dark pt-32 pb-24 overflow-hidden border-b border-white/5">
+      <section className="relative bg-brand-dark pt-16 sm:pt-20 pb-16 overflow-hidden border-b border-white/5">
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_30%,#0D6EFD,transparent_45%)] opacity-35" />
         <div className="absolute top-1/2 right-1/4 w-[400px] h-[400px] bg-brand-accent/15 rounded-full filter blur-[120px]" />
         
+        {/* Giant background scrolling text */}
+        <div className="absolute bottom-2 left-0 right-0 overflow-hidden pointer-events-none select-none z-0 opacity-10">
+          <div className="animate-marquee-left flex items-center gap-12 font-display font-extrabold text-[70px] sm:text-[100px] lg:text-[120px] uppercase leading-none whitespace-nowrap"
+            style={{ WebkitTextStroke: '1px rgba(255, 255, 255, 0.5)', color: 'transparent' }}
+          >
+            <span>WHIZWAYDIGIT</span>
+            <span>•</span>
+            <span>HIGH CONVERTING WEBSITES</span>
+            <span>•</span>
+            <span>WHIZWAYDIGIT</span>
+            <span>•</span>
+            <span>HIGH CONVERTING WEBSITES</span>
+            <span>•</span>
+          </div>
+        </div>
+
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
             
@@ -153,7 +171,7 @@ export default function Home() {
               </h1>
 
               <p className="text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl font-sans">
-                We build custom websites, Shopify stores, mobile apps, and digital solutions that attract more customers, generate qualified leads, and increase sales.
+                Hi, I'm Samson Bojesomo. I design and build fast, easy-to-use websites on WordPress, Shopify, and custom code that turn visitors into paying customers.
               </p>
 
               {/* CTAs */}
@@ -173,123 +191,63 @@ export default function Home() {
                 </button>
               </div>
 
-              {/* Partners Rail */}
-              <div className="pt-8 space-y-3">
-                <p className="text-[10px] uppercase tracking-widest text-slate-500 font-mono">
-                  TRUSTED TECHNOLOGY PARADIGMS
-                </p>
-                <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-slate-400 font-display font-medium text-xs">
-                  {partners.map((p, i) => (
-                    <span key={i} className="flex items-center gap-1">
-                      <CheckCircle className="w-3 h-3 text-brand-primary" />
-                      {p}
-                    </span>
-                  ))}
-                </div>
-              </div>
-
             </div>
 
-            {/* Right Column: Premium Visual Profile Display */}
+            {/* Right Column: Prominent Portrait Founder Display */}
             <div className="lg:col-span-5 relative flex flex-col items-center justify-center">
-              
-              {/* Giant background outline text */}
-              <div 
-                className="absolute -bottom-10 left-1/2 -translate-x-1/2 font-display font-extrabold text-[42px] sm:text-[70px] lg:text-[85px] select-none pointer-events-none uppercase leading-none opacity-10 tracking-wider transition-all duration-300 hover:opacity-15 whitespace-nowrap"
-                style={{ WebkitTextStroke: '1px rgba(255, 255, 255, 0.4)', color: 'transparent' }}
-              >
-                WhizwayDigit
-              </div>
 
               {/* Pulsing visual glow effect */}
-              <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[380px] h-[380px] bg-brand-primary/20 rounded-full filter blur-[90px] animate-[pulse_5s_infinite] pointer-events-none" />
+              <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[380px] h-[380px] bg-brand-primary/20 rounded-full filter blur-[90px] pointer-events-none" />
 
-              <div className="relative w-full max-w-sm">
+              {/* Full Portrait Founder Card */}
+              <div className="relative w-full max-w-md rounded-3xl overflow-hidden border border-white/20 bg-slate-900/90 shadow-2xl group">
                 
-                {/* Visual Glow Aura Card Boundary */}
-                <div className="absolute -inset-1.5 bg-gradient-to-tr from-brand-primary via-blue-500 to-brand-accent rounded-2xl opacity-40 blur-lg animate-[pulse_4s_infinite]" />
-                
-                {/* Clean, high-end design panel */}
-                <div className="relative glass-panel-dark border border-white/20 p-6 rounded-2xl space-y-6 text-left shadow-2xl bg-brand-dark/95 overflow-hidden group">
+                {/* Visual Portrait Container */}
+                <div className="relative w-full aspect-[4/5] sm:aspect-[3/4] overflow-hidden rounded-3xl bg-slate-950">
+                  <img
+                    src={founderImages.avatar2}
+                    alt="Samson Bojesomo - Founder & Lead Engineer @ WhizwayDigit"
+                    referrerPolicy="no-referrer"
+                    className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-700"
+                  />
                   
-                  {/* Glass gloss effect sweeping across */}
-                  <div className="absolute inset-0 bg-gradient-to-tr from-transparent via-white/5 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000 ease-in-out" />
-
-                  {/* Clean header window controls */}
-                  <div className="flex items-center justify-between pb-3 border-b border-white/10">
-                    <div className="flex gap-1.5">
-                      <span className="w-2.5 h-2.5 rounded-full bg-rose-500/80" />
-                      <span className="w-2.5 h-2.5 rounded-full bg-amber-500/80" />
-                      <span className="w-2.5 h-2.5 rounded-full bg-emerald-500/80" />
-                    </div>
-                    <span className="font-mono text-[10px] text-emerald-400 flex items-center gap-1 font-bold">
-                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                      ONLINE & AVAILABLE
-                    </span>
-                  </div>
-
-                  {/* Samson Bojesomo Profile Layout */}
-                  <div className="flex items-center gap-3.5 relative z-10">
-                    <div className="relative">
-                      <div className="w-16 h-16 rounded-full bg-gradient-to-tr from-brand-primary via-cyan-400 to-brand-accent flex items-center justify-center p-[2px] shadow-xl group-hover:scale-105 transition-transform duration-500 overflow-hidden">
-                        <img
-                          src={founderImages.avatar2}
-                          alt="Samson Bojesomo - Founder & Lead Engineer"
-                          referrerPolicy="no-referrer"
-                          className="w-full h-full object-cover rounded-full"
-                        />
-                      </div>
-                      <span className="absolute bottom-0 right-0 w-4 h-4 rounded-full bg-emerald-500 border-2 border-brand-dark flex items-center justify-center shadow-md" title="Active & Ready to Consult" />
+                  {/* Top Right Rating Badge */}
+                  <div className="absolute top-4 right-4 bg-slate-950/85 backdrop-blur-md border border-white/15 px-3.5 py-2 rounded-2xl shadow-xl flex items-center gap-2.5 z-10">
+                    <div className="w-7 h-7 rounded-lg bg-amber-500/20 border border-amber-500/40 flex items-center justify-center shrink-0">
+                      <Star className="w-4 h-4 text-amber-400 fill-amber-400" />
                     </div>
                     <div>
-                      <h3 className="font-display font-extrabold text-white text-base sm:text-lg leading-tight tracking-tight">
+                      <div className="text-xs font-black text-white leading-tight">5.0 / 5.0 Stars</div>
+                      <div className="text-[10px] font-mono text-cyan-300 font-bold">190+ Verified Projects</div>
+                    </div>
+                  </div>
+
+                  {/* Top Left Online Status */}
+                  <div className="absolute top-4 left-4 bg-slate-950/85 backdrop-blur-md border border-white/15 px-3 py-1.5 rounded-full flex items-center gap-2 z-10 shadow-lg">
+                    <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+                    <span className="text-[10px] font-mono font-bold text-emerald-300 uppercase tracking-wider">Online & Available</span>
+                  </div>
+
+                  {/* Bottom Overlay Founder Info Box */}
+                  <div className="absolute bottom-4 left-4 right-4 p-4 rounded-2xl bg-slate-950/90 backdrop-blur-md border border-white/20 shadow-2xl flex items-center justify-between z-10">
+                    <div>
+                      <h3 className="font-display font-black text-lg sm:text-xl text-white tracking-tight leading-tight">
                         Samson Bojesomo
                       </h3>
-                      <p className="text-[10px] text-brand-primary font-mono font-bold tracking-widest uppercase">FOUNDER & LEAD ENGINEER</p>
+                      <p className="text-xs font-mono font-bold text-cyan-400 mt-0.5">
+                        Founder & Web Architect @ WhizwayDigit
+                      </p>
                     </div>
+                    <button 
+                      onClick={() => navigate('/about')}
+                      className="w-10 h-10 rounded-xl bg-cyan-500/20 border border-cyan-500/40 hover:bg-cyan-500/40 text-cyan-300 flex items-center justify-center transition-all cursor-pointer shrink-0"
+                      title="View Founder Profile"
+                    >
+                      <ArrowRight className="w-4 h-4" />
+                    </button>
                   </div>
-
-                  <div className="space-y-4 font-sans relative z-10">
-                    <p className="text-xs text-slate-300 leading-relaxed font-medium">
-                      "We architect sub-second load times and high-converting checkouts designed to multiply your organic sales. Let's build your competitive moat."
-                    </p>
-                    
-                    <div className="grid grid-cols-2 gap-4 pt-4 border-t border-white/10">
-                      <div>
-                        <span className="block font-display font-black text-2xl text-white tracking-tight">190+</span>
-                        <span className="text-[9px] text-slate-400 uppercase tracking-widest font-mono font-bold">Projects Built</span>
-                      </div>
-                      <div>
-                        <span className="block font-display font-black text-2xl text-white tracking-tight">5.0★</span>
-                        <span className="text-[9px] text-slate-400 uppercase tracking-widest font-mono font-bold">Client Rating</span>
-                      </div>
-                    </div>
-                  </div>
-
-                  <button
-                    onClick={() => navigate('/book-a-call')}
-                    className="w-full relative z-10 py-3 bg-gradient-to-r from-brand-primary/20 to-brand-accent/20 border border-brand-primary/40 hover:border-brand-primary text-white font-semibold text-xs rounded-xl flex items-center justify-center gap-2 hover:bg-brand-primary/30 transition-all duration-300 cursor-pointer shadow-sm active:scale-98"
-                  >
-                    View Scheduling Calendar
-                    <ArrowRight className="w-3.5 h-3.5 text-brand-primary group-hover:translate-x-1 transition-transform" />
-                  </button>
                 </div>
 
-              </div>
-
-              {/* Trusted Brand indicators */}
-              <div className="w-full max-w-sm mt-6 flex flex-wrap items-center justify-center gap-x-3.5 gap-y-1.5 text-[10px] text-slate-500 font-mono tracking-widest font-bold uppercase">
-                <span>TRUSTED BY</span>
-                <span className="text-slate-700">•</span>
-                <span className="hover:text-white transition-colors">Keito</span>
-                <span className="text-slate-700">•</span>
-                <span className="hover:text-white transition-colors">Nordix</span>
-                <span className="text-slate-700">•</span>
-                <span className="hover:text-white transition-colors">Vellum</span>
-                <span className="text-slate-700">•</span>
-                <span className="hover:text-white transition-colors">Orbit</span>
-                <span className="text-slate-700">•</span>
-                <span className="hover:text-white transition-colors">Vasa</span>
               </div>
 
             </div>
@@ -342,50 +300,109 @@ export default function Home() {
       {/* 3. CORE SERVICES PREVIEW */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-12">
         <div className="space-y-3 max-w-3xl mx-auto">
+          <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-cyan-500/10 border border-cyan-500/20 rounded-full text-xs font-mono font-bold text-cyan-500 uppercase tracking-wider">
+            ✦ HIGH-IMPACT SPECIALTIES
+          </span>
           <h2 className="font-display font-extrabold text-3xl sm:text-4xl text-brand-secondary tracking-tight">
-            Our Elite Digital Focus
+            Our Core Digital Specialties
           </h2>
-          <p className="text-slate-500 font-sans">
-            Every screen we assemble is structured dynamically to speed up user action and establish institutional authority.
+          <p className="text-slate-500 font-sans text-sm sm:text-base">
+            Engineered from the ground up for sub-second load speeds, seamless mobile UX, and measurable conversion growth.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {servicesData.slice(0, 3).map((item) => (
-            <div
-              key={item.slug}
-              className="bg-white p-7 rounded-2xl shadow-xl border border-slate-200/80 flex flex-col justify-between text-left hover:shadow-2xl hover:border-brand-primary/40 hover:scale-[1.02] transition-all duration-300 group"
-            >
-              <div className="space-y-4">
-                <span className="w-12 h-12 rounded-xl bg-brand-primary/10 flex items-center justify-center text-brand-primary font-bold shadow-xs">
-                  {item.id === 's1' ? <Laptop className="w-6 h-6" /> : item.id === 's2' ? <Users className="w-6 h-6" /> : <Clock className="w-6 h-6" />}
-                </span>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 text-left">
+          {/* Card 1: Website Development */}
+          <div className="bg-white p-7 rounded-2xl shadow-xl border border-slate-200/80 flex flex-col justify-between hover:shadow-2xl hover:border-brand-primary/40 hover:scale-[1.02] transition-all duration-300 group">
+            <div className="space-y-4">
+              <span className="w-12 h-12 rounded-xl bg-cyan-500/10 flex items-center justify-center text-cyan-600 font-bold shadow-xs">
+                <Laptop className="w-6 h-6" />
+              </span>
+              <div className="space-y-1">
+                <span className="text-[11px] font-mono font-bold text-cyan-600 uppercase tracking-wider">Pillar 01</span>
                 <h3 className="font-display font-bold text-xl text-brand-secondary group-hover:text-brand-primary transition-colors">
-                  {item.name}
+                  Website Development
                 </h3>
-                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-sans">
-                  {item.briefDescription}
-                </p>
               </div>
-
-              <div className="pt-6 border-t border-slate-100 mt-6">
-                <button
-                  onClick={() => navigate(`/services/${item.slug}`)}
-                  className="text-xs text-brand-primary font-bold flex items-center gap-1.5 group/btn cursor-pointer"
-                >
-                  <span>Explore Features</span>
-                  <ArrowRight className="w-3.5 h-3.5 group-hover/btn:translate-x-1 transition-transform" />
-                </button>
-              </div>
+              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-sans">
+                Custom Shopify 2.0 storefronts, bespoke WordPress architectures, redesigns, and hyper-targeted landing pages built for frictionless checkout and speed.
+              </p>
             </div>
-          ))}
+
+            <div className="pt-6 border-t border-slate-100 mt-6">
+              <button
+                onClick={() => navigate('/services/website-development')}
+                className="text-xs text-cyan-600 hover:text-cyan-700 font-bold flex items-center gap-1.5 group/btn cursor-pointer"
+              >
+                <span>Explore 4 Web Dev Services</span>
+                <ArrowRight className="w-3.5 h-3.5 group-hover/btn:translate-x-1 transition-transform" />
+              </button>
+            </div>
+          </div>
+
+          {/* Card 2: Optimization */}
+          <div className="bg-white p-7 rounded-2xl shadow-xl border border-slate-200/80 flex flex-col justify-between hover:shadow-2xl hover:border-emerald-500/40 hover:scale-[1.02] transition-all duration-300 group">
+            <div className="space-y-4">
+              <span className="w-12 h-12 rounded-xl bg-emerald-500/10 flex items-center justify-center text-emerald-600 font-bold shadow-xs">
+                <TrendingUp className="w-6 h-6" />
+              </span>
+              <div className="space-y-1">
+                <span className="text-[11px] font-mono font-bold text-emerald-600 uppercase tracking-wider">Pillar 02</span>
+                <h3 className="font-display font-bold text-xl text-brand-secondary group-hover:text-emerald-600 transition-colors">
+                  Optimization
+                </h3>
+              </div>
+              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-sans">
+                Scientific Conversion Rate Optimization (CRO), 95+ Core Web Vitals speed tuning, technical SEO, and mobile touch ergonomics to extract maximum value from your traffic.
+              </p>
+            </div>
+
+            <div className="pt-6 border-t border-slate-100 mt-6">
+              <button
+                onClick={() => navigate('/services/optimization')}
+                className="text-xs text-emerald-600 hover:text-emerald-700 font-bold flex items-center gap-1.5 group/btn cursor-pointer"
+              >
+                <span>Explore 4 Optimization Services</span>
+                <ArrowRight className="w-3.5 h-3.5 group-hover/btn:translate-x-1 transition-transform" />
+              </button>
+            </div>
+          </div>
+
+          {/* Card 3: Automation */}
+          <div className="bg-white p-7 rounded-2xl shadow-xl border border-slate-200/80 flex flex-col justify-between hover:shadow-2xl hover:border-indigo-500/40 hover:scale-[1.02] transition-all duration-300 group">
+            <div className="space-y-4">
+              <span className="w-12 h-12 rounded-xl bg-indigo-500/10 flex items-center justify-center text-indigo-600 font-bold shadow-xs">
+                <Zap className="w-6 h-6" />
+              </span>
+              <div className="space-y-1">
+                <span className="text-[11px] font-mono font-bold text-indigo-600 uppercase tracking-wider">Pillar 03</span>
+                <h3 className="font-display font-bold text-xl text-brand-secondary group-hover:text-indigo-600 transition-colors">
+                  Automation
+                </h3>
+              </div>
+              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-sans">
+                24/7 custom AI chatbots, automated lead qualification pipelines, post-purchase e-commerce sequences, and high-converting marketing email flows.
+              </p>
+            </div>
+
+            <div className="pt-6 border-t border-slate-100 mt-6">
+              <button
+                onClick={() => navigate('/services/automation')}
+                className="text-xs text-indigo-600 hover:text-indigo-700 font-bold flex items-center gap-1.5 group/btn cursor-pointer"
+              >
+                <span>Explore 3 Automation Services</span>
+                <ArrowRight className="w-3.5 h-3.5 group-hover/btn:translate-x-1 transition-transform" />
+              </button>
+            </div>
+          </div>
         </div>
 
         <button
           onClick={() => navigate('/services')}
-          className="px-5 py-2.5 bg-slate-900 text-white font-semibold text-xs rounded-lg hover:bg-slate-800 transition-colors cursor-pointer"
+          className="px-6 py-3 bg-slate-900 text-white font-bold text-xs rounded-xl hover:bg-cyan-600 transition-all cursor-pointer shadow-lg inline-flex items-center gap-2"
         >
-          View All 15 Services
+          <span>Explore All 11 Services</span>
+          <ArrowRight className="w-4 h-4" />
         </button>
       </section>
 
@@ -395,10 +412,10 @@ export default function Home() {
           
           <div className="text-center max-w-2xl mx-auto space-y-3">
             <h2 className="font-display font-extrabold text-3xl text-brand-secondary tracking-tight">
-              Banish Outdated Templates
+              Why Work With WhizwayDigit?
             </h2>
             <p className="text-sm text-slate-500">
-              Why WhizwayDigit is trusted by high-growth startups and premium international founders.
+              We build custom, ultra-fast websites that help your business stand out and win more customers.
             </p>
           </div>
 
@@ -698,54 +715,57 @@ export default function Home() {
           {projectsData.slice(0, 4).map((project) => (
             <div
               key={project.slug}
-              className="bg-brand-dark rounded-2xl overflow-hidden shadow-xl border border-white/5 flex flex-col justify-between group hover:border-brand-primary/40 transition-all duration-300"
+              className="bg-slate-900 border border-white/10 rounded-3xl p-5 sm:p-6 flex flex-col justify-between hover:border-cyan-500/50 transition-all duration-300 shadow-2xl group relative overflow-hidden"
             >
-              <div className="relative h-60 w-full overflow-hidden">
+              {/* Top Image Showcase Area */}
+              <div className="relative w-full aspect-[16/10] rounded-2xl overflow-hidden bg-slate-950 p-2 border border-white/10 group-hover:border-cyan-500/30 transition-all">
+                {/* Floating Badges */}
+                <div className="absolute top-4 left-4 right-4 z-20 flex items-center justify-between pointer-events-none">
+                  <span className="px-3 py-1 bg-blue-600 text-white font-extrabold text-[11px] rounded-full shadow-lg border border-blue-400/30">
+                    {project.platformBadge || 'WordPress & Elementor'}
+                  </span>
+                  <span className="px-3 py-1 bg-emerald-500 text-slate-950 font-extrabold text-[11px] rounded-full shadow-lg border border-emerald-300/40">
+                    {project.metricBadge || project.metrics[0]?.value}
+                  </span>
+                </div>
+
+                {/* Project Image Preview */}
                 {project.imageUrl ? (
                   <img
                     src={project.imageUrl}
                     alt={project.title}
                     referrerPolicy="no-referrer"
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    className="w-full h-full object-cover rounded-xl group-hover:scale-[1.02] transition-transform duration-500"
                   />
                 ) : (
-                  <div className={`w-full h-full bg-gradient-to-tr ${project.imageColor}`} />
+                  <div className={`w-full h-full rounded-xl bg-gradient-to-tr ${project.imageColor}`} />
                 )}
-                {/* Elegant dark overlay */}
-                <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/35 to-transparent flex flex-col justify-between p-6">
-                  <span className="text-[10px] font-mono font-bold tracking-widest uppercase text-brand-primary bg-slate-950/60 backdrop-blur-md px-2 py-1 rounded w-fit">
-                    {project.client}
-                  </span>
-                  <div>
-                    <span className="text-[9px] uppercase font-mono tracking-wider text-slate-300 font-bold block mb-1">
-                      {project.year} | {project.category === 'e-commerce' ? 'Shopify Store' : 'Custom Web Solution'}
-                    </span>
-                    <h3 className="font-display font-extrabold text-2xl tracking-tight leading-snug text-white">{project.title}</h3>
-                  </div>
-                </div>
               </div>
 
-              <div className="p-6 space-y-4">
-                <p className="text-xs text-slate-300 leading-relaxed line-clamp-2">
-                  {project.tagline}
-                </p>
-
-                <div className="flex items-center gap-6 pt-2">
-                  {project.metrics.slice(0, 2).map((m, i) => (
-                    <div key={i}>
-                      <span className="block font-display font-extrabold text-lg text-brand-primary leading-none">{m.value}</span>
-                      <span className="text-[9px] uppercase font-mono tracking-wider text-slate-400">{m.label}</span>
-                    </div>
-                  ))}
+              {/* Card Body */}
+              <div className="pt-5 space-y-3 flex-1 flex flex-col justify-between">
+                <div>
+                  <h3 className="font-display font-extrabold text-xl sm:text-2xl text-white tracking-tight group-hover:text-cyan-300 transition-colors">
+                    {project.title}
+                  </h3>
+                  <p className="text-xs sm:text-sm text-slate-300 font-sans leading-relaxed mt-2 line-clamp-2">
+                    {project.tagline || project.description}
+                  </p>
                 </div>
 
-                <div className="pt-4 border-t border-white/5 flex items-center justify-between">
+                {/* Footer info row matching Image 1 */}
+                <div className="pt-4 border-t border-white/10 flex items-center justify-between gap-4 mt-2">
+                  <div className="text-xs font-mono">
+                    <span className="text-cyan-400 font-bold">Key Metric: </span>
+                    <span className="text-white font-extrabold">{project.keyMetricText || (project.metrics[0]?.value + ' ' + project.metrics[0]?.label)}</span>
+                  </div>
+
                   <button
                     onClick={() => navigate(`/case-studies/${project.slug}`)}
-                    className="text-xs text-white hover:text-brand-primary font-bold flex items-center gap-1 group cursor-pointer"
+                    className="text-xs font-bold text-cyan-400 group-hover:text-cyan-300 hover:underline flex items-center gap-1 shrink-0 cursor-pointer"
                   >
-                    View Problem & Solution
-                    <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
+                    <span>View Details</span>
+                    <ArrowUpRight className="w-4 h-4" />
                   </button>
                 </div>
               </div>
@@ -754,10 +774,11 @@ export default function Home() {
         </div>
 
         <button
-          onClick={() => navigate('/portfolio')}
-          className="px-5 py-2.5 bg-slate-900 text-white font-semibold text-xs rounded-lg hover:bg-slate-800 transition-colors cursor-pointer"
+          onClick={() => navigate('/case-studies')}
+          className="px-6 py-3 bg-slate-900 text-white font-bold text-xs rounded-xl hover:bg-slate-800 transition-colors cursor-pointer inline-flex items-center gap-2"
         >
-          Browse Our Whole Portfolio
+          <span>Explore All Case Studies</span>
+          <ArrowRight className="w-4 h-4" />
         </button>
       </section>
 

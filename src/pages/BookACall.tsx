@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { useRouter } from '../context/RouterContext';
 import { 
   Calendar, 
@@ -8,7 +8,10 @@ import {
   ArrowRight, 
   AlertCircle, 
   ExternalLink, 
-  FileText 
+  FileText,
+  RotateCw,
+  Zap,
+  MessageSquare
 } from 'lucide-react';
 
 export default function BookACall() {
@@ -16,21 +19,50 @@ export default function BookACall() {
   
   // Tabs: 'calendly' or 'form'
   const [activeTab, setActiveTab] = useState<'calendly' | 'form'>('calendly');
-  const [calendlyLoading, setCalendlyLoading] = useState(true);
-
-  // Auto hide spinner after max 1 second for ultra fast instant experience
-  React.useEffect(() => {
-    if (activeTab === 'calendly') {
-      setCalendlyLoading(true);
-      const timer = setTimeout(() => {
-        setCalendlyLoading(false);
-      }, 1000);
-      return () => clearTimeout(timer);
-    }
-  }, [activeTab]);
+  const [iframeKey, setIframeKey] = useState(0);
+  const [isIframeLoaded, setIsIframeLoaded] = useState(false);
+  const calendlyContainerRef = useRef<HTMLDivElement>(null);
   
-  // Hardcoded direct calendly URL (moved configuration entirely out of client viewport)
-  const calendlyUrl = 'https://calendly.com/bojesomosamson/30min';
+  // Direct Calendly URL
+  const calendlyBaseUrl = 'https://calendly.com/bojesomosamson/30min';
+
+  // Format link with user's local timezone for instant render
+  const getOptimizedCalendlyUrl = () => {
+    try {
+      const userTimezone = Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC';
+      const parsed = new URL(calendlyBaseUrl);
+      parsed.searchParams.set('hide_landing_page_details', '1');
+      parsed.searchParams.set('hide_gdpr_banner', '1');
+      parsed.searchParams.set('background_color', 'ffffff');
+      parsed.searchParams.set('text_color', '0f172a');
+      parsed.searchParams.set('primary_color', '0284c7');
+      parsed.searchParams.set('timezone', userTimezone);
+      return parsed.toString();
+    } catch (e) {
+      return `${calendlyBaseUrl}?hide_landing_page_details=1&hide_gdpr_banner=1`;
+    }
+  };
+
+  const directCalendlyUrl = getOptimizedCalendlyUrl();
+
+  // Try official Calendly widget script if available
+  useEffect(() => {
+    if (activeTab === 'calendly' && typeof window !== 'undefined') {
+      const calendlyScript = (window as any).Calendly;
+      if (calendlyScript && calendlyContainerRef.current) {
+        try {
+          calendlyContainerRef.current.innerHTML = '';
+          calendlyScript.initInlineWidget({
+            url: directCalendlyUrl,
+            parentElement: calendlyContainerRef.current
+          });
+          setIsIframeLoaded(true);
+        } catch (e) {
+          console.log('Calendly widget init fallback to direct iframe', e);
+        }
+      }
+    }
+  }, [activeTab, iframeKey]);
 
   // Fallback booking form states
   const [selectedDay, setSelectedDay] = useState<number | null>(null);
@@ -39,19 +71,6 @@ export default function BookACall() {
   const [name, setName] = useState('');
   const [error, setError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
-
-  // Format link for optimal embed display
-  const getCleanCalendlyUrl = (url: string) => {
-    let cleanUrl = url.trim();
-    try {
-      const parsed = new URL(cleanUrl);
-      parsed.searchParams.set('hide_landing_page_details', '1');
-      parsed.searchParams.set('hide_gdpr_banner', '1');
-      return parsed.toString();
-    } catch (e) {
-      return cleanUrl;
-    }
-  };
 
   // Hardcoded calendar options representing next business days
   const days = [
@@ -98,6 +117,13 @@ export default function BookACall() {
       navigate('/thank-you');
     }, 1500);
   };
+
+  const handleReloadEmbed = () => {
+    setIsIframeLoaded(false);
+    setIframeKey((prev) => prev + 1);
+  };
+
+  const whatsappBookingUrl = `https://wa.me/2348115288446?text=${encodeURIComponent('Hello Samson B, I would like to schedule a 30-min strategy consultation call for my website.')}`;
 
   return (
     <div className="space-y-12 py-16 animate-fade-in text-slate-800 text-left">
@@ -151,53 +177,105 @@ export default function BookACall() {
 
         {/* Dynamic Display Area */}
         {activeTab === 'calendly' ? (
-          <div className="space-y-8 animate-fade-in">
+          <div className="space-y-6 animate-fade-in">
             
             {/* Embedded Calendar Widget Container */}
-            <div className="bg-white rounded-2xl border border-slate-100 shadow-xl overflow-hidden">
-              <div className="bg-slate-950 px-6 py-4 flex items-center justify-between border-b border-white/5 text-white">
-                <div className="flex items-center gap-2">
-                  <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse" />
-                  <span className="font-mono text-[10px] sm:text-xs text-slate-300 font-medium tracking-wider uppercase">SECURE LIVE EMBED</span>
+            <div className="bg-white rounded-2xl border border-slate-200/80 shadow-2xl overflow-hidden">
+              
+              {/* SECURE LIVE EMBED Header Bar */}
+              <div className="bg-slate-950 px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3 border-b border-white/10 text-white">
+                <div className="flex items-center gap-3">
+                  <div className="flex items-center gap-2 bg-emerald-500/10 border border-emerald-500/30 px-2.5 py-1 rounded-md">
+                    <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+                    <span className="font-mono text-[10px] sm:text-xs text-emerald-300 font-bold tracking-wider uppercase">
+                      SECURE LIVE EMBED
+                    </span>
+                  </div>
+                  <span className="hidden sm:inline-block text-slate-500 text-xs">•</span>
+                  <span className="hidden sm:flex items-center gap-1 text-[11px] text-slate-400 font-mono">
+                    <Zap className="w-3 h-3 text-amber-400" />
+                    <span>Instant Direct Sync</span>
+                  </span>
                 </div>
-                <a
-                  href={calendlyUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center gap-1 text-slate-400 hover:text-white font-mono text-[10px] sm:text-[11px] transition-colors duration-200"
-                >
-                  <span>Open in Calendly</span>
-                  <ExternalLink className="w-3 h-3" />
-                </a>
+
+                <div className="flex items-center gap-2 sm:gap-3">
+                  <button
+                    onClick={handleReloadEmbed}
+                    title="Refresh Calendar"
+                    className="flex items-center gap-1 text-slate-400 hover:text-white bg-white/5 hover:bg-white/10 px-2.5 py-1 rounded-lg font-mono text-[11px] transition-colors border border-white/10 cursor-pointer"
+                  >
+                    <RotateCw className="w-3 h-3" />
+                    <span className="hidden md:inline">Reload</span>
+                  </button>
+
+                  <a
+                    href={whatsappBookingUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center gap-1.5 text-emerald-400 hover:text-white bg-emerald-500/10 hover:bg-emerald-500 px-3 py-1 rounded-lg font-mono text-[11px] font-bold transition-all border border-emerald-500/30"
+                  >
+                    <MessageSquare className="w-3 h-3" />
+                    <span>WhatsApp Booking</span>
+                  </a>
+
+                  <a
+                    href={directCalendlyUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center gap-1.5 text-white bg-brand-primary hover:bg-blue-500 px-3 py-1 rounded-lg font-mono text-[11px] font-bold transition-all shadow-sm"
+                  >
+                    <span>Open in New Tab</span>
+                    <ExternalLink className="w-3 h-3" />
+                  </a>
+                </div>
               </div>
 
-              <div className="relative w-full h-[650px] bg-slate-50">
-                {calendlyLoading && (
-                  <div className="absolute inset-0 z-30 bg-white/95 backdrop-blur-sm flex flex-col items-center justify-center p-6 space-y-3 transition-opacity duration-300">
-                    <img
-                      src="https://res.cloudinary.com/h4ihjmt1/image/upload/v1784822212/my_logo-removebg-preview_mj5zdb.png"
-                      alt="WhizwayDigit Logo"
-                      className="w-12 h-12 object-contain animate-bounce"
-                    />
-                    <div className="flex items-center gap-2">
-                      <div className="w-4 h-4 rounded-full border-2 border-brand-primary border-t-transparent animate-spin" />
-                      <span className="font-mono text-xs font-bold text-slate-700">Connecting Calendly Schedule...</span>
+              {/* Fast Calendar Container */}
+              <div className="relative w-full min-h-[680px] bg-slate-50">
+                {/* Fast non-blocking shimmer skeleton background */}
+                {!isIframeLoaded && (
+                  <div className="absolute inset-0 bg-slate-50/80 p-6 flex flex-col items-center justify-center space-y-4">
+                    <div className="w-10 h-10 rounded-full border-2 border-brand-primary border-t-transparent animate-spin" />
+                    <div className="text-center space-y-1">
+                      <p className="font-display font-bold text-sm text-slate-700">Connecting Calendly Live Schedule...</p>
+                      <p className="text-xs text-slate-400 font-sans">
+                        If embed takes more than 3 seconds on your network, click{' '}
+                        <a href={directCalendlyUrl} target="_blank" rel="noopener noreferrer" className="text-brand-primary underline font-semibold">
+                          Open in New Tab
+                        </a>{' '}
+                        or{' '}
+                        <a href={whatsappBookingUrl} target="_blank" rel="noopener noreferrer" className="text-emerald-600 underline font-semibold">
+                          WhatsApp Samson
+                        </a>
+                      </p>
                     </div>
                   </div>
                 )}
+
+                {/* Primary Fast Iframe Embed */}
                 <iframe
-                  src={getCleanCalendlyUrl(calendlyUrl)}
-                  className="w-full h-full border-0"
-                  title="Schedule Consultation"
+                  key={iframeKey}
+                  src={directCalendlyUrl}
+                  className="w-full min-h-[680px] h-full border-0 relative z-10"
+                  title="Schedule Consultation with Samson B"
                   allow="geolocation; microphone; camera; clipboard-write"
+                  loading="eager"
                   id="calendly-iframe"
-                  onLoad={() => setCalendlyLoading(false)}
+                  onLoad={() => setIsIframeLoaded(true)}
                 />
               </div>
 
-              <div className="px-6 py-4 bg-slate-50 border-t border-slate-100 flex items-center gap-2.5 text-[11px] text-slate-500 font-sans">
-                <ShieldCheck className="w-4.5 h-4.5 text-emerald-500 shrink-0" />
-                <span>Your booking is completely secure. We will automatically follow up with you via your submitted contact channels.</span>
+              {/* Bottom Security Guarantee */}
+              <div className="px-6 py-4 bg-slate-50 border-t border-slate-200/60 flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] text-slate-500 font-sans">
+                <div className="flex items-center gap-2.5">
+                  <ShieldCheck className="w-4.5 h-4.5 text-emerald-500 shrink-0" />
+                  <span>Direct 1-on-1 access. No sales reps, instant Google Meet link generated upon booking.</span>
+                </div>
+                <div className="flex items-center gap-2 text-slate-400 font-mono text-[10px]">
+                  <span>🔒 SSL Encrypted</span>
+                  <span>•</span>
+                  <span>⚡ Zero Spam Guarantee</span>
+                </div>
               </div>
             </div>
 
