@@ -218,21 +218,30 @@ export default function Home() {
                     className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-700"
                   />
                   
-                  {/* Top Right Rating Badge */}
-                  <div className="absolute top-4 right-4 bg-slate-950/85 backdrop-blur-md border border-white/15 px-3.5 py-2 rounded-2xl shadow-xl flex items-center gap-2.5 z-10">
-                    <div className="w-7 h-7 rounded-lg bg-amber-500/20 border border-amber-500/40 flex items-center justify-center shrink-0">
-                      <Star className="w-4 h-4 text-amber-400 fill-amber-400" />
+                  {/* Top Bar with Status & Rating Badges (Responsive No-Overlap Layout) */}
+                  <div className="absolute top-3 sm:top-4 left-3 sm:left-4 right-3 sm:right-4 flex items-center justify-between gap-2 z-10">
+                    {/* Top Left Online Status */}
+                    <div className="bg-slate-950/90 backdrop-blur-md border border-white/15 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full flex items-center gap-1.5 shrink-0 shadow-lg">
+                      <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse shrink-0" />
+                      <span className="text-[9px] sm:text-[10px] font-mono font-bold text-emerald-300 uppercase tracking-wider whitespace-nowrap">
+                        Online & Available
+                      </span>
                     </div>
-                    <div>
-                      <div className="text-xs font-black text-white leading-tight">5.0 / 5.0 Stars</div>
-                      <div className="text-[10px] font-mono text-cyan-300 font-bold">190+ Verified Projects</div>
-                    </div>
-                  </div>
 
-                  {/* Top Left Online Status */}
-                  <div className="absolute top-4 left-4 bg-slate-950/85 backdrop-blur-md border border-white/15 px-3 py-1.5 rounded-full flex items-center gap-2 z-10 shadow-lg">
-                    <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-                    <span className="text-[10px] font-mono font-bold text-emerald-300 uppercase tracking-wider">Online & Available</span>
+                    {/* Top Right Rating Badge */}
+                    <div className="bg-slate-950/90 backdrop-blur-md border border-white/15 px-2.5 py-1 sm:px-3.5 sm:py-2 rounded-xl sm:rounded-2xl shadow-xl flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+                      <div className="w-5 h-5 sm:w-6 sm:h-6 rounded-md bg-amber-500/20 border border-amber-500/40 flex items-center justify-center shrink-0">
+                        <Star className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-amber-400 fill-amber-400" />
+                      </div>
+                      <div>
+                        <div className="text-[10px] sm:text-xs font-black text-white leading-tight whitespace-nowrap">
+                          5.0 / 5.0 Stars
+                        </div>
+                        <div className="hidden sm:block text-[9px] font-mono text-cyan-300 font-bold whitespace-nowrap">
+                          190+ Verified Projects
+                        </div>
+                      </div>
+                    </div>
                   </div>
 
                   {/* Bottom Overlay Founder Info Box */}
