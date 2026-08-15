@@ -166,12 +166,19 @@ export default function Home() {
             
             {/* Left Content Column */}
             <div className="lg:col-span-7 space-y-6 text-left">
+              
+              {/* Eyebrow badge */}
+              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-cyan-500/10 border border-cyan-500/30 text-cyan-300 text-xs font-mono font-bold tracking-wider uppercase">
+                <span className="w-2 h-2 rounded-full bg-cyan-400 animate-pulse" />
+                <span>Web Architecture • CRO • AI & Automation Lab</span>
+              </div>
+
               <h1 className="font-display font-extrabold text-4xl sm:text-5xl lg:text-6xl text-white leading-tight tracking-tight">
                 High-Converting Websites <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand-primary via-blue-400 to-white">That Grow Your Business</span>
               </h1>
 
               <p className="text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl font-sans">
-                Hi, I'm Samson Bojesomo. I design and build fast, easy-to-use websites on WordPress, Shopify, and custom code that turn visitors into paying customers.
+                Hi, I'm Samson Bojesomo. I build fast, high-converting websites with WordPress, Shopify, and custom React. I also help businesses use AI, automation, and smart workflows to save time, improve efficiency, and turn more visitors into customers.
               </p>
 
               {/* CTAs */}
@@ -304,10 +311,10 @@ export default function Home() {
             ✦ HIGH-IMPACT SPECIALTIES
           </span>
           <h2 className="font-display font-extrabold text-3xl sm:text-4xl text-brand-secondary tracking-tight">
-            Our Core Digital Specialties
+            Our Specialties
           </h2>
           <p className="text-slate-500 font-sans text-sm sm:text-base">
-            Engineered from the ground up for sub-second load speeds, seamless mobile UX, and measurable conversion growth.
+            Built in from the ground up for sub-second load speeds, seamless mobile UX, and measurable conversion growth.
           </p>
         </div>
 
@@ -456,7 +463,7 @@ export default function Home() {
                 Verified Storefront Creations
               </h2>
               <p className="text-slate-400 font-sans text-xs sm:text-sm max-w-2xl leading-relaxed">
-                Slide or swipe through real Shopify storefronts, premium custom interfaces, and conversion-optimized architectures developed by WhizwayDigit. Click any image to inspect in full pixel-perfect high-resolution.
+                Slide or swipe through real website storefronts, premium custom interfaces, and conversion-optimized architectures developed by WhizwayDigit. Click any image to inspect in full pixel-perfect high-resolution.
               </p>
             </div>
             

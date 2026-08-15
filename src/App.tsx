@@ -24,7 +24,6 @@ import CaseStudies from './pages/CaseStudies';
 import Reviews from './pages/Reviews';
 import Pricing from './pages/Pricing';
 import Blog from './pages/Blog';
-import Resources from './pages/Resources';
 import FAQ from './pages/FAQ';
 import Contact from './pages/Contact';
 import BookACall from './pages/BookACall';
@@ -59,8 +58,6 @@ function AppContent() {
         return <Pricing />;
       case 'blog':
         return <Blog />;
-      case 'resources':
-        return <Resources />;
       case 'faq':
         return <FAQ />;
       case 'contact':

@@ -1,10 +1,11 @@
-import React, { useEffect } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useRouter } from '../context/RouterContext';
 import { projectsData } from '../data/projects';
-import { Sparkles, ArrowRight, ArrowUpRight, TrendingUp, ShieldAlert, CheckCircle, ChevronLeft } from 'lucide-react';
+import { Sparkles, ArrowRight, ArrowUpRight, TrendingUp, ShieldAlert, CheckCircle, ChevronLeft, Maximize2, X } from 'lucide-react';
 
 export default function CaseStudies() {
   const { state, navigate } = useRouter();
+  const [lightboxImg, setLightboxImg] = useState<string | null>(null);
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -37,7 +38,10 @@ export default function CaseStudies() {
                 className="bg-slate-900 border border-white/10 rounded-3xl p-5 sm:p-6 flex flex-col justify-between hover:border-cyan-500/50 transition-all duration-300 shadow-2xl group relative overflow-hidden"
               >
                 {/* Top Image Showcase Area */}
-                <div className="relative w-full aspect-[16/10] rounded-2xl overflow-hidden bg-slate-950 p-2 border border-white/10 group-hover:border-cyan-500/30 transition-all">
+                <div 
+                  onClick={() => navigate(`/case-studies/${project.slug}`)}
+                  className="relative w-full aspect-[16/10] rounded-2xl overflow-hidden bg-slate-950 p-2 border border-white/10 group-hover:border-cyan-500/30 transition-all flex items-center justify-center cursor-pointer"
+                >
                   {/* Floating Badges */}
                   <div className="absolute top-4 left-4 right-4 z-20 flex items-center justify-between pointer-events-none">
                     <span className="px-3 py-1 bg-blue-600 text-white font-extrabold text-[11px] rounded-full shadow-lg border border-blue-400/30">
@@ -54,7 +58,7 @@ export default function CaseStudies() {
                       src={project.imageUrl}
                       alt={project.title}
                       referrerPolicy="no-referrer"
-                      className="w-full h-full object-cover rounded-xl group-hover:scale-[1.02] transition-transform duration-500"
+                      className="w-full h-full object-contain rounded-xl group-hover:scale-[1.02] transition-transform duration-500"
                     />
                   ) : (
                     <div className={`w-full h-full rounded-xl bg-gradient-to-tr ${project.imageColor}`} />
@@ -131,6 +135,17 @@ export default function CaseStudies() {
               {project.platformBadge || 'CASE STUDY'}
             </span>
             <span className="text-xs text-slate-500 font-mono">Client: {project.client} | Year: {project.year}</span>
+            {project.liveUrl && (
+              <a
+                href={project.liveUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 px-3 py-1 bg-slate-900 hover:bg-slate-800 text-cyan-300 text-xs font-mono font-bold rounded-full border border-cyan-500/30 shadow-sm transition-all"
+              >
+                <span>Visit Live Platform</span>
+                <ArrowUpRight className="w-3.5 h-3.5" />
+              </a>
+            )}
           </div>
 
           <h1 className="font-display font-extrabold text-3xl sm:text-5xl text-brand-secondary leading-tight tracking-tight">
@@ -142,16 +157,26 @@ export default function CaseStudies() {
         </div>
       </section>
 
-      {/* Project Hero Banner Image */}
+      {/* Project Hero Banner Image - Fully visible & uncropped */}
       {project.imageUrl && (
         <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="w-full h-[320px] sm:h-[480px] rounded-3xl overflow-hidden shadow-2xl border border-slate-100 relative group bg-slate-950 p-2">
+          <div 
+            onClick={() => setLightboxImg(project.imageUrl || null)}
+            className="w-full rounded-3xl overflow-hidden shadow-2xl border border-slate-800 relative group bg-slate-950 p-3 sm:p-6 flex items-center justify-center cursor-zoom-in transition-all duration-300 hover:border-cyan-500/40"
+          >
             <img
               src={project.imageUrl}
               alt={project.title}
               referrerPolicy="no-referrer"
-              className="w-full h-full object-cover rounded-2xl group-hover:scale-[1.01] transition-transform duration-700"
+              className="w-full h-auto max-h-[640px] object-contain rounded-2xl group-hover:scale-[1.008] transition-transform duration-500"
             />
+            
+            {/* Click to inspect full resolution badge */}
+            <div className="absolute bottom-4 right-4 sm:bottom-6 sm:right-6 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-900/90 hover:bg-slate-900 border border-white/20 text-white text-xs font-mono font-bold shadow-lg backdrop-blur-sm transition-all pointer-events-none group-hover:border-cyan-400">
+              <Maximize2 className="w-3.5 h-3.5 text-cyan-400" />
+              <span className="hidden sm:inline">Click image to inspect in full resolution</span>
+              <span className="sm:hidden">Tap to zoom</span>
+            </div>
           </div>
         </section>
       )}
@@ -292,6 +317,27 @@ export default function CaseStudies() {
           </div>
         </div>
       </section>
+
+      {/* LIGHTBOX ZOOM MODAL */}
+      {lightboxImg && (
+        <div className="fixed inset-0 bg-black/95 backdrop-blur-md z-50 flex items-center justify-center p-4 sm:p-8 animate-fade-in text-left">
+          <button
+            onClick={() => setLightboxImg(null)}
+            className="absolute top-6 right-6 p-3 rounded-full bg-white/10 hover:bg-white/20 text-white transition-all duration-200 cursor-pointer z-50"
+            aria-label="Close Lightbox"
+          >
+            <X className="w-6 h-6" />
+          </button>
+          <div className="max-w-6xl max-h-[90vh] overflow-y-auto rounded-2xl border border-white/10 shadow-2xl relative p-2 bg-slate-950 flex items-center justify-center">
+            <img
+              src={lightboxImg}
+              alt="Fullscreen Case Study Screenshot"
+              referrerPolicy="no-referrer"
+              className="w-full h-auto max-h-[85vh] object-contain mx-auto rounded-xl"
+            />
+          </div>
+        </div>
+      )}
 
     </div>
   );

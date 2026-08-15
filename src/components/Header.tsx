@@ -8,7 +8,6 @@ import {
   PhoneCall, 
   FolderOpen,
   TrendingUp,
-  FileText,
   HelpCircle,
   Eye,
   Sun,
@@ -94,7 +93,6 @@ export default function Header() {
   const portfolioDropdownItems = [
     { name: 'Portfolio Grid', path: '/portfolio', desc: 'Browse our core digital builds', icon: <FolderOpen className="w-4 h-4 text-brand-primary" /> },
     { name: 'Case Studies', path: '/case-studies', desc: 'Real conversion & speed metrics', icon: <TrendingUp className="w-4 h-4 text-indigo-400" /> },
-    { name: 'Resources', path: '/resources', desc: 'Free optimization checklists', icon: <FileText className="w-4 h-4 text-emerald-400" /> },
   ];
 
   const contactDropdownItems = [
@@ -215,7 +213,7 @@ export default function Header() {
             >
               <button
                 className={`flex items-center gap-1 px-3 py-2 text-xs font-bold rounded-md transition-colors duration-200 cursor-pointer ${
-                  ['portfolio', 'case-studies', 'resources'].includes(state.page)
+                  ['portfolio', 'case-studies'].includes(state.page)
                     ? 'text-brand-primary font-extrabold'
                     : 'text-slate-300 hover:text-white'
                 }`}
@@ -431,7 +429,7 @@ export default function Header() {
                 <div
                   onClick={() => handleNav('/portfolio')}
                   className={`text-base font-bold ${
-                    ['portfolio', 'case-studies', 'resources'].includes(state.page)
+                    ['portfolio', 'case-studies'].includes(state.page)
                       ? 'text-brand-primary font-extrabold'
                       : 'text-slate-100 hover:text-white'
                   }`}
