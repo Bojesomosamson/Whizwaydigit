@@ -4,19 +4,14 @@ import {
   MessageCircle, 
   ArrowUp, 
   Send, 
-  CheckCircle2, 
-  GripVertical, 
-  ExternalLink, 
   X, 
   Mic, 
-  Bot, 
   Sparkles, 
   Loader2, 
   User, 
-  PhoneCall, 
-  ArrowRight,
-  RefreshCw
+  GripVertical
 } from 'lucide-react';
+import { founderImages } from '../data/cloudinary_assets';
 
 interface ChatMessage {
   id: string;
@@ -104,7 +99,7 @@ const INITIAL_MESSAGES: ChatMessage[] = [
   {
     id: 'welcome-1',
     sender: 'ai',
-    text: "Hello! 👋 I'm Whizway AI Assistant, attending to visitors first for WhizwayDigit.\n\nI can answer questions about our 95+ PageSpeed guarantee, Shopify & React builds, pricing, or timeline. How can I help you today?",
+    text: "Hi there! 👋 How can I help you today? Ask me anything about websites, Shopify, AI automation, or click below to chat with me directly on WhatsApp.",
     suggestTransfer: true,
     timestamp: 'Just now',
   },
@@ -112,7 +107,6 @@ const INITIAL_MESSAGES: ChatMessage[] = [
 
 function formatCleanChatText(text: string): string {
   if (!text) return '';
-  // Strip all raw markdown asterisks (***, **, *) completely so raw asterisks never show
   return text.replace(/\*{1,3}/g, '');
 }
 
@@ -152,7 +146,6 @@ export default function WhatsAppButton() {
   const toggleChatVoice = async () => {
     setMicErrorMsg(null);
 
-    // If currently listening, stop cleanly
     if (isListeningChat) {
       if (chatRecognitionRef.current) {
         try {
@@ -172,7 +165,6 @@ export default function WhatsAppButton() {
       return;
     }
 
-    // Step 1: Explicitly request microphone stream from device browser
     let stream: MediaStream | null = null;
     try {
       if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
@@ -182,14 +174,11 @@ export default function WhatsAppButton() {
     } catch (err: any) {
       console.warn('getUserMedia mic request:', err);
       if (err.name === 'NotAllowedError' || err.name === 'PermissionDeniedError') {
-        setMicErrorMsg(
-          'Microphone permission was blocked. Please allow microphone access in your browser settings to dictate by voice.'
-        );
+        setMicErrorMsg('Microphone access was blocked. Please enable permissions in your browser.');
         return;
       }
     }
 
-    // Step 2: Initialize Speech Recognition if supported, or fallback to MediaRecorder
     const SpeechRecognition =
       (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
 
@@ -224,9 +213,7 @@ export default function WhatsAppButton() {
         }
       }
 
-      setMicErrorMsg(
-        'Voice dictation is restricted on this browser. Tap "Transfer to WhatsApp" to send voice notes directly to Samson!'
-      );
+      setMicErrorMsg('Voice dictation is not supported on this browser. You can type or chat on WhatsApp!');
       return;
     }
 
@@ -254,26 +241,13 @@ export default function WhatsAppButton() {
       };
 
       recognition.onerror = (event: any) => {
-        console.warn('Speech recognition notice:', event.error);
-        if (event.error === 'not-allowed' || event.error === 'service-not-allowed') {
+        if (event.error !== 'no-speech') {
           setIsListeningChat(false);
-          if (chatMediaStreamRef.current) {
-            chatMediaStreamRef.current.getTracks().forEach((track) => track.stop());
-            chatMediaStreamRef.current = null;
-          }
-          setMicErrorMsg(
-            'Microphone access restricted. Tap below to chat or send voice notes directly on WhatsApp!'
-          );
-        } else if (event.error === 'no-speech') {
-          // Ignore no-speech so mic stays open for user rests/pauses!
-        } else {
-          setIsListeningChat(false);
-          setMicErrorMsg('Voice listening paused. You can continue typing or transfer to WhatsApp.');
+          setMicErrorMsg('Microphone access paused. Feel free to type or chat directly on WhatsApp.');
         }
       };
 
       recognition.onend = () => {
-        // If still flagged as listening, auto-restart recognition so small pauses don't kill the session
         if (chatRecognitionRef.current && isListeningChat) {
           try {
             recognition.start();
@@ -290,13 +264,7 @@ export default function WhatsAppButton() {
       chatRecognitionRef.current = recognition;
       recognition.start();
     } catch (e) {
-      console.error('Speech recognition launch error:', e);
       setIsListeningChat(false);
-      if (chatMediaStreamRef.current) {
-        chatMediaStreamRef.current.getTracks().forEach((track) => track.stop());
-        chatMediaStreamRef.current = null;
-      }
-      setMicErrorMsg('Mic permission restricted. Transfer to WhatsApp to talk or send voice notes directly!');
     }
   };
 
@@ -326,8 +294,8 @@ export default function WhatsAppButton() {
 
   // Direct WhatsApp transfer function
   const handleTransferToWhatsApp = (userNote?: string) => {
-    const lastUserQuery = userNote || messages.filter((m) => m.sender === 'user').pop()?.text || 'Project inquiry';
-    const textSummary = `Hello Samson B, I'm reaching out from WhizwayDigit via the AI Assistant regarding my project: "${lastUserQuery}".`;
+    const lastUserQuery = userNote || messages.filter((m) => m.sender === 'user').pop()?.text || 'Hello Samson, I would like to discuss a project.';
+    const textSummary = `Hello Samson, I'm reaching out from your website portfolio: "${lastUserQuery}".`;
     const encoded = encodeURIComponent(textSummary);
     window.open(`https://wa.me/2348115288446?text=${encoded}`, '_blank', 'noopener,noreferrer');
   };
@@ -365,7 +333,7 @@ export default function WhatsAppButton() {
       });
 
       const data = await response.json();
-      const aiReply = data.reply || "I've noted that! Tap the button below to transfer directly to Samson B on WhatsApp for exact pricing and custom setup.";
+      const aiReply = data.reply || "Thanks for your message! Tap below to chat directly with Samson on WhatsApp for quick pricing and availability.";
 
       setMessages((prev) => [
         ...prev,
@@ -378,27 +346,18 @@ export default function WhatsAppButton() {
         },
       ]);
     } catch (err) {
-      console.warn('Chat API error fallback:', err);
       setMessages((prev) => [
         ...prev,
         {
           id: (Date.now() + 1).toString(),
           sender: 'ai',
-          text: "Thanks for reaching out! I am transferring your request directly to Samson B. Click below to open Samson's WhatsApp inbox!",
+          text: "I've received your inquiry! Click below to continue our conversation directly on WhatsApp with Samson.",
           suggestTransfer: true,
           timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
         },
       ]);
     } finally {
       setIsAiThinking(false);
-    }
-  };
-
-  const handleQuickPill = (pillText: string) => {
-    if (pillText.includes('WhatsApp')) {
-      handleTransferToWhatsApp('Direct WhatsApp connection');
-    } else {
-      handleSendMessage(pillText);
     }
   };
 
@@ -461,7 +420,7 @@ export default function WhatsAppButton() {
       )}
 
       {/* 3. FIXED CIRCULAR WHATSAPP CHATBOT WIDGET (Bottom Right) */}
-      <div className="fixed bottom-6 right-6 z-50 flex flex-col items-end gap-3 select-none">
+      <div className="fixed bottom-6 right-5 sm:right-6 z-50 flex flex-col items-end gap-3 select-none">
         
         {/* Back To Top Button */}
         {showBackToTop && (
@@ -475,135 +434,107 @@ export default function WhatsAppButton() {
           </button>
         )}
 
-        {/* AI Chatbot + WhatsApp Transfer Popup Window */}
+        {/* SAMSON WHATSAPP CHAT POPUP (Sample Matching Friend's Style) */}
         {showQuickChat && (
-          <div className="bg-slate-950/98 backdrop-blur-2xl border border-white/20 p-4 rounded-3xl shadow-2xl w-[350px] sm:w-[380px] max-h-[580px] flex flex-col mb-1 animate-fade-in-up text-left">
+          <div className="bg-[#101726] border border-slate-700/60 rounded-2xl sm:rounded-3xl shadow-2xl w-[320px] sm:w-[360px] h-[450px] max-h-[80vh] flex flex-col mb-1 overflow-hidden animate-fade-in-up text-left">
             
-            {/* Header: AI Assistant & Direct WhatsApp Transfer Button */}
-            <div className="flex items-center justify-between pb-3 border-b border-white/10 shrink-0">
-              <div className="flex items-center gap-2.5">
-                <div className="relative">
-                  <div className="w-9 h-9 rounded-2xl bg-gradient-to-tr from-brand-primary to-cyan-500 border border-white/30 flex items-center justify-center text-white font-bold shadow-md">
-                    <Bot className="w-5 h-5" />
-                  </div>
-                  <div className="w-3 h-3 rounded-full bg-emerald-400 border-2 border-slate-950 absolute -bottom-0.5 -right-0.5 animate-pulse" />
+            {/* Header: Samson's picture, Name, Online Status & Close 'X' */}
+            <div className="bg-[#1b253b] px-4 py-3.5 flex items-center justify-between border-b border-white/10 shrink-0">
+              <div className="flex items-center gap-3">
+                {/* Samson Avatar */}
+                <div className="relative shrink-0">
+                  <img
+                    src={founderImages.avatar2}
+                    alt="Samson"
+                    className="w-11 h-11 rounded-full object-cover object-top border-2 border-white shadow-md"
+                  />
+                  <span className="w-3 h-3 rounded-full bg-emerald-500 border-2 border-[#1b253b] absolute bottom-0 right-0 animate-pulse" />
                 </div>
+                {/* Title & Online Status */}
                 <div>
-                  <div className="flex items-center gap-1.5">
-                    <h4 className="font-display font-bold text-xs text-white">Whizway AI Concierge</h4>
-                    <span className="px-1.5 py-0.5 bg-emerald-500/20 text-emerald-400 text-[9px] font-mono font-bold rounded-md border border-emerald-500/30">
-                      Online
+                  <h4 className="font-display font-extrabold text-base text-white leading-tight">
+                    Samson
+                  </h4>
+                  <div className="flex items-center gap-1.5 mt-0.5">
+                    <span className="w-2 h-2 rounded-full bg-emerald-400 inline-block" />
+                    <span className="text-xs font-medium text-emerald-300">
+                      Samson online
                     </span>
                   </div>
-                  <p className="text-[10px] text-slate-400 font-medium">Attending visitors • WhatsApp Transfer ready</p>
                 </div>
               </div>
 
-              <div className="flex items-center gap-1">
-                <button
-                  onClick={() => handleTransferToWhatsApp()}
-                  className="p-1.5 bg-emerald-600/30 hover:bg-emerald-600/50 text-emerald-400 hover:text-emerald-300 border border-emerald-500/40 rounded-xl transition-all text-[10px] font-bold flex items-center gap-1 cursor-pointer"
-                  title="Direct Transfer to Samson B on WhatsApp"
-                >
-                  <MessageCircle className="w-3.5 h-3.5" />
-                  <span className="hidden sm:inline">WhatsApp</span>
-                </button>
-                <button
-                  onClick={() => setShowQuickChat(false)}
-                  className="p-1.5 hover:bg-white/10 text-slate-400 hover:text-white rounded-xl transition-colors cursor-pointer"
-                >
-                  <X className="w-4 h-4" />
-                </button>
-              </div>
+              {/* Close Button */}
+              <button
+                onClick={() => setShowQuickChat(false)}
+                className="p-1.5 text-white/70 hover:text-white rounded-lg hover:bg-white/10 transition-colors cursor-pointer"
+                aria-label="Close Chat"
+              >
+                <X className="w-5 h-5" />
+              </button>
             </div>
 
-            {/* Quick Prompt Pills */}
-            <div className="flex items-center gap-1.5 py-2.5 overflow-x-auto no-scrollbar shrink-0 border-b border-white/5">
+            {/* Quick Suggestions Chips */}
+            <div className="px-3 py-2 bg-[#131d31] flex items-center gap-1.5 overflow-x-auto no-scrollbar shrink-0 border-b border-white/5">
               <button
-                onClick={() => handleQuickPill('Tell me about 95+ PageSpeed guarantee')}
-                className="px-2.5 py-1 bg-white/5 hover:bg-white/10 border border-white/10 rounded-full text-[10px] text-slate-300 font-medium whitespace-nowrap transition-all cursor-pointer flex items-center gap-1"
+                onClick={() => handleSendMessage('⚡ 95+ PageSpeed & CRO optimization')}
+                className="px-2.5 py-1 bg-white/10 hover:bg-white/20 text-slate-200 text-[11px] font-medium rounded-full whitespace-nowrap transition-all cursor-pointer"
               >
-                <span>⚡ 95+ Speed</span>
+                ⚡ 95+ Speed
               </button>
               <button
-                onClick={() => handleQuickPill('How much for a Shopify store?')}
-                className="px-2.5 py-1 bg-white/5 hover:bg-white/10 border border-white/10 rounded-full text-[10px] text-slate-300 font-medium whitespace-nowrap transition-all cursor-pointer flex items-center gap-1"
+                onClick={() => handleSendMessage('🛍️ Shopify store development & redesign')}
+                className="px-2.5 py-1 bg-white/10 hover:bg-white/20 text-slate-200 text-[11px] font-medium rounded-full whitespace-nowrap transition-all cursor-pointer"
               >
-                <span>🛍️ Shopify Build</span>
+                🛍️ Shopify
               </button>
               <button
-                onClick={() => handleQuickPill('Custom React web app timeline')}
-                className="px-2.5 py-1 bg-white/5 hover:bg-white/10 border border-white/10 rounded-full text-[10px] text-slate-300 font-medium whitespace-nowrap transition-all cursor-pointer flex items-center gap-1"
+                onClick={() => handleSendMessage('🤖 AI & Business Automation setup')}
+                className="px-2.5 py-1 bg-white/10 hover:bg-white/20 text-slate-200 text-[11px] font-medium rounded-full whitespace-nowrap transition-all cursor-pointer"
               >
-                <span>⚛️ React App</span>
-              </button>
-              <button
-                onClick={() => handleQuickPill('Connect directly on WhatsApp')}
-                className="px-2.5 py-1 bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/30 rounded-full text-[10px] text-emerald-300 font-bold whitespace-nowrap transition-all cursor-pointer flex items-center gap-1"
-              >
-                <MessageCircle className="w-3 h-3 text-emerald-400" />
-                <span>WhatsApp Samson</span>
+                🤖 AI Automation
               </button>
             </div>
 
             {/* Chat Conversation Scroll Body */}
-            <div className="flex-1 overflow-y-auto py-3 space-y-3 pr-1 text-xs">
+            <div className="flex-1 overflow-y-auto p-3.5 space-y-3 text-xs bg-[#0d1424]">
               {messages.map((msg) => (
                 <div
                   key={msg.id}
                   className={`flex flex-col ${msg.sender === 'user' ? 'items-end' : 'items-start'}`}
                 >
-                  <div className="flex items-center gap-1.5 mb-1 px-1">
-                    {msg.sender === 'ai' ? (
-                      <>
-                        <Bot className="w-3 h-3 text-cyan-400" />
-                        <span className="text-[10px] font-bold text-cyan-400 font-mono">Whizway AI</span>
-                      </>
-                    ) : (
-                      <>
-                        <User className="w-3 h-3 text-emerald-400" />
-                        <span className="text-[10px] font-bold text-emerald-400 font-mono">You</span>
-                      </>
-                    )}
-                    <span className="text-[9px] text-slate-500">{msg.timestamp}</span>
-                  </div>
-
                   <div
-                    className={`max-w-[88%] p-3 rounded-2xl leading-relaxed whitespace-pre-wrap ${
+                    className={`max-w-[85%] p-3 rounded-2xl leading-relaxed whitespace-pre-wrap ${
                       msg.sender === 'user'
-                        ? 'bg-gradient-to-r from-emerald-600 to-emerald-500 text-white rounded-tr-xs shadow-md font-medium'
-                        : 'bg-slate-900 border border-white/10 text-slate-200 rounded-tl-xs shadow-md'
+                        ? 'bg-emerald-600 text-white rounded-tr-xs shadow-md font-medium'
+                        : 'bg-[#1b253b] border border-white/10 text-slate-200 rounded-tl-xs shadow-md'
                     }`}
                   >
                     {formatCleanChatText(msg.text)}
 
-                    {/* Transfer to WhatsApp Call-To-Action under AI responses */}
+                    {/* WhatsApp Action Button under AI Greetings */}
                     {msg.sender === 'ai' && msg.suggestTransfer && (
-                      <div className="mt-2.5 pt-2 border-t border-white/10 flex flex-col gap-1.5">
+                      <div className="mt-2.5 pt-2 border-t border-white/10">
                         <button
                           onClick={() => handleTransferToWhatsApp()}
-                          className="w-full py-1.5 px-3 bg-emerald-500/20 hover:bg-emerald-500/35 border border-emerald-500/40 text-emerald-300 font-bold text-[11px] rounded-xl flex items-center justify-center gap-1.5 transition-all cursor-pointer shadow-sm group"
+                          className="w-full py-2 px-3 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs rounded-xl flex items-center justify-center gap-1.5 transition-all cursor-pointer shadow-md"
                         >
-                          <MessageCircle className="w-3.5 h-3.5 text-emerald-400 group-hover:scale-110 transition-transform" />
-                          <span>Transfer to Samson B on WhatsApp</span>
-                          <ArrowRight className="w-3 h-3 text-emerald-400" />
+                          <MessageCircle className="w-4 h-4 fill-slate-950 stroke-none" />
+                          <span>Chat on WhatsApp</span>
                         </button>
                       </div>
                     )}
                   </div>
+                  <span className="text-[9px] text-slate-500 mt-1 px-1">{msg.timestamp}</span>
                 </div>
               ))}
 
               {/* AI Thinking Indicator */}
               {isAiThinking && (
                 <div className="flex flex-col items-start">
-                  <div className="flex items-center gap-1.5 mb-1 px-1">
-                    <Bot className="w-3 h-3 text-cyan-400 animate-spin" />
-                    <span className="text-[10px] font-bold text-cyan-400 font-mono">Whizway AI thinking...</span>
-                  </div>
-                  <div className="bg-slate-900 border border-white/10 p-3 rounded-2xl rounded-tl-xs text-slate-400 flex items-center gap-2">
-                    <Loader2 className="w-4 h-4 text-cyan-400 animate-spin" />
-                    <span className="text-xs">Formulating answer & preparing WhatsApp transfer...</span>
+                  <div className="bg-[#1b253b] border border-white/10 p-2.5 rounded-2xl rounded-tl-xs text-slate-300 flex items-center gap-2">
+                    <Loader2 className="w-3.5 h-3.5 text-cyan-400 animate-spin" />
+                    <span className="text-[11px]">Typing reply...</span>
                   </div>
                 </div>
               )}
@@ -611,101 +542,71 @@ export default function WhatsAppButton() {
               <div ref={messagesEndRef} />
             </div>
 
-            {/* Inline mic notice or permission error */}
+            {/* Inline mic notice if any */}
             {micErrorMsg && (
-              <div className="p-2 bg-amber-500/15 border border-amber-500/30 rounded-xl text-[10px] text-amber-200 space-y-1 mb-2 shrink-0">
-                <p>{micErrorMsg}</p>
-                <button
-                  onClick={() => handleTransferToWhatsApp()}
-                  className="inline-flex items-center gap-1 text-emerald-400 font-bold hover:underline cursor-pointer"
-                >
-                  <MessageCircle className="w-3 h-3" />
-                  Transfer to WhatsApp App directly →
-                </button>
+              <div className="px-3 py-1.5 bg-amber-500/20 text-amber-200 text-[10px] shrink-0 border-t border-amber-500/30">
+                {micErrorMsg}
               </div>
             )}
 
-            {/* Input & Controls Form */}
-            <form onSubmit={(e) => { e.preventDefault(); handleSendMessage(); }} className="space-y-2 pt-2 border-t border-white/10 shrink-0">
+            {/* Input & Controls Bar */}
+            <form onSubmit={(e) => { e.preventDefault(); handleSendMessage(); }} className="p-2.5 bg-[#131d31] border-t border-white/10 shrink-0">
               <div className="relative flex items-center">
-                <textarea
+                <input
+                  type="text"
                   value={chatInput}
                   onChange={(e) => setChatInput(e.target.value)}
-                  onKeyDown={(e) => {
-                    if (e.key === 'Enter' && !e.shiftKey) {
-                      e.preventDefault();
-                      handleSendMessage();
-                    }
-                  }}
-                  placeholder="Ask Whizway AI or describe your project..."
-                  rows={2}
-                  className="w-full bg-slate-900 border border-white/10 rounded-2xl p-2.5 pr-20 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500 transition-all duration-200 resize-none"
+                  placeholder="Type a message..."
+                  className="w-full bg-[#1b253b] border border-white/10 rounded-full py-2 pl-3.5 pr-20 text-xs text-white placeholder-slate-400 focus:outline-none focus:border-emerald-500 transition-all"
                 />
                 
-                <div className="absolute right-2 flex items-center gap-1">
+                <div className="absolute right-1.5 flex items-center gap-1">
                   <button
                     type="button"
                     onClick={toggleChatVoice}
-                    className={`p-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+                    className={`p-1.5 rounded-full text-xs transition-all cursor-pointer ${
                       isListeningChat
-                        ? 'bg-rose-600 text-white animate-pulse shadow-md'
-                        : 'bg-white/5 hover:bg-white/15 text-slate-300'
+                        ? 'bg-rose-600 text-white animate-pulse'
+                        : 'text-slate-400 hover:text-white'
                     }`}
-                    title="Voice dictation input"
+                    title="Voice input"
                   >
                     <Mic className="w-3.5 h-3.5" />
                   </button>
                   <button
                     type="submit"
                     disabled={!chatInput.trim() || isAiThinking}
-                    className="p-1.5 bg-gradient-to-r from-brand-primary to-cyan-500 text-white rounded-xl flex items-center justify-center hover:opacity-90 disabled:opacity-40 transition-all cursor-pointer"
+                    className="p-1.5 bg-emerald-500 hover:bg-emerald-400 disabled:opacity-40 text-slate-950 rounded-full flex items-center justify-center transition-all cursor-pointer"
+                    title="Send message"
                   >
                     <Send className="w-3.5 h-3.5" />
                   </button>
                 </div>
-              </div>
-
-              {/* Bottom Transfer Bar */}
-              <div className="flex items-center justify-between text-[10px] text-slate-400 pt-0.5">
-                <span className="flex items-center gap-1">
-                  <Sparkles className="w-3 h-3 text-cyan-400" />
-                  AI Concierge First
-                </span>
-                <button
-                  type="button"
-                  onClick={() => handleTransferToWhatsApp()}
-                  className="text-emerald-400 hover:text-emerald-300 font-bold flex items-center gap-1 hover:underline cursor-pointer"
-                >
-                  <MessageCircle className="w-3 h-3" />
-                  Direct to Samson's WhatsApp →
-                </button>
               </div>
             </form>
 
           </div>
         )}
 
-        {/* Circular Premium WhatsApp Chatbot Trigger */}
+        {/* Circular WhatsApp Trigger Button */}
         <div className="relative group flex items-center">
-          {/* Tooltip Badge beside circle (only on cursor hover) */}
           {!showQuickChat && (
             <div 
               className="absolute right-full top-1/2 -translate-y-1/2 mr-3 bg-slate-950/95 border border-white/20 text-white text-[11px] font-bold py-2 px-3.5 rounded-full shadow-2xl whitespace-nowrap opacity-0 group-hover:opacity-100 scale-95 group-hover:scale-100 transition-all duration-300 pointer-events-none group-hover:pointer-events-auto flex items-center gap-2 cursor-pointer"
               onClick={handleWhatsAppClick}
             >
               <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-              <span>AI Chatbot & WhatsApp Transfer</span>
+              <span>Chat with Samson</span>
             </div>
           )}
 
           <button
             onClick={handleWhatsAppClick}
             className="w-14 h-14 rounded-full bg-gradient-to-tr from-emerald-600 via-emerald-500 to-teal-400 hover:from-emerald-500 hover:to-emerald-300 text-white flex items-center justify-center shadow-[0_10px_30px_rgba(16,185,129,0.4)] border-2 border-emerald-300/30 hover:scale-110 active:scale-95 transition-all duration-300 cursor-pointer relative"
-            aria-label="Chat with Whizway AI & Samson B on WhatsApp"
-            title="Chat with Whizway AI & Samson B on WhatsApp"
+            aria-label="Chat with Samson on WhatsApp"
+            title="Chat with Samson on WhatsApp"
           >
             <MessageCircle className="w-6 h-6 fill-white/20 stroke-[2.2]" />
-            {/* Pulsing online badge */}
             <span className="w-3.5 h-3.5 rounded-full bg-emerald-400 border-2 border-slate-950 absolute top-0 right-0 animate-pulse" />
           </button>
         </div>
@@ -714,4 +615,5 @@ export default function WhatsAppButton() {
     </>
   );
 }
+
 

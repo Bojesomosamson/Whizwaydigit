@@ -58,6 +58,21 @@ export default function Header() {
     return () => clearInterval(timer);
   }, []);
 
+  // Lock body scroll when mobile menu is open
+  useEffect(() => {
+    if (mobileMenuOpen) {
+      document.body.style.overflow = 'hidden';
+      document.body.style.touchAction = 'none';
+    } else {
+      document.body.style.overflow = '';
+      document.body.style.touchAction = '';
+    }
+    return () => {
+      document.body.style.overflow = '';
+      document.body.style.touchAction = '';
+    };
+  }, [mobileMenuOpen]);
+
   // Close dropdowns on route changes
   useEffect(() => {
     setMobileMenuOpen(false);
@@ -348,8 +363,11 @@ export default function Header() {
 
       {/* Mobile & Tablet Drawer Navigation */}
       {mobileMenuOpen && (
-        <div className="lg:hidden fixed inset-x-0 top-[60px] bottom-0 bg-slate-950/98 backdrop-blur-xl border-t border-white/10 z-40 overflow-y-auto animate-fade-in-up">
-          <div className="px-4 py-6 space-y-3 text-left max-w-md mx-auto">
+        <div 
+          style={{ touchAction: 'pan-y' }}
+          className="lg:hidden fixed inset-x-0 top-[60px] h-[calc(100dvh-60px)] bg-slate-950/98 backdrop-blur-xl border-t border-white/10 z-50 overflow-y-auto overscroll-contain animate-fade-in-up"
+        >
+          <div className="px-4 py-6 space-y-3 text-left max-w-md mx-auto pb-24">
 
             {/* Home */}
             <div
