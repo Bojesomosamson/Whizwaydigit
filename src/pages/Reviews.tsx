@@ -27,7 +27,7 @@ export default function Reviews() {
   const [lightboxImg, setLightboxImg] = useState<string | null>(null);
   const [activeVideoUrl, setActiveVideoUrl] = useState<string | null>(null);
   const [activeVideoClient, setActiveVideoClient] = useState<string>('');
-  const [platformFilter, setPlatformFilter] = useState<'all' | 'upwork' | 'fiverr' | 'gmb'>('all');
+  const [platformFilter, setPlatformFilter] = useState<'all' | 'upwork' | 'contra' | 'gmb'>('all');
 
   const filteredScreenshots = freelanceReviewsScreenshots.filter((item) => {
     if (platformFilter === 'all') return true;
@@ -190,9 +190,9 @@ export default function Reviews() {
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-4 border-b border-slate-100">
           <div className="space-y-3">
             <span className="text-xs font-mono font-bold tracking-widest uppercase text-brand-primary bg-brand-primary/10 px-2.5 py-1 rounded-md">VERIFIED MULTI-PLATFORM DELIVERY</span>
-            <h2 className="font-display font-extrabold text-2xl sm:text-3xl text-brand-secondary">Google, Upwork & Fiverr Reviews</h2>
+            <h2 className="font-display font-extrabold text-2xl sm:text-3xl text-brand-secondary">Google, Upwork & Contra Reviews</h2>
             <p className="text-sm text-slate-500 max-w-2xl leading-relaxed">
-              Transparent evidence of client feedback directly from Google My Business, Upwork, and Fiverr. Click any screenshot to inspect in full high-resolution detail.
+              Transparent evidence of client feedback directly from Google My Business, Upwork, and Contra. Click any screenshot to inspect in full high-resolution detail.
             </p>
           </div>
 
@@ -211,12 +211,16 @@ export default function Reviews() {
               <span className="text-[10px] opacity-80">↗</span>
             </a>
             <a
-              href="https://www.fiverr.com/whizwaydigit0?public_mode=true"
+              href="https://contra.com/bojesomosamson_7r8j3ji9/work?r=bojesomosamson_7r8j3ji9&redirectTo=%2Fbojesomosamson_7r8j3ji9%3FstartInquiry%3Dtrue"
               target="_blank"
               rel="noopener noreferrer"
-              className="px-4 py-2 bg-emerald-600 hover:bg-emerald-500 text-white rounded-xl text-xs font-bold shadow-sm transition-all flex items-center gap-1.5 cursor-pointer hover:scale-105 active:scale-95"
+              className="px-4 py-2 bg-slate-900 border border-amber-400/50 hover:border-amber-400 hover:bg-amber-500 hover:text-slate-950 text-amber-400 rounded-xl text-xs font-bold shadow-sm transition-all flex items-center gap-1.5 cursor-pointer hover:scale-105 active:scale-95"
+              title="Hire Samson on Contra"
             >
-              <span>Order on Fiverr</span>
+              <svg className="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24">
+                <path d="M12 0L14.59 8.41L23 11L14.59 13.59L12 22L9.41 13.59L1 11L9.41 8.41L12 0Z"/>
+              </svg>
+              <span>Hire on Contra</span>
               <span className="text-[10px] opacity-80">↗</span>
             </a>
             <a
@@ -264,14 +268,14 @@ export default function Reviews() {
             <span>Upwork ({freelanceReviewsScreenshots.filter((r) => r.platform === 'upwork').length})</span>
           </button>
           <button
-            onClick={() => setPlatformFilter('fiverr')}
+            onClick={() => setPlatformFilter('contra')}
             className={`px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer whitespace-nowrap flex items-center gap-1.5 ${
-              platformFilter === 'fiverr'
-                ? 'bg-emerald-600 text-white shadow-md'
+              platformFilter === 'contra'
+                ? 'bg-amber-500 text-slate-950 shadow-md'
                 : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
             }`}
           >
-            <span>Fiverr ({freelanceReviewsScreenshots.filter((r) => r.platform === 'fiverr').length})</span>
+            <span>Contra ({freelanceReviewsScreenshots.filter((r) => r.platform === 'contra').length})</span>
           </button>
         </div>
 
@@ -306,14 +310,14 @@ export default function Reviews() {
                           ? 'bg-blue-100 text-blue-800'
                           : review.platform === 'upwork'
                           ? 'bg-emerald-100 text-emerald-800'
-                          : 'bg-emerald-50 text-emerald-700'
+                          : 'bg-amber-100 text-amber-900'
                       }`}
                     >
                       {review.platform === 'gmb'
                         ? 'Google Review'
                         : review.platform === 'upwork'
                         ? 'Upwork Review'
-                        : 'Fiverr Review'}
+                        : 'Contra Review'}
                     </span>
                     <div className="flex text-amber-400 gap-0.5">
                       {[...Array(5)].map((_, i) => (

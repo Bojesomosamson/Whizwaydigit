@@ -114,7 +114,7 @@ export default function Footer() {
     },
     {
       name: 'Contra',
-      url: 'https://contra.com/bojesomosamson_7r8j3ji9/work?r=bojesomosamson_7r8j3ji9',
+      url: 'https://contra.com/bojesomosamson_7r8j3ji9/work?r=bojesomosamson_7r8j3ji9&redirectTo=%2Fbojesomosamson_7r8j3ji9%3FstartInquiry%3Dtrue',
       icon: (
         <svg className="w-4 h-4 fill-current text-amber-400 group-hover:text-white transition-colors" viewBox="0 0 24 24">
           <path d="M12 0L14.59 8.41L23 11L14.59 13.59L12 22L9.41 13.59L1 11L9.41 8.41L12 0Z"/>

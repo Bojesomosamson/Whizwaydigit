@@ -24,7 +24,7 @@ export interface FreelanceReviewScreenshot {
   id: string;
   url: string;
   title: string;
-  platform: 'upwork' | 'fiverr' | 'gmb';
+  platform: 'upwork' | 'contra' | 'gmb';
   clientName?: string;
   rating?: number;
 }
@@ -183,7 +183,7 @@ export const cloudinaryPortfolioData: CloudinaryPortfolioItem[] = [
   {
     id: 'cp21',
     url: 'https://res.cloudinary.com/h4ihjmt1/image/upload/v1784636951/mockup_fiverr_vlezbh.webp',
-    title: 'Fiverr Client Platform Setup',
+    title: 'Custom Client Platform Architecture',
     category: 'custom-dev'
   },
   {
@@ -424,29 +424,29 @@ export const freelanceReviewsScreenshots: FreelanceReviewScreenshot[] = [
   {
     id: 'rev-fiv1',
     url: 'https://res.cloudinary.com/h4ihjmt1/image/upload/v1784648688/photo_2026-07-21_16-36-35_vxpfmh.jpg',
-    title: 'Fiverr Mobile UI/UX Refactoring Review',
-    platform: 'fiverr',
+    title: 'Mobile UI/UX Refactoring Review',
+    platform: 'contra',
     rating: 5
   },
   {
     id: 'rev-fiv2',
     url: 'https://res.cloudinary.com/h4ihjmt1/image/upload/v1784648688/photo_2026-07-21_16-36-32_gqdzgs.jpg',
-    title: 'Fiverr Boutique Shopify Redesign Review',
-    platform: 'fiverr',
+    title: 'Boutique Shopify Redesign Review',
+    platform: 'contra',
     rating: 5
   },
   {
     id: 'rev-fiv3',
     url: 'https://res.cloudinary.com/h4ihjmt1/image/upload/v1784648689/photo_2026-07-21_16-36-38_jhzwhk.jpg',
-    title: 'Fiverr Custom Integration Review',
-    platform: 'fiverr',
+    title: 'Custom Integration Review',
+    platform: 'contra',
     rating: 5
   },
   {
     id: 'rev-fiv4',
     url: 'https://res.cloudinary.com/h4ihjmt1/image/upload/v1784648689/photo_2026-07-21_16-36-27_hznbuw.jpg',
-    title: 'Fiverr 5-Star Web Development Review',
-    platform: 'fiverr',
+    title: '5-Star Web Development Review',
+    platform: 'contra',
     rating: 5
   },
   {

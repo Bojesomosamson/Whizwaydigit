@@ -129,8 +129,8 @@ export default function WhatsAppButton() {
   const chatMediaRecorderRef = useRef<MediaRecorder | null>(null);
   const messagesEndRef = useRef<HTMLDivElement | null>(null);
 
-  // Independent draggable widgets for Fiverr & Upwork
-  const fiverrWidget = useDraggableWidget(20, 220);
+  // Independent draggable widgets for Contra & Upwork
+  const contraWidget = useDraggableWidget(20, 220);
   const upworkWidget = useDraggableWidget(20, 275);
 
   const scrollToBottom = () => {
@@ -363,29 +363,31 @@ export default function WhatsAppButton() {
 
   return (
     <>
-      {/* 1. SEPARATE MOVABLE FIVERR FLOATING CIRCULAR GLASS BUTTON */}
-      {fiverrWidget.pos && (
+      {/* 1. SEPARATE MOVABLE CONTRA FLOATING CIRCULAR GLASS BUTTON */}
+      {contraWidget.pos && (
         <div
-          style={{ left: `${fiverrWidget.pos.x}px`, top: `${fiverrWidget.pos.y}px` }}
-          className="fixed z-40 hidden sm:flex items-center gap-1 bg-transparent backdrop-blur-xs border border-slate-300/40 dark:border-white/20 hover:border-emerald-400 p-1 rounded-full shadow-md hover:shadow-xl transition-all select-none group"
+          style={{ left: `${contraWidget.pos.x}px`, top: `${contraWidget.pos.y}px` }}
+          className="fixed z-40 hidden sm:flex items-center gap-1 bg-transparent backdrop-blur-xs border border-slate-300/40 dark:border-white/20 hover:border-amber-400 p-1 rounded-full shadow-md hover:shadow-xl transition-all select-none group"
         >
           <div
-            onMouseDown={fiverrWidget.handleMouseDown}
-            onTouchStart={fiverrWidget.handleTouchStart}
+            onMouseDown={contraWidget.handleMouseDown}
+            onTouchStart={contraWidget.handleTouchStart}
             className="p-1 text-slate-400 hover:text-white cursor-grab active:cursor-grabbing flex items-center justify-center rounded-full hover:bg-white/10 transition-colors"
-            title="Drag Fiverr button"
+            title="Drag Contra button"
           >
             <GripVertical className="w-3 h-3" />
           </div>
 
           <a
-            href="https://www.fiverr.com/whizwaydigit0?public_mode=true"
+            href="https://contra.com/bojesomosamson_7r8j3ji9/work?r=bojesomosamson_7r8j3ji9&redirectTo=%2Fbojesomosamson_7r8j3ji9%3FstartInquiry%3Dtrue"
             target="_blank"
             rel="noopener noreferrer"
-            className="w-10 h-10 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white flex items-center justify-center shadow-md hover:scale-110 active:scale-95 transition-all cursor-pointer font-extrabold text-xs tracking-tighter"
-            title="Order on Fiverr (Verified Pro)"
+            className="w-10 h-10 rounded-full bg-slate-900 border border-amber-400/50 hover:border-amber-400 hover:bg-amber-500 hover:text-slate-950 text-amber-400 flex items-center justify-center shadow-md hover:scale-110 active:scale-95 transition-all cursor-pointer font-extrabold text-xs"
+            title="Hire Samson on Contra (Independent Pro)"
           >
-            fi
+            <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24">
+              <path d="M12 0L14.59 8.41L23 11L14.59 13.59L12 22L9.41 13.59L1 11L9.41 8.41L12 0Z"/>
+            </svg>
           </a>
         </div>
       )}

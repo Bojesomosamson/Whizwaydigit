@@ -688,8 +688,8 @@ export default function Home() {
                   <Star key={i} className="w-4 h-4 fill-amber-400" />
                 ))}
               </div>
-              <span className="px-2.5 py-0.5 bg-purple-50 text-purple-700 text-[10px] font-bold font-mono rounded-md border border-purple-200">
-                FIVERR TOP RATED
+              <span className="px-2.5 py-0.5 bg-amber-50 text-amber-700 text-[10px] font-bold font-mono rounded-md border border-amber-200">
+                CONTRA VERIFIED PRO
               </span>
             </div>
             <p className="text-xs sm:text-sm text-slate-700 leading-relaxed font-sans italic">
@@ -698,7 +698,7 @@ export default function Home() {
             <div className="pt-2 border-t border-slate-100 flex items-center justify-between">
               <div>
                 <h4 className="font-display font-bold text-xs text-slate-900">Brand CEO</h4>
-                <p className="text-[10px] text-slate-500">Fiverr Verified Client</p>
+                <p className="text-[10px] text-slate-500">Contra Verified Client</p>
               </div>
             </div>
           </div>
@@ -901,12 +901,15 @@ export default function Home() {
               <ArrowRight className="w-4 h-4" />
             </button>
             <a
-              href="https://www.fiverr.com/whizwaydigit0?public_mode=true"
+              href="https://contra.com/bojesomosamson_7r8j3ji9/work?r=bojesomosamson_7r8j3ji9&redirectTo=%2Fbojesomosamson_7r8j3ji9%3FstartInquiry%3Dtrue"
               target="_blank"
               rel="noreferrer"
-              className="px-6 py-3.5 bg-white/5 border border-white/10 hover:bg-white/10 hover:border-brand-primary text-white font-bold rounded-xl transition-all duration-300 cursor-pointer flex items-center justify-center gap-1.5"
+              className="px-6 py-3.5 bg-white/5 border border-white/10 hover:bg-white/10 hover:border-amber-400 text-white font-bold rounded-xl transition-all duration-300 cursor-pointer flex items-center justify-center gap-2"
             >
-              Contact me on Fiverr
+              <svg className="w-4 h-4 fill-current text-amber-400" viewBox="0 0 24 24">
+                <path d="M12 0L14.59 8.41L23 11L14.59 13.59L12 22L9.41 13.59L1 11L9.41 8.41L12 0Z"/>
+              </svg>
+              <span>Hire me on Contra</span>
             </a>
           </div>
         </div>
