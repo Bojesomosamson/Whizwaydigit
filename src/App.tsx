@@ -10,59 +10,38 @@ import Header from './components/Header';
 import Footer from './components/Footer';
 import WhatsAppButton from './components/WhatsAppButton';
 import Preloader from './components/Preloader';
-import CustomCursor from './components/CustomCursor';
+import ErrorBoundary from './components/ErrorBoundary';
+import { PhoneCall } from 'lucide-react';
 
-// Pages
 import Home from './pages/Home';
-import About from './pages/About';
-import Services from './pages/Services';
-import WebsiteDevelopment from './pages/WebsiteDevelopment';
-import Optimization from './pages/Optimization';
-import Automation from './pages/Automation';
 import Portfolio from './pages/Portfolio';
-import CaseStudies from './pages/CaseStudies';
+import Services from './pages/Services';
 import Reviews from './pages/Reviews';
-import Pricing from './pages/Pricing';
+import About from './pages/About';
 import Blog from './pages/Blog';
-import FAQ from './pages/FAQ';
-import Contact from './pages/Contact';
 import BookACall from './pages/BookACall';
 import Legal from './pages/Legal';
 import ThankYou from './pages/ThankYou';
 import NotFound from './pages/NotFound';
 
 function AppContent() {
-  const { state } = useRouter();
+  const { state, navigate } = useRouter();
 
   const renderPage = () => {
     switch (state.page) {
       case 'home':
         return <Home />;
-      case 'about':
-        return <About />;
+      case 'work':
+        return <Portfolio />;
       case 'services':
         return <Services />;
-      case 'website-development':
-        return <WebsiteDevelopment />;
-      case 'optimization':
-        return <Optimization />;
-      case 'automation':
-        return <Automation />;
-      case 'portfolio':
-        return <Portfolio />;
-      case 'case-studies':
-        return <CaseStudies />;
       case 'reviews':
         return <Reviews />;
-      case 'pricing':
-        return <Pricing />;
+      case 'about':
+        return <About />;
       case 'blog':
         return <Blog />;
-      case 'faq':
-        return <FAQ />;
-      case 'contact':
-        return <Contact />;
-      case 'book-a-call':
+      case 'book':
         return <BookACall />;
       case 'privacy-policy':
       case 'terms-conditions':
@@ -78,25 +57,31 @@ function AppContent() {
   };
 
   return (
-    <div className="min-h-screen bg-white flex flex-col font-sans selection:bg-brand-primary/20 selection:text-brand-secondary">
-      {/* Interactive Cursor Effect */}
-      <CustomCursor />
-
-      {/* Brand Preloader */}
+    <div className="min-h-screen bg-[var(--bg-page)] text-[var(--text-primary)] flex flex-col font-sans selection:bg-[#D4262C]/25 selection:text-[var(--text-primary)]">
       <Preloader />
-
-      {/* Sticky Header Mega Menu */}
       <Header />
 
-      {/* Main Content View with transition class */}
-      <main className="flex-grow pt-16">
-        {renderPage()}
+      <main className="flex-grow pt-[64px] sm:pt-[68px]">
+        <ErrorBoundary>{renderPage()}</ErrorBoundary>
       </main>
 
-      {/* Primary Footer Grid */}
       <Footer />
 
-      {/* Floating Communication Widget */}
+      {/* Mobile sticky Book a free call bar (desktop uses sticky header CTA) */}
+      {state.page !== 'book' && (
+        <div className="fixed bottom-5 left-4 z-40 sm:hidden">
+          <button
+            type="button"
+            onClick={() => navigate('/book')}
+            className="min-h-[44px] px-4 py-2.5 bg-[#D4262C] hover:bg-[#B81E24] text-white font-display font-bold text-xs rounded-xl shadow-lg flex items-center gap-2 cursor-pointer"
+          >
+            <PhoneCall className="w-3.5 h-3.5" aria-hidden="true" />
+            <span>Book a free call</span>
+          </button>
+        </div>
+      )}
+
+      {/* Single floating WhatsApp contact button */}
       <WhatsAppButton />
     </div>
   );

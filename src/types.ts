@@ -16,12 +16,15 @@ export interface ServiceFAQ {
 
 export interface ServiceItem {
   id: string;
+  stageNumber: string;
   name: string;
   slug: string;
-  iconName: string; // matches Lucide icons dynamically
+  iconName: string;
   tagline: string;
+  whoItIsFor: string;
   briefDescription: string;
   fullDescription: string;
+  included: string[];
   benefits: ServiceBenefit[];
   process: ServiceProcessStep[];
   faq: ServiceFAQ[];
@@ -41,23 +44,44 @@ export interface ProjectTestimonial {
   company: string;
 }
 
+export type ProjectWorkStatus = 'Client work' | 'Concept' | 'Audit';
+
 export interface ProjectItem {
   id: string;
   title: string;
   slug: string;
-  category: 'web-design' | 'e-commerce' | 'custom-dev' | 'marketing';
+  category: 'shopify-store' | 'cro' | 'replo-landing' | 'audit' | string;
+  projectStatus: ProjectWorkStatus;
   client: string;
+  industry?: string;
   year: string;
+  platformBadge?: string;
+  metricBadge?: string;
+  keyMetricText?: string;
   tagline: string;
   description: string;
+  role?: string;
+  servicesProvided?: string[];
+  isConcept?: boolean;
+  disclaimer?: string;
   problem: string;
+  whatIDid: string;
+  howIDidIt: string;
   solution: string;
+  strategy?: string;
+  tags?: string[];
+  objectives?: string[];
+  processSteps?: { step: string; title: string; desc: string }[];
+  keyFeatures?: string[];
+  technologies?: string[];
   results: string[];
   metrics: ProjectMetric[];
   testimonial?: ProjectTestimonial;
   liveUrl?: string;
-  imageColor: string; // for high-end gradient visual representation
-  imageUrl?: string; // real portfolio screenshots
+  imageColor: string;
+  imageUrl?: string;
+  mobileImageUrl?: string;
+  desktopImageUrl?: string;
 }
 
 export interface BlogPostAuthor {
@@ -66,69 +90,59 @@ export interface BlogPostAuthor {
   avatarUrl: string;
 }
 
+export type BlogCategorySlug =
+  | 'shopify-cro'
+  | 'shopify-seo-ai'
+  | 'store-design'
+  | 'audits-case-notes'
+  | 'tools-apps'
+  | 'shopify-marketing-automation';
+
 export interface BlogPostItem {
   id: string;
   title: string;
   slug: string;
-  category: 'insights' | 'marketing' | 'tech' | 'design';
+  category: BlogCategorySlug | string;
+  categoryLabel?: string;
+  status?: 'published' | 'draft';
+  scheduledDate?: string;
+  scheduledDay?: 'Mon' | 'Wed' | 'Fri';
   excerpt: string;
-  content: string; // markdown or standard text with formatting
+  inShort?: string[];
+  content: string;
   author: BlogPostAuthor;
   date: string;
+  updatedAt?: string;
   readTime: string;
   tags: string[];
   imageColor: string;
-}
-
-export interface ResourceItem {
-  id: string;
-  title: string;
-  slug: string;
-  description: string;
-  category: 'e-book' | 'checklist' | 'template' | 'guide';
-  downloadCount: string;
-  fileSize: string;
-  iconName: string;
+  coverImageUrl?: string;
+  focusKeywords?: string[];
+  aiAnswerSummary?: string;
+  faqItems?: { question: string; answer: string }[];
+  publishedAtIso?: string;
+  isCustomUserPost?: boolean;
+  views?: number;
+  commentsCount?: number;
 }
 
 export interface ContactSubmission {
   name: string;
   email: string;
-  phone: string;
-  country: string;
-  businessName: string;
-  website: string;
-  projectBudget: string;
-  projectType: string;
-  message: string;
-  preferredContact: 'email' | 'phone' | 'whatsapp';
-  fileUploadedName?: string;
-}
-
-export interface BookingDetails {
-  name: string;
-  email: string;
-  date: string;
-  timeSlot: string;
-  notes: string;
+  whatsapp?: string;
+  storeUrl?: string;
+  biggestProblem: string;
+  honeypot?: string;
 }
 
 export type PageName =
   | 'home'
-  | 'about'
+  | 'work'
   | 'services'
-  | 'website-development'
-  | 'optimization'
-  | 'automation'
-  | 'portfolio'
-  | 'case-studies'
   | 'reviews'
-  | 'pricing'
+  | 'about'
   | 'blog'
-  | 'resources'
-  | 'faq'
-  | 'contact'
-  | 'book-a-call'
+  | 'book'
   | 'privacy-policy'
   | 'terms-conditions'
   | 'refund-policy'

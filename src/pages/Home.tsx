@@ -1,971 +1,1046 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useRouter } from '../context/RouterContext';
-import { servicesData } from '../data/services';
-import { projectsData } from '../data/projects';
-import { blogData } from '../data/blog';
+import { projectsData, ExtendedProjectItem } from '../data/projects';
 import {
+  founderImages,
   cloudinaryPortfolioData,
   croProofsData,
-  salesProofsData,
-  clientVideosData,
-  freelanceReviewsScreenshots,
-  founderImages
+  clientVideosData
 } from '../data/cloudinary_assets';
+import { getAllBlogPosts } from '../services/blogStorage';
+import { OWNER_CONTACT } from '../data/creator_profiles';
 import {
-  Sparkles,
   ArrowRight,
-  TrendingUp,
-  Award,
-  Zap,
-  CheckCircle,
-  ChevronDown,
-  ShieldAlert,
-  Star,
-  Users,
-  Clock,
-  Laptop,
-  ChevronLeft,
-  ChevronRight,
-  Maximize2,
+  PhoneCall,
   Play,
-  ArrowUpRight,
-  ExternalLink,
+  Maximize2,
   X,
-  Volume2,
-  VolumeX,
-  ShieldCheck
+  ChevronDown,
+  ChevronUp,
+  MessageCircle,
+  Globe,
+  Mail,
+  Search,
+  Compass,
+  Layout,
+  Code2,
+  Rocket
 } from 'lucide-react';
-
-function CountUpNumber({ end, decimals = 0, suffix = '', duration = 2000, textColor = 'text-slate-900' }: { end: number; decimals?: number; suffix?: string; duration?: number; textColor?: string }) {
-  const [val, setVal] = useState(0);
-
-  useEffect(() => {
-    let startTime: number | null = null;
-    let animationFrame: number;
-
-    const animate = (time: number) => {
-      if (!startTime) startTime = time;
-      const progress = Math.min((time - startTime) / duration, 1);
-      const easeOut = 1 - Math.pow(1 - progress, 3);
-      setVal(easeOut * end);
-
-      if (progress < 1) {
-        animationFrame = requestAnimationFrame(animate);
-      }
-    };
-
-    animationFrame = requestAnimationFrame(animate);
-    return () => cancelAnimationFrame(animationFrame);
-  }, [end, duration]);
-
-  return (
-    <span className={`font-display font-extrabold text-4xl sm:text-5xl ${textColor} tracking-tight`}>
-      {val.toFixed(decimals)}
-      <span className="text-brand-primary">{suffix}</span>
-    </span>
-  );
-}
 
 export default function Home() {
   const { navigate } = useRouter();
-  const [activeFaq, setActiveFaq] = useState<number | null>(null);
-  
-  // Slider states
-  const [portfolioIndex, setPortfolioIndex] = useState(0);
-  const [lightboxImg, setLightboxImg] = useState<string | null>(null);
-  const [activeVideoUrl, setActiveVideoUrl] = useState<string | null>(null);
-  const [activeVideoClient, setActiveVideoClient] = useState<string>('');
-  const [videoMuted, setVideoMuted] = useState(false);
-  const [isHoveringSlider, setIsHoveringSlider] = useState(false);
 
-  const totalPortfolioItems = cloudinaryPortfolioData.length;
+  const [selectedProject, setSelectedProject] = useState<ExtendedProjectItem | null>(null);
+  const [lightboxImg, setLightboxImg] = useState<{ url: string; title: string } | null>(null);
+  const [activeVideo, setActiveVideo] = useState<{ url: string; name: string; role: string } | null>(null);
+  const [proofTab, setProofTab] = useState<'before-after' | 'snapshots'>('before-after');
+  const [openFaq, setOpenFaq] = useState<number | null>(0);
 
-  // Auto-play sliding carousel when not hovering
+  // Close active modal on Escape key
   useEffect(() => {
-    if (isHoveringSlider) return;
-    const interval = setInterval(() => {
-      setPortfolioIndex((prev) => (prev + 1) % totalPortfolioItems);
-    }, 4500);
-    return () => clearInterval(interval);
-  }, [isHoveringSlider, totalPortfolioItems]);
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setSelectedProject(null);
+        setLightboxImg(null);
+        setActiveVideo(null);
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, []);
 
-  const stats = [
-    { label: 'Client Revenue Generated', value: '$12M+' },
-    { label: 'Core Web Vitals Speed', value: '<400ms' },
-    { label: 'Active Platforms Built', value: '140+' },
-    { label: 'Lighthouse Score Target', value: '98%' }
-  ];
-
-  const partners = [
-    'Stripe Partner', 'Shopify Experts', 'AWS Certified', 'Framer Guild', 'WordPress VIP'
-  ];
-
-  const highlights = [
+  const homeFaqs = [
     {
-      title: 'Lightning Fast Loading Speed',
-      desc: 'We build clean websites without slow plugins. Your pages open instantly so visitors stay on your site and buy.',
-      icon: <Zap className="w-5 h-5 text-amber-500" />
+      q: 'What kind of stores do you work on?',
+      a: 'I focus strictly on Shopify and Shopify Plus stores, including Shopify 2.0 themes, Liquid sections, Replo, GemPages, PageFly, and Shogun.'
     },
     {
-      title: 'Modern & Professional Look',
-      desc: 'Beautiful layouts, clear typography, and easy navigation that make your brand look established and trustworthy right away.',
-      icon: <Award className="w-5 h-5 text-blue-500" />
+      q: 'Will my store go offline while you redesign it?',
+      a: 'No. I work in a duplicate Shopify theme or draft Replo page and only publish after you inspect and approve every detail.'
     },
     {
-      title: 'Built To Increase Your Sales',
-      desc: 'Every page is designed to guide visitors smoothly toward taking action, booking calls, and placing orders.',
-      icon: <TrendingUp className="w-5 h-5 text-emerald-500" />
+      q: 'Who handles the design and development work?',
+      a: 'I handle every project directly from audit to launch. You talk straight with me—Samson Bojesomo—never through account managers.'
+    },
+    {
+      q: 'Do you show real client work vs portfolio concepts?',
+      a: 'Yes. Every item in my portfolio is clearly labeled as Client work, Concept, or Audit, with unverified numbers kept out.'
+    },
+    {
+      q: 'How much do Shopify projects cost?',
+      a: 'Pricing depends on whether you need a focused landing page, a CRO cleanup, or a full store build. Request a free audit or call for a clear quote.'
+    },
+    {
+      q: 'How do I get started?',
+      a: 'Book a free call or send your store URL through the audit form. I will inspect your mobile buying path and reply with plain-English next steps.'
     }
   ];
 
-  const toggleFaq = (index: number) => {
-    setActiveFaq(activeFaq === index ? null : index);
-  };
+  useEffect(() => {
+    const existing = document.getElementById('home-faq-schema');
+    if (existing) existing.remove();
+    const script = document.createElement('script');
+    script.id = 'home-faq-schema';
+    script.type = 'application/ld+json';
+    script.textContent = JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: homeFaqs.map((item) => ({
+        '@type': 'Question',
+        name: item.q,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: item.a
+        }
+      }))
+    });
+    document.head.appendChild(script);
+    return () => {
+      const el = document.getElementById('home-faq-schema');
+      if (el) el.remove();
+    };
+  }, []);
 
-  const  homeFaqs = [
+  const publishedPosts = getAllBlogPosts(false).slice(0, 3);
+  const featuredWork = projectsData.slice(0, 6);
+  const proofSnapshots = cloudinaryPortfolioData.slice(0, 6);
+
+  const coreServices = [
+    { title: 'Shopify Store Design', stage: 'Stage 02 · Build' },
+    { title: 'Replo Landing Pages', stage: 'Stage 02 · Build' },
+    { title: 'CRO & Checkout Flow', stage: 'Stage 04 · Get customers' },
+    { title: 'Speed & Technical SEO', stage: 'Stage 03 · Speed & SEO' },
+    { title: 'Email & Retention Flows', stage: 'Stage 05 · Keep customers' },
+    { title: 'Shopify Flow Automation', stage: 'Stage 06 · Automate' }
+  ];
+
+  const skillTools = [
+    'SHOPIFY 2.0',
+    'LIQUID',
+    'REPLO',
+    'GEMPAGES',
+    'PAGEFLY',
+    'SHOGUN',
+    'FIGMA',
+    'FRAMER',
+    'KLAVIYO',
+    'SHOPIFY FLOW',
+    'GA4',
+    'CLARITY'
+  ];
+
+  const workProcess = [
     {
-      q: 'What is your core design philosophy?',
-      a: 'We believe premium design isn\'t just art; it is a measurable business pipeline. We threw out traditional slow templates to craft bespoke, glassmorphic interfaces designed to establish immediate brand trust, load instantly on mobile, and drive conversions.'
+      step: '01',
+      title: 'AUDIT',
+      desc: 'Combine storefront UX checks with Shopify Analytics, Google Analytics 4 (GA4), sessions, add-to-cart, and checkout data to uncover 100% of conversion leaks.',
+      Icon: Search
     },
     {
-      q: 'Do you display standardized pricing charts?',
-      a: 'No. Every project is completely unique. We formulate bespoke custom quotes based on your exact speed, catalog, and software specifications. This guarantees you only pay for exactly what your brand requires to scale.'
+      step: '02',
+      title: 'PLAN',
+      desc: 'Map prioritized fixes and clean page wireframes before modifying theme code.',
+      Icon: Compass
     },
     {
-      q: 'How do project payments work?',
-      a: "Once we've discussed your project, agreed on the scope of work, and finalized the pricing, you can securely make payment using any of the following methods:\n\n• Direct bank transfer to the official payment details provided by WhizwayDigit (Samson).\n• Cryptocurrency payment (USDT, BTC, or ETH).\n• Place your order through any of our trusted freelancing platforms if you prefer the added protection of an escrow payment system.\n\nWork begins once payment has been confirmed."
+      step: '03',
+      title: 'DESIGN',
+      desc: 'Craft clear above-the-fold layouts, variant selectors, and proof blocks.',
+      Icon: Layout
+    },
+    {
+      step: '04',
+      title: 'BUILD',
+      desc: 'Develop fast Shopify 2.0 sections or Replo pages in a duplicate staging theme.',
+      Icon: Code2
+    },
+    {
+      step: '05',
+      title: 'LAUNCH',
+      desc: 'Test mobile buying paths, publish cleanly, and verify GA4 & Clarity tracking.',
+      Icon: Rocket
     }
+  ];
+
+  const heroStats = [
+    { value: '390+', label: 'Shopify Projects Delivered' },
+    { value: '7+', label: 'Years of Shopify Experience' },
+    { value: '4.9/5', star: '★', label: 'Average Client Rating' },
+    { value: '210+', label: 'Reviews' }
   ];
 
   return (
-    <div className="space-y-24 pb-20 animate-fade-in">
-      
-      {/* 1. DARK PREMIUM HERO SECTION */}
-      <section className="relative bg-brand-dark pt-16 sm:pt-20 pb-16 overflow-hidden border-b border-white/5">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_30%,#0D6EFD,transparent_45%)] opacity-35" />
-        <div className="absolute top-1/2 right-1/4 w-[400px] h-[400px] bg-brand-accent/15 rounded-full filter blur-[120px]" />
-        
-        {/* Giant background scrolling text */}
-        <div className="absolute bottom-2 left-0 right-0 overflow-hidden pointer-events-none select-none z-0 opacity-10">
-          <div className="animate-marquee-left flex items-center gap-12 font-display font-extrabold text-[70px] sm:text-[100px] lg:text-[120px] uppercase leading-none whitespace-nowrap"
-            style={{ WebkitTextStroke: '1px rgba(255, 255, 255, 0.5)', color: 'transparent' }}
-          >
-            <span>WHIZWAYDIGIT</span>
-            <span>•</span>
-            <span>HIGH CONVERTING WEBSITES</span>
-            <span>•</span>
-            <span>WHIZWAYDIGIT</span>
-            <span>•</span>
-            <span>HIGH CONVERTING WEBSITES</span>
-            <span>•</span>
+    <div className="bg-[#02113B] text-white text-left">
+      {/* =====================================================================
+          BAND 1: EDITORIAL POSTER HERO (NAVY + MOVING WHIZWAYDIGIT + CUTOUT PORTRAIT)
+          ===================================================================== */}
+      <section className="bg-[#02113B] border-b border-white/14 pt-6 sm:pt-8 overflow-hidden">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          {/* Top Editorial Micro-Header */}
+          <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-white/12 text-[11px] sm:text-xs font-mono tracking-wider text-[#9EC0FF] uppercase">
+            <span>Shopify Store Designer · CRO Specialist</span>
+            <span>Open for Shopify Projects</span>
           </div>
         </div>
 
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-            
-            {/* Left Content Column */}
-            <div className="lg:col-span-7 space-y-6 text-left">
-              
-              {/* Eyebrow badge */}
-              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-cyan-500/10 border border-cyan-500/30 text-cyan-300 text-xs font-mono font-bold tracking-wider uppercase">
-                <span className="w-2 h-2 rounded-full bg-cyan-400 animate-pulse" />
-                <span>Web Architecture • CRO • AI & Automation Lab</span>
-              </div>
+        {/* Layered Template Stage: Moving WHIZWAYDIGIT Backdrop (z-0) -> Founder Cutout (z-10) -> Left & Right Columns (z-20) */}
+        <div className="relative pt-4 sm:pt-6 lg:min-h-[610px] xl:min-h-[650px] flex flex-col justify-end overflow-hidden">
+          {/* Ambient Crimson Studio Glow behind Founder Cutout */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 z-0"
+            style={{
+              backgroundImage:
+                'radial-gradient(ellipse 46% 58% at 50% 42%, rgba(212, 38, 44, 0.28), transparent 72%)'
+            }}
+          />
 
-              <h1 className="font-display font-extrabold text-4xl sm:text-5xl lg:text-6xl text-white leading-tight tracking-tight">
-                High-Converting Websites <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand-primary via-blue-400 to-white">That Grow Your Business</span>
-              </h1>
-
-              <p className="text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl font-sans">
-                Hi, I'm Samson Bojesomo. I build fast, high-converting websites with WordPress, Shopify, and custom React. I also help businesses use AI, automation, and smart workflows to save time, improve efficiency, and turn more visitors into customers.
-              </p>
-
-              {/* CTAs */}
-              <div className="flex flex-wrap items-center gap-4 pt-2">
-                <button
-                  onClick={() => navigate('/contact')}
-                  className="px-6 py-3.5 bg-gradient-to-r from-brand-primary to-brand-accent text-white font-bold rounded-xl shadow-[0_0_30px_rgba(13,110,253,0.3)] hover:shadow-[0_0_40px_rgba(13,110,253,0.5)] hover:scale-[1.02] active:scale-95 transition-all duration-300 flex items-center gap-2 cursor-pointer"
-                >
-                  Start Your Project
-                  <ArrowRight className="w-4 h-4" />
-                </button>
-                <button
-                  onClick={() => navigate('/book-a-call')}
-                  className="px-6 py-3.5 bg-white/5 border border-white/10 hover:bg-white/10 text-white font-bold rounded-xl transition-all duration-300 flex items-center gap-2 cursor-pointer"
-                >
-                  Book a Free Call
-                </button>
-              </div>
-
-            </div>
-
-            {/* Right Column: Prominent Portrait Founder Display */}
-            <div className="lg:col-span-5 relative flex flex-col items-center justify-center">
-
-              {/* Pulsing visual glow effect */}
-              <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[380px] h-[380px] bg-brand-primary/20 rounded-full filter blur-[90px] pointer-events-none" />
-
-              {/* Full Portrait Founder Card */}
-              <div className="relative w-full max-w-md rounded-3xl overflow-hidden border border-white/20 bg-slate-900/90 shadow-2xl group">
-                
-                {/* Visual Portrait Container */}
-                <div className="relative w-full aspect-[4/5] sm:aspect-[3/4] overflow-hidden rounded-3xl bg-slate-950">
-                  <img
-                    src={founderImages.avatar2}
-                    alt="Samson Bojesomo - Founder & Lead Engineer @ WhizwayDigit"
-                    referrerPolicy="no-referrer"
-                    className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-700"
-                  />
-                  
-                  {/* Top Bar with Status & Rating Badges (Responsive No-Overlap Layout) */}
-                  <div className="absolute top-3 sm:top-4 left-3 sm:left-4 right-3 sm:right-4 flex items-center justify-between gap-2 z-10">
-                    {/* Top Left Online Status */}
-                    <div className="bg-slate-950/90 backdrop-blur-md border border-white/15 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full flex items-center gap-1.5 shrink-0 shadow-lg">
-                      <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse shrink-0" />
-                      <span className="text-[9px] sm:text-[10px] font-mono font-bold text-emerald-300 uppercase tracking-wider whitespace-nowrap">
-                        Online & Available
-                      </span>
-                    </div>
-
-                    {/* Top Right Rating Badge */}
-                    <div className="bg-slate-950/90 backdrop-blur-md border border-white/15 px-2.5 py-1 sm:px-3.5 sm:py-2 rounded-xl sm:rounded-2xl shadow-xl flex items-center gap-1.5 sm:gap-2.5 shrink-0">
-                      <div className="w-5 h-5 sm:w-6 sm:h-6 rounded-md bg-amber-500/20 border border-amber-500/40 flex items-center justify-center shrink-0">
-                        <Star className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-amber-400 fill-amber-400" />
-                      </div>
-                      <div>
-                        <div className="text-[10px] sm:text-xs font-black text-white leading-tight whitespace-nowrap">
-                          5.0 / 5.0 Stars
-                        </div>
-                        <div className="hidden sm:block text-[9px] font-mono text-cyan-300 font-bold whitespace-nowrap">
-                          190+ Verified Projects
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Bottom Overlay Founder Info Box */}
-                  <div className="absolute bottom-4 left-4 right-4 p-4 rounded-2xl bg-slate-950/90 backdrop-blur-md border border-white/20 shadow-2xl flex items-center justify-between z-10">
-                    <div>
-                      <h3 className="font-display font-black text-lg sm:text-xl text-white tracking-tight leading-tight">
-                        Samson Bojesomo
-                      </h3>
-                      <p className="text-xs font-mono font-bold text-cyan-400 mt-0.5">
-                        Founder & Web Architect @ WhizwayDigit
-                      </p>
-                    </div>
-                    <button 
-                      onClick={() => navigate('/about')}
-                      className="w-10 h-10 rounded-xl bg-cyan-500/20 border border-cyan-500/40 hover:bg-cyan-500/40 text-cyan-300 flex items-center justify-center transition-all cursor-pointer shrink-0"
-                      title="View Founder Profile"
+          {/* Layer 0: Smooth Moving WHIZWAYDIGIT Crimson Backdrop */}
+          <div
+            aria-hidden="true"
+            className="relative lg:absolute lg:inset-x-0 lg:top-4 z-0 pointer-events-none select-none overflow-hidden"
+          >
+            <div className="flex w-max animate-hero-marquee">
+              {[0, 1].map((half) => (
+                <div key={half} className="flex items-center shrink-0">
+                  {[0, 1, 2].map((repeat) => (
+                    <span
+                      key={repeat}
+                      className="font-display font-extrabold uppercase tracking-[-0.02em] leading-[0.84] whitespace-nowrap pr-10 sm:pr-16 bg-gradient-to-b from-[#D4262C] via-[#D4262C]/88 to-[#02113B]/10 bg-clip-text text-transparent"
+                      style={{ fontSize: 'clamp(4.6rem, 15vw, 13.2rem)' }}
                     >
-                      <ArrowRight className="w-4 h-4" />
-                    </button>
-                  </div>
+                      WHIZWAYDIGIT
+                    </span>
+                  ))}
+                </div>
+              ))}
+            </div>
+            {/* Soft bottom fade so foreground copy glides over cleanly */}
+            <div className="hidden lg:block absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#02113B] via-[#02113B]/55 to-transparent" />
+          </div>
+
+          {/* Layer 1: Centered Transparent Founder Portrait (stands in front of moving WHIZWAYDIGIT) */}
+          <div className="relative -mt-10 sm:-mt-16 lg:mt-0 lg:absolute lg:inset-x-0 lg:bottom-0 z-10 flex justify-center pointer-events-none">
+            <div className="relative flex justify-center">
+              <img
+                src={founderImages.avatar2}
+                alt="Samson Bojesomo — Shopify Store Designer and CRO Specialist"
+                referrerPolicy="no-referrer"
+                className="h-[340px] sm:h-[430px] lg:h-[540px] xl:h-[585px] w-auto object-contain object-bottom drop-shadow-[0_14px_34px_rgba(2,17,59,0.85)]"
+              />
+              <div
+                aria-hidden="true"
+                className="absolute inset-x-0 bottom-0 h-20 sm:h-24 bg-gradient-to-t from-[#02113B] via-[#02113B]/75 to-transparent"
+              />
+            </div>
+          </div>
+
+          {/* Layer 2: Foreground 12-Col Poster Split (Left Identity/CTAs | Center Portrait Space | Right Statement/KPIs) */}
+          <div className="relative z-20 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-12 sm:pb-14 lg:pt-44 xl:pt-48">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-6 items-end">
+              {/* Left Identity & Pitch */}
+              <div className="lg:col-span-4 space-y-4">
+                <div className="space-y-1 drop-shadow-[0_2px_12px_rgba(2,17,59,0.92)]">
+                  <p className="text-base sm:text-lg italic text-[#D7E3FC]">Hello, I&apos;m</p>
+                  <h1
+                    className="font-display font-extrabold text-white uppercase leading-[0.92] tracking-tight"
+                    style={{ fontSize: 'clamp(2.75rem, 4.4vw, 4.25rem)' }}
+                  >
+                    Samson Bojesomo
+                  </h1>
+                  <p className="font-display font-bold text-lg sm:text-xl text-[#D4262C] uppercase tracking-wide pt-1">
+                    Shopify Designer &amp; CRO Specialist
+                  </p>
                 </div>
 
-              </div>
-
-            </div>
-
-          </div>
-        </div>
-      </section>
-
-      {/* 2. ANIMATED METRICS COUNTER CARD (White Box with Hover Shadow) */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-20 relative z-20">
-        <div className="bg-white border border-slate-200/80 rounded-3xl p-8 sm:p-10 shadow-xl hover:shadow-2xl transition-all duration-300 relative overflow-hidden group">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-0 divide-y md:divide-y-0 md:divide-x divide-slate-100 text-center relative z-10">
-            
-            {/* Stat 1: Projects Completed */}
-            <div className="flex flex-col items-center justify-center py-4 md:py-0 px-4 space-y-2">
-              <CountUpNumber end={190} suffix="+" duration={2200} textColor="text-slate-900" />
-              <span className="text-[11px] sm:text-xs text-slate-500 font-mono font-extrabold tracking-widest uppercase">
-                PROJECTS COMPLETED
-              </span>
-            </div>
-
-            {/* Stat 2: Average Load Time */}
-            <div className="flex flex-col items-center justify-center py-4 md:py-0 px-4 space-y-2 pt-6 md:pt-0">
-              <CountUpNumber end={1.5} decimals={1} suffix="s" duration={2000} textColor="text-slate-900" />
-              <span className="text-[11px] sm:text-xs text-slate-500 font-mono font-extrabold tracking-widest uppercase">
-                AVERAGE LOAD TIME
-              </span>
-            </div>
-
-            {/* Stat 3: Client Satisfaction */}
-            <div className="flex flex-col items-center justify-center py-4 md:py-0 px-4 space-y-2 pt-6 md:pt-0">
-              <CountUpNumber end={100} suffix="%" duration={2400} textColor="text-slate-900" />
-              <span className="text-[11px] sm:text-xs text-slate-500 font-mono font-extrabold tracking-widest uppercase">
-                CLIENT SATISFACTION
-              </span>
-            </div>
-
-            {/* Stat 4: Years of Experience */}
-            <div className="flex flex-col items-center justify-center py-4 md:py-0 px-4 space-y-2 pt-6 md:pt-0">
-              <CountUpNumber end={8} suffix="+" duration={1800} textColor="text-slate-900" />
-              <span className="text-[11px] sm:text-xs text-slate-500 font-mono font-extrabold tracking-widest uppercase">
-                YEARS OF EXPERIENCE
-              </span>
-            </div>
-
-          </div>
-        </div>
-      </section>
-
-      {/* 3. CORE SERVICES PREVIEW */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-12">
-        <div className="space-y-3 max-w-3xl mx-auto">
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-cyan-500/10 border border-cyan-500/20 rounded-full text-xs font-mono font-bold text-cyan-500 uppercase tracking-wider">
-            ✦ HIGH-IMPACT SPECIALTIES
-          </span>
-          <h2 className="font-display font-extrabold text-3xl sm:text-4xl text-brand-secondary tracking-tight">
-            Our Specialties
-          </h2>
-          <p className="text-slate-500 font-sans text-sm sm:text-base">
-            Built in from the ground up for sub-second load speeds, seamless mobile UX, and measurable conversion growth.
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 text-left">
-          {/* Card 1: Website Development */}
-          <div className="bg-white p-7 rounded-2xl shadow-xl border border-slate-200/80 flex flex-col justify-between hover:shadow-2xl hover:border-brand-primary/40 hover:scale-[1.02] transition-all duration-300 group">
-            <div className="space-y-4">
-              <span className="w-12 h-12 rounded-xl bg-cyan-500/10 flex items-center justify-center text-cyan-600 font-bold shadow-xs">
-                <Laptop className="w-6 h-6" />
-              </span>
-              <div className="space-y-1">
-                <span className="text-[11px] font-mono font-bold text-cyan-600 uppercase tracking-wider">Pillar 01</span>
-                <h3 className="font-display font-bold text-xl text-brand-secondary group-hover:text-brand-primary transition-colors">
-                  Website Development
-                </h3>
-              </div>
-              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-sans">
-                Custom Shopify 2.0 storefronts, bespoke WordPress architectures, redesigns, and hyper-targeted landing pages built for frictionless checkout and speed.
-              </p>
-            </div>
-
-            <div className="pt-6 border-t border-slate-100 mt-6">
-              <button
-                onClick={() => navigate('/services/website-development')}
-                className="text-xs text-cyan-600 hover:text-cyan-700 font-bold flex items-center gap-1.5 group/btn cursor-pointer"
-              >
-                <span>Explore 4 Web Dev Services</span>
-                <ArrowRight className="w-3.5 h-3.5 group-hover/btn:translate-x-1 transition-transform" />
-              </button>
-            </div>
-          </div>
-
-          {/* Card 2: Optimization */}
-          <div className="bg-white p-7 rounded-2xl shadow-xl border border-slate-200/80 flex flex-col justify-between hover:shadow-2xl hover:border-emerald-500/40 hover:scale-[1.02] transition-all duration-300 group">
-            <div className="space-y-4">
-              <span className="w-12 h-12 rounded-xl bg-emerald-500/10 flex items-center justify-center text-emerald-600 font-bold shadow-xs">
-                <TrendingUp className="w-6 h-6" />
-              </span>
-              <div className="space-y-1">
-                <span className="text-[11px] font-mono font-bold text-emerald-600 uppercase tracking-wider">Pillar 02</span>
-                <h3 className="font-display font-bold text-xl text-brand-secondary group-hover:text-emerald-600 transition-colors">
-                  Optimization
-                </h3>
-              </div>
-              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-sans">
-                Scientific Conversion Rate Optimization (CRO), 95+ Core Web Vitals speed tuning, technical SEO, and mobile touch ergonomics to extract maximum value from your traffic.
-              </p>
-            </div>
-
-            <div className="pt-6 border-t border-slate-100 mt-6">
-              <button
-                onClick={() => navigate('/services/optimization')}
-                className="text-xs text-emerald-600 hover:text-emerald-700 font-bold flex items-center gap-1.5 group/btn cursor-pointer"
-              >
-                <span>Explore 4 Optimization Services</span>
-                <ArrowRight className="w-3.5 h-3.5 group-hover/btn:translate-x-1 transition-transform" />
-              </button>
-            </div>
-          </div>
-
-          {/* Card 3: Automation */}
-          <div className="bg-white p-7 rounded-2xl shadow-xl border border-slate-200/80 flex flex-col justify-between hover:shadow-2xl hover:border-indigo-500/40 hover:scale-[1.02] transition-all duration-300 group">
-            <div className="space-y-4">
-              <span className="w-12 h-12 rounded-xl bg-indigo-500/10 flex items-center justify-center text-indigo-600 font-bold shadow-xs">
-                <Zap className="w-6 h-6" />
-              </span>
-              <div className="space-y-1">
-                <span className="text-[11px] font-mono font-bold text-indigo-600 uppercase tracking-wider">Pillar 03</span>
-                <h3 className="font-display font-bold text-xl text-brand-secondary group-hover:text-indigo-600 transition-colors">
-                  Automation
-                </h3>
-              </div>
-              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-sans">
-                24/7 custom AI chatbots, automated lead qualification pipelines, post-purchase e-commerce sequences, and high-converting marketing email flows.
-              </p>
-            </div>
-
-            <div className="pt-6 border-t border-slate-100 mt-6">
-              <button
-                onClick={() => navigate('/services/automation')}
-                className="text-xs text-indigo-600 hover:text-indigo-700 font-bold flex items-center gap-1.5 group/btn cursor-pointer"
-              >
-                <span>Explore 3 Automation Services</span>
-                <ArrowRight className="w-3.5 h-3.5 group-hover/btn:translate-x-1 transition-transform" />
-              </button>
-            </div>
-          </div>
-        </div>
-
-        <button
-          onClick={() => navigate('/services')}
-          className="px-6 py-3 bg-slate-900 text-white font-bold text-xs rounded-xl hover:bg-cyan-600 transition-all cursor-pointer shadow-lg inline-flex items-center gap-2"
-        >
-          <span>Explore All 11 Services</span>
-          <ArrowRight className="w-4 h-4" />
-        </button>
-      </section>
-
-      {/* 4. WHY CHOOSE US (BENTO GRID STYLE) */}
-      <section className="bg-slate-50 py-20 border-y border-slate-100">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
-          
-          <div className="text-center max-w-2xl mx-auto space-y-3">
-            <h2 className="font-display font-extrabold text-3xl text-brand-secondary tracking-tight">
-              Why Work With WhizwayDigit?
-            </h2>
-            <p className="text-sm text-slate-500">
-              We build custom, ultra-fast websites that help your business stand out and win more customers.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-            {highlights.map((h, i) => (
-              <div
-                key={i}
-                className="bg-white p-8 rounded-2xl shadow-sm border border-slate-100 space-y-4 text-left"
-              >
-                <span className="w-10 h-10 rounded-lg bg-slate-100 flex items-center justify-center">
-                  {h.icon}
-                </span>
-                <h3 className="font-display font-bold text-lg text-brand-secondary">
-                  {h.title}
-                </h3>
-                <p className="text-xs text-slate-500 leading-relaxed">
-                  {h.desc}
+                <p className="text-sm sm:text-base text-[#D7E3FC] leading-relaxed drop-shadow-[0_1px_8px_rgba(2,17,59,0.9)]">
+                  I design, market and automate Shopify stores so more visitors become buyers—combining fast Shopify 2.0 storefronts, Replo landing pages, and clean checkout flows.
                 </p>
+
+                <div className="flex flex-wrap items-center gap-3 pt-1">
+                  <button
+                    type="button"
+                    onClick={() => navigate('/book')}
+                    className="min-h-[46px] px-6 py-2.5 bg-[#D4262C] hover:bg-[#B81E24] text-white font-display font-bold text-base uppercase tracking-wide rounded-lg inline-flex items-center gap-2 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                  >
+                    <PhoneCall className="w-4 h-4" aria-hidden="true" />
+                    <span>Book a free call</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => navigate('/work')}
+                    className="min-h-[46px] px-5 py-2.5 bg-[#041A54]/90 hover:bg-[#072060] border border-white/22 text-white font-display font-bold text-base uppercase tracking-wide rounded-lg inline-flex items-center gap-2 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                  >
+                    <span>See work</span>
+                    <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                  </button>
+                </div>
               </div>
+
+              {/* Center Spacer so Samson's Cutout Portrait Stands Unobstructed */}
+              <div className="hidden lg:block lg:col-span-5" aria-hidden="true" />
+
+              {/* Right Statement + Vertical Stacked KPIs */}
+              <div className="lg:col-span-3 flex flex-col justify-end space-y-6">
+                <p className="text-sm text-[#D7E3FC] leading-relaxed border-b border-white/12 pb-5 drop-shadow-[0_1px_8px_rgba(2,17,59,0.9)]">
+                  Turning ad traffic into reliable Shopify sales through clearer product pages, speed, and automation.
+                </p>
+
+                <div className="divide-y divide-white/12">
+                  {heroStats.map((stat) => (
+                    <div key={stat.label} className="py-3.5 first:pt-0 last:pb-0 flex items-baseline justify-between gap-4">
+                      <span className="font-display font-extrabold text-3xl sm:text-4xl text-[#D4262C] tabular-nums shrink-0">
+                        {stat.value}
+                        {stat.star && <span className="text-white ml-1">{stat.star}</span>}
+                      </span>
+                      <span className="text-xs font-medium text-[#CBD8F6] text-right uppercase tracking-wider leading-snug">
+                        {stat.label}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* =====================================================================
+          BAND 2: SELECTED PROJECTS & BEFORE/AFTER PROOF (NUMBERED TEMPLATE GRID)
+          ===================================================================== */}
+      <section className="bg-[#041A54] border-b border-white/14 py-14 sm:py-20">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+          {/* Selected Projects Header */}
+          <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-white/14">
+            <h2 className="font-display font-extrabold text-2xl sm:text-3xl uppercase tracking-wide text-white">
+              Selected Projects
+            </h2>
+            <button
+              type="button"
+              onClick={() => navigate('/work')}
+              className="min-h-[44px] inline-flex items-center gap-2 text-xs sm:text-sm font-mono uppercase tracking-wider text-[#D7E3FC] hover:text-white transition-colors cursor-pointer"
+            >
+              <span>View all 15 projects</span>
+              <ArrowRight className="w-4 h-4 text-[#D4262C]" aria-hidden="true" />
+            </button>
+          </div>
+
+          {/* 3-Column Numbered Project Showcase */}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+            {featuredWork.map((project, index) => (
+              <article
+                key={project.id}
+                onClick={() => setSelectedProject(project)}
+                className="group cursor-pointer flex flex-col justify-between space-y-3"
+              >
+                <div className="aspect-video rounded-lg overflow-hidden bg-[#02113B] border border-white/15 group-hover:border-[#D4262C] transition-colors">
+                  <img
+                    src={project.imageUrl}
+                    alt={project.title}
+                    loading="lazy"
+                    referrerPolicy="no-referrer"
+                    className="w-full h-full object-cover object-top group-hover:scale-[1.02] transition-transform duration-300"
+                  />
+                </div>
+
+                <div className="pt-1 pb-3 border-b border-white/12 flex items-center justify-between gap-3">
+                  <div className="flex items-center gap-3 min-w-0">
+                    <span className="font-display font-extrabold text-2xl text-[#D4262C] tabular-nums shrink-0">
+                      {String(index + 1).padStart(2, '0')}
+                    </span>
+                    <div className="min-w-0">
+                      <h3 className="font-display font-bold text-lg uppercase tracking-wide text-white truncate group-hover:text-[#9EC0FF] transition-colors">
+                        {project.title}
+                      </h3>
+                      <p className="text-[11px] font-mono uppercase tracking-wider text-[#9EC0FF] truncate">
+                        {project.projectStatus} · {project.platformBadge}
+                      </p>
+                    </div>
+                  </div>
+                  <ArrowRight
+                    className="w-4 h-4 text-[#D7E3FC] group-hover:text-[#D4262C] group-hover:translate-x-0.5 transition-all shrink-0"
+                    aria-hidden="true"
+                  />
+                </div>
+              </article>
             ))}
           </div>
 
+          {/* Sub-Band: Before & After Cleanups & Storefront Snapshots */}
+          <div className="pt-6 space-y-6">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-white/14">
+              <div>
+                <h2 className="font-display font-extrabold text-2xl sm:text-3xl uppercase tracking-wide text-white">
+                  {proofTab === 'before-after'
+                    ? 'Before & After Layout Cleanups'
+                    : 'Recent Storefront Snapshots'}
+                </h2>
+                <p className="text-xs sm:text-sm text-[#CBD8F6] mt-1">
+                  Click any layout card to inspect full screen.
+                </p>
+              </div>
+
+              <div className="inline-flex items-center gap-1 p-1 rounded-lg bg-[#02113B] border border-white/14 self-start sm:self-auto shrink-0">
+                <button
+                  type="button"
+                  onClick={() => setProofTab('before-after')}
+                  className={`min-h-[40px] px-4 py-1.5 rounded-md text-xs font-mono uppercase tracking-wider font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                    proofTab === 'before-after'
+                      ? 'bg-[#D4262C] text-white'
+                      : 'text-[#CBD8F6] hover:text-white'
+                  }`}
+                >
+                  Before &amp; After ({croProofsData.length})
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setProofTab('snapshots')}
+                  className={`min-h-[40px] px-4 py-1.5 rounded-md text-xs font-mono uppercase tracking-wider font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                    proofTab === 'snapshots'
+                      ? 'bg-[#D4262C] text-white'
+                      : 'text-[#CBD8F6] hover:text-white'
+                  }`}
+                >
+                  Snapshots ({proofSnapshots.length})
+                </button>
+              </div>
+            </div>
+
+            {proofTab === 'before-after' ? (
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-7">
+                {croProofsData.map((item, idx) => (
+                  <button
+                    key={item.id}
+                    type="button"
+                    onClick={() => setLightboxImg({ url: item.url, title: item.title })}
+                    className="group text-left cursor-pointer space-y-3 flex flex-col justify-between"
+                  >
+                    <div className="relative aspect-[16/10] w-full rounded-lg overflow-hidden bg-white border border-white/15 group-hover:border-[#D4262C] transition-colors">
+                      <img
+                        src={item.url}
+                        alt={item.title}
+                        loading="eager"
+                        decoding="async"
+                        referrerPolicy="no-referrer"
+                        className="w-full h-full object-contain p-1 group-hover:scale-[1.02] transition-transform duration-300"
+                      />
+                      <span className="absolute bottom-2.5 right-2.5 p-2 rounded-md bg-[#041A54]/90 text-white">
+                        <Maximize2 className="w-4 h-4" aria-hidden="true" />
+                      </span>
+                    </div>
+                    <div className="pb-3 border-b border-white/12 flex items-start gap-3 w-full">
+                      <span className="font-display font-extrabold text-2xl text-[#D4262C] tabular-nums shrink-0 leading-none pt-0.5">
+                        {String(idx + 1).padStart(2, '0')}
+                      </span>
+                      <div className="space-y-1 min-w-0">
+                        <h3 className="font-display font-bold text-base uppercase tracking-wide text-white">
+                          {item.title}
+                        </h3>
+                        <p className="text-xs text-[#CBD8F6] leading-relaxed">
+                          {item.description}
+                        </p>
+                      </div>
+                    </div>
+                  </button>
+                ))}
+              </div>
+            ) : (
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7">
+                {proofSnapshots.map((snap, idx) => (
+                  <button
+                    key={snap.id}
+                    type="button"
+                    onClick={() => setLightboxImg({ url: snap.url, title: snap.title })}
+                    className="group text-left cursor-pointer space-y-3"
+                  >
+                    <div className="relative aspect-[4/3] w-full rounded-lg overflow-hidden bg-[#02113B] border border-white/15 group-hover:border-[#D4262C] transition-colors">
+                      <img
+                        src={snap.url}
+                        alt={snap.title}
+                        loading="lazy"
+                        referrerPolicy="no-referrer"
+                        className="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-300"
+                      />
+                      <span className="absolute bottom-2.5 right-2.5 p-2 rounded-md bg-[#041A54]/90 text-white">
+                        <Maximize2 className="w-4 h-4" aria-hidden="true" />
+                      </span>
+                    </div>
+                    <div className="pb-3 border-b border-white/12 flex items-center gap-3 w-full">
+                      <span className="font-display font-extrabold text-2xl text-[#D4262C] tabular-nums shrink-0">
+                        {String(idx + 1).padStart(2, '0')}
+                      </span>
+                      <div className="min-w-0">
+                        <h3 className="font-display font-bold text-base uppercase tracking-wide text-white truncate">
+                          {snap.title}
+                        </h3>
+                        <p className="text-[11px] font-mono uppercase text-[#9EC0FF]">
+                          {snap.statusLabel}
+                        </p>
+                      </div>
+                    </div>
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
         </div>
       </section>
 
-      {/* VERIFIED STOREFRONT CREATIONS SLIDER */}
-      <section className="py-20 bg-slate-900 border-y border-white/5 relative overflow-hidden text-white text-left">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,#1e293b,transparent_70%)] opacity-40" />
-        
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-12">
-          
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
-            <div className="space-y-3">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-brand-primary/10 border border-brand-primary/20 rounded-full text-[10px] font-mono tracking-widest uppercase text-brand-primary font-bold">
-                EXPLORE ALL 31+ LIVE DESIGN PROOFS
-              </span>
-              <h2 className="font-display font-extrabold text-3xl sm:text-4xl tracking-tight text-white">
-                Verified Storefront Creations
-              </h2>
-              <p className="text-slate-400 font-sans text-xs sm:text-sm max-w-2xl leading-relaxed">
-                Slide or swipe through real website storefronts, premium custom interfaces, and conversion-optimized architectures developed by WhizwayDigit. Click any image to inspect in full pixel-perfect high-resolution.
-              </p>
+      {/* =====================================================================
+          BAND 3: 3-COLUMN BENTO (SERVICES & SKILLS | WORK PROCESS | QUOTE CARD)
+          ===================================================================== */}
+      <section className="bg-[#02113B] border-b border-white/14">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 border-x border-white/12">
+            {/* Column 1: Services & Skills */}
+            <div className="lg:col-span-4 p-7 sm:p-10 border-b lg:border-b-0 lg:border-r border-white/12 space-y-8">
+              <div className="space-y-4">
+                <div className="flex items-center justify-between gap-2">
+                  <h2 className="font-display font-extrabold text-2xl uppercase tracking-wide text-white">
+                    Services &amp; Skills
+                  </h2>
+                  <button
+                    type="button"
+                    onClick={() => navigate('/services')}
+                    className="compact-control text-xs font-mono uppercase tracking-wider text-[#D4262C] hover:underline cursor-pointer"
+                  >
+                    7 Stages →
+                  </button>
+                </div>
+
+                <p className="text-xs font-mono font-semibold uppercase tracking-wider text-[#D4262C]">
+                  Core Shopify Services
+                </p>
+
+                <ul className="divide-y divide-white/10">
+                  {coreServices.map((srv) => (
+                    <li key={srv.title}>
+                      <button
+                        type="button"
+                        onClick={() => navigate('/services')}
+                        className="w-full py-2.5 flex items-center justify-between gap-3 text-left group cursor-pointer"
+                      >
+                        <span className="text-sm font-semibold text-white group-hover:text-[#D4262C] transition-colors">
+                          {srv.title}
+                        </span>
+                        <span className="text-[11px] font-mono text-[#9EC0FF] shrink-0">
+                          {srv.stage}
+                        </span>
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div className="space-y-3 pt-2 border-t border-white/12">
+                <p className="text-xs font-mono font-semibold uppercase tracking-wider text-[#D4262C]">
+                  Platforms &amp; Stack
+                </p>
+                <div className="grid grid-cols-3 gap-2">
+                  {skillTools.map((tool) => (
+                    <span
+                      key={tool}
+                      className="px-2 py-2 rounded border border-white/15 bg-[#041A54]/70 text-[11px] font-mono text-[#D7E3FC] text-center truncate"
+                    >
+                      {tool}
+                    </span>
+                  ))}
+                </div>
+              </div>
             </div>
-            
-            {/* Slider controls */}
-            <div className="flex items-center gap-2.5 shrink-0 self-start md:self-auto">
-              <button
-                onClick={() => {
-                  setPortfolioIndex((prev) => (prev === 0 ? totalPortfolioItems - 1 : prev - 1));
-                }}
-                className="p-3 rounded-xl bg-white/5 border border-white/10 text-white hover:text-brand-primary hover:bg-white/10 hover:border-brand-primary transition-all duration-200 cursor-pointer"
-                aria-label="Previous Slide"
-              >
-                <ChevronLeft className="w-5 h-5" />
-              </button>
-              <button
-                onClick={() => {
-                  setPortfolioIndex((prev) => (prev + 1) % totalPortfolioItems);
-                }}
-                className="p-3 rounded-xl bg-white/5 border border-white/10 text-white hover:text-brand-primary hover:bg-white/10 hover:border-brand-primary transition-all duration-200 cursor-pointer"
-                aria-label="Next Slide"
-              >
-                <ChevronRight className="w-5 h-5" />
-              </button>
+
+            {/* Column 2: 5-Step Vertical Work Process */}
+            <div className="lg:col-span-5 p-7 sm:p-10 border-b lg:border-b-0 lg:border-r border-white/12 space-y-6">
+              <h2 className="font-display font-extrabold text-2xl uppercase tracking-wide text-white">
+                Work Process
+              </h2>
+
+              <ol className="space-y-5">
+                {workProcess.map(({ step, title, desc, Icon }) => (
+                  <li key={step} className="flex items-start gap-4">
+                    <span className="font-display font-bold text-base text-[#D4262C] tabular-nums w-6 pt-2 shrink-0">
+                      {step}
+                    </span>
+                    <div className="w-10 h-10 rounded-full border border-[#D4262C]/60 bg-[#041A54] flex items-center justify-center shrink-0">
+                      <Icon className="w-4 h-4 text-white" aria-hidden="true" />
+                    </div>
+                    <div className="space-y-0.5 pt-0.5">
+                      <h3 className="font-display font-bold text-base uppercase tracking-wider text-white">
+                        {title}
+                      </h3>
+                      <p className="text-xs sm:text-sm text-[#CBD8F6] leading-relaxed">
+                        {desc}
+                      </p>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+            </div>
+
+            {/* Column 3: Crimson Brand Statement Card */}
+            <div className="lg:col-span-3 p-7 sm:p-10 bg-gradient-to-br from-[#D4262C] via-[#9E1920] to-[#041A54] text-white flex flex-col justify-between gap-8">
+              <div className="space-y-4">
+                <span
+                  aria-hidden="true"
+                  className="font-display font-extrabold text-6xl leading-none text-white/35 block"
+                >
+                  “
+                </span>
+                <blockquote className="text-base sm:text-lg font-medium leading-relaxed text-white">
+                  Most store owners don&apos;t have a traffic problem—they have a clarity and speed problem. Good Shopify design fixes what stops buyers.
+                </blockquote>
+                <p className="text-base italic text-[#FFE0E2] pt-2">
+                  Samson Bojesomo
+                </p>
+              </div>
+
+              <div className="pt-4 border-t border-white/20 space-y-3">
+                <p className="font-display font-bold text-sm uppercase tracking-wider text-white/95">
+                  Let&apos;s build a cleaner, faster Shopify store together.
+                </p>
+                <button
+                  type="button"
+                  onClick={() => navigate('/book')}
+                  className="min-h-[44px] w-full px-4 py-2.5 bg-[#02113B] hover:bg-[#041A54] text-white font-display font-bold text-sm uppercase tracking-wider rounded-lg inline-flex items-center justify-center gap-2 transition-colors cursor-pointer"
+                >
+                  <span>Start a project</span>
+                  <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                </button>
+              </div>
             </div>
           </div>
+        </div>
+      </section>
 
-          {/* Sliding container */}
-          <div 
-            className="relative overflow-hidden py-4 rounded-2xl"
-            onMouseEnter={() => setIsHoveringSlider(true)}
-            onMouseLeave={() => setIsHoveringSlider(false)}
-          >
-            <div 
-              className="flex transition-transform duration-500 ease-out gap-6"
-              style={{ 
-                transform: `translateX(-${portfolioIndex * 280}px)` 
-              }}
+      {/* =====================================================================
+          BAND 4: VIDEO TESTIMONIALS
+          ===================================================================== */}
+      <section className="bg-[#041A54] border-b border-white/14 py-14 sm:py-20">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+          <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-white/14">
+            <div>
+              <h2 className="font-display font-extrabold text-2xl sm:text-3xl uppercase tracking-wide text-white">
+                Real Feedback From Store Owners
+              </h2>
+              <p className="text-xs sm:text-sm text-[#CBD8F6] mt-1">
+                Click any card to watch video feedback from Shopify store owners.
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={() => navigate('/reviews')}
+              className="min-h-[44px] inline-flex items-center gap-2 text-xs sm:text-sm font-mono uppercase tracking-wider text-[#D7E3FC] hover:text-white transition-colors cursor-pointer"
             >
-              {cloudinaryPortfolioData.map((item, idx) => (
-                <div
-                  key={item.id}
-                  onClick={() => setLightboxImg(item.url)}
-                  className="w-[280px] sm:w-[340px] shrink-0 bg-slate-950 rounded-xl overflow-hidden border border-white/5 shadow-2xl group cursor-pointer hover:border-brand-primary/40 hover:scale-[1.02] transition-all duration-300 flex flex-col"
-                >
-                  <div className="relative aspect-[4/3] w-full overflow-hidden bg-slate-900">
-                    <img
-                      src={item.url}
-                      alt={item.title}
-                      referrerPolicy="no-referrer"
-                      loading="lazy"
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/20 to-transparent opacity-60 group-hover:opacity-40 transition-opacity" />
-                    
-                    {/* Hover magnifying control */}
-                    <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                      <div className="p-3 rounded-full bg-brand-primary text-white shadow-lg scale-75 group-hover:scale-100 transition-transform duration-300">
-                        <Maximize2 className="w-5 h-5" />
-                      </div>
-                    </div>
+              <span>See all 210+ reviews</span>
+              <ArrowRight className="w-4 h-4 text-[#D4262C]" aria-hidden="true" />
+            </button>
+          </div>
 
-                    <span className="absolute top-3 left-3 text-[9px] font-mono font-bold tracking-widest uppercase text-brand-primary bg-slate-950/70 backdrop-blur-md px-2 py-0.5 rounded-md">
-                      {item.category === 'e-commerce' ? 'Shopify Store' : item.category === 'cro' ? 'Sales Analysis Graph' : 'Web Design'}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5">
+            {clientVideosData.map((vid) => (
+              <button
+                key={vid.id}
+                type="button"
+                onClick={() =>
+                  setActiveVideo({ url: vid.url, name: vid.clientName, role: vid.role })
+                }
+                className="rounded-lg overflow-hidden bg-[#02113B] border border-white/15 hover:border-[#D4262C] text-left flex flex-col justify-between aspect-[3/4] relative group cursor-pointer transition-colors"
+              >
+                <video
+                  src={`${vid.url}#t=0.5`}
+                  preload="metadata"
+                  muted
+                  playsInline
+                  className="absolute inset-0 w-full h-full object-cover opacity-55 group-hover:opacity-75 transition-opacity pointer-events-none"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#02113B] via-[#041A54]/30 to-[#041A54]/35 pointer-events-none" />
+
+                <div className="relative z-10 p-3.5">
+                  <span className="text-[11px] font-mono uppercase tracking-wider font-semibold text-white bg-[#D4262C] px-2.5 py-1 rounded">
+                    Video review
+                  </span>
+                </div>
+
+                <div className="relative z-10 my-auto flex flex-col items-center gap-2">
+                  <div className="w-12 h-12 rounded-full bg-[#D4262C] text-white flex items-center justify-center shadow-lg border-2 border-white/80 group-hover:scale-105 transition-transform">
+                    <Play className="w-5 h-5 fill-current ml-0.5" aria-hidden="true" />
+                  </div>
+                  <span className="text-[11px] font-mono uppercase tracking-wider text-white/95">
+                    Click to watch
+                  </span>
+                </div>
+
+                <div className="relative z-10 p-4 bg-[#02113B]/90 border-t border-white/12 text-white space-y-0.5">
+                  <h3 className="font-display font-bold text-base uppercase tracking-wide text-white">
+                    {vid.clientName}
+                  </h3>
+                  <p className="text-xs text-[#9EC0FF] truncate">{vid.role}</p>
+                </div>
+              </button>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* =====================================================================
+          BAND 5: SHOPIFY NOTES & QUICK FAQ
+          ===================================================================== */}
+      <section className="bg-[#02113B] border-b border-white/14 py-14 sm:py-20">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
+          {/* Blog Notes */}
+          <div className="space-y-8">
+            <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-white/14">
+              <h2 className="font-display font-extrabold text-2xl sm:text-3xl uppercase tracking-wide text-white">
+                Plain-English Shopify Notes
+              </h2>
+              <button
+                type="button"
+                onClick={() => navigate('/blog')}
+                className="min-h-[44px] inline-flex items-center gap-2 text-xs sm:text-sm font-mono uppercase tracking-wider text-[#D7E3FC] hover:text-white transition-colors cursor-pointer"
+              >
+                <span>Read all posts</span>
+                <ArrowRight className="w-4 h-4 text-[#D4262C]" aria-hidden="true" />
+              </button>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              {publishedPosts.map((post) => (
+                <article
+                  key={post.id}
+                  onClick={() => navigate(`/blog/${post.slug}`)}
+                  className="rounded-lg bg-[#041A54] border border-white/14 hover:border-[#D4262C] overflow-hidden flex flex-col justify-between cursor-pointer transition-colors"
+                >
+                  <div className="aspect-video bg-[#02113B] overflow-hidden border-b border-white/12">
+                    <img
+                      src={post.coverImageUrl || OWNER_CONTACT.logoUrl}
+                      alt={post.title}
+                      loading="lazy"
+                      referrerPolicy="no-referrer"
+                      onError={(e) => {
+                        e.currentTarget.src = OWNER_CONTACT.logoUrl;
+                      }}
+                      className="w-full h-full object-cover"
+                    />
+                  </div>
+                  <div className="p-5 space-y-3 flex-1 flex flex-col justify-between">
+                    <div className="space-y-2">
+                      <div className="flex items-center gap-2 text-xs font-mono text-[#9EC0FF]">
+                        <span className="text-[#D4262C] font-semibold uppercase">
+                          {post.categoryLabel}
+                        </span>
+                        <span aria-hidden="true">·</span>
+                        <span>{post.date}</span>
+                      </div>
+                      <h3 className="font-display font-bold text-xl text-white leading-snug">
+                        {post.title}
+                      </h3>
+                      <p className="text-sm text-[#D7E3FC] line-clamp-2 leading-relaxed">
+                        {post.excerpt}
+                      </p>
+                    </div>
+                    <span className="pt-2 text-xs font-mono uppercase tracking-wider font-bold text-white inline-flex items-center gap-1.5">
+                      <span>Read article</span>
+                      <ArrowRight className="w-3.5 h-3.5 text-[#D4262C]" aria-hidden="true" />
                     </span>
                   </div>
-                  
-                  <div className="p-4 bg-slate-950 border-t border-white/5 space-y-1 mt-auto">
-                    <h3 className="font-display font-bold text-sm text-white group-hover:text-brand-primary transition-colors truncate">
-                      {item.title}
-                    </h3>
-                    <p className="text-[10px] text-slate-400 font-sans">
-                      Verified Client Delivery • WhizwayDigit Built
-                    </p>
-                  </div>
-                </div>
+                </article>
               ))}
             </div>
           </div>
 
-          {/* Dots Indicator */}
-          <div className="flex justify-center gap-1.5 pt-4">
-            {Array.from({ length: Math.min(10, totalPortfolioItems) }).map((_, i) => (
+          {/* Hairline FAQ Split */}
+          <div className="pt-10 border-t border-white/14 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+            <div className="lg:col-span-4 space-y-3">
+              <p className="text-xs font-mono font-semibold uppercase tracking-wider text-[#D4262C]">
+                Quick Answers
+              </p>
+              <h2 className="font-display font-extrabold text-3xl sm:text-4xl uppercase tracking-wide text-white">
+                Questions Store Owners Ask
+              </h2>
+              <p className="text-sm text-[#D7E3FC] leading-relaxed">
+                Straight answers about how we work together, timelines, and pricing.
+              </p>
+            </div>
+
+            <div className="lg:col-span-8 divide-y divide-white/12 border-y border-white/12">
+              {homeFaqs.map((item, idx) => {
+                const isOpen = openFaq === idx;
+                return (
+                  <div key={item.q}>
+                    <button
+                      type="button"
+                      onClick={() => setOpenFaq(isOpen ? null : idx)}
+                      aria-expanded={isOpen}
+                      className="w-full min-h-[54px] py-4 text-left font-display font-bold text-lg text-white flex items-center justify-between gap-4 cursor-pointer"
+                    >
+                      <span>{item.q}</span>
+                      {isOpen ? (
+                        <ChevronUp className="w-5 h-5 shrink-0 text-[#D4262C]" aria-hidden="true" />
+                      ) : (
+                        <ChevronDown className="w-5 h-5 shrink-0 text-[#9EC0FF]" aria-hidden="true" />
+                      )}
+                    </button>
+                    {isOpen && (
+                      <div className="pb-5 text-sm sm:text-base text-[#D7E3FC] leading-relaxed">
+                        {item.a}
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* =====================================================================
+          BAND 6: LET'S WORK TOGETHER (TEMPLATE CLOSING CONTACT BAND)
+          ===================================================================== */}
+      <section className="bg-[#041A54] py-14 sm:py-20">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+            {/* Left Heading + CTA */}
+            <div className="lg:col-span-4 space-y-5">
+              <h2 className="font-display font-extrabold text-4xl sm:text-5xl uppercase leading-[0.95] text-white">
+                Let&apos;s Work Together
+              </h2>
+              <p className="text-sm sm:text-base text-[#D7E3FC] leading-relaxed">
+                I&apos;m currently open for new Shopify builds, Replo landing pages, and conversion audits. Send your store URL for a free review.
+              </p>
               <button
-                key={i}
-                onClick={() => setPortfolioIndex(i * 3 % totalPortfolioItems)}
-                className={`h-1.5 rounded-full transition-all duration-300 ${
-                  Math.floor(portfolioIndex / 3) === i 
-                    ? 'w-6 bg-brand-primary' 
-                    : 'w-1.5 bg-white/20 hover:bg-white/40'
-                }`}
-                aria-label={`Go to slide page ${i + 1}`}
-              />
-            ))}
-          </div>
-
-        </div>
-      </section>
-
-      {/* CLIENT REVIEWS & VIDEO TESTIMONIALS SECTION */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12 text-center py-6">
-        <div className="space-y-3 max-w-3xl mx-auto">
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-brand-primary/10 border border-brand-primary/20 rounded-full text-xs font-mono font-bold tracking-widest uppercase text-brand-primary">
-            VERIFIED CLIENT FEEDBACK
-          </span>
-          <h2 className="font-display font-extrabold text-3xl sm:text-4xl text-brand-secondary tracking-tight">
-            Client Reviews & Video Testimonials
-          </h2>
-          <p className="text-slate-500 font-sans text-sm sm:text-base">
-            See what real business owners, e-commerce CEOs, and founders say about working with Samson B & WhizwayDigit.
-          </p>
-        </div>
-
-        {/* Video Testimonials Showcase Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 text-left">
-          {clientVideosData.slice(0, 3).map((video) => (
-            <div
-              key={video.id}
-              onClick={() => {
-                setActiveVideoUrl(video.url);
-                setActiveVideoClient(`${video.clientName} - ${video.role}`);
-              }}
-              className="bg-slate-900 rounded-2xl overflow-hidden border border-white/10 shadow-xl group cursor-pointer hover:border-brand-primary/50 hover:scale-[1.02] transition-all duration-300 flex flex-col justify-between"
-            >
-              <div className="relative aspect-[9/12] w-full bg-slate-950 overflow-hidden flex items-center justify-center">
-                <video
-                  src={video.url}
-                  preload="metadata"
-                  muted
-                  playsInline
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-80"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/30 to-transparent" />
-                
-                {/* Glowing play button */}
-                <div className="absolute inset-0 flex items-center justify-center">
-                  <div className="p-4 rounded-full bg-brand-primary/90 text-white shadow-2xl group-hover:scale-110 group-hover:bg-brand-primary transition-all duration-300">
-                    <Play className="w-7 h-7 fill-white translate-x-0.5" />
-                  </div>
-                </div>
-
-                <div className="absolute top-3 left-3 px-2.5 py-1 bg-slate-950/80 backdrop-blur-md border border-white/10 rounded-lg text-[10px] font-mono font-bold text-emerald-400 uppercase tracking-wider flex items-center gap-1.5">
-                  <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-                  VERIFIED VIDEO TESTIMONIAL
-                </div>
-              </div>
-
-              <div className="p-5 bg-slate-950 border-t border-white/10 space-y-2">
-                <div className="flex items-center justify-between">
-                  <h3 className="font-display font-extrabold text-base text-white">{video.clientName}</h3>
-                  <div className="flex gap-0.5 text-amber-400">
-                    {[...Array(5)].map((_, i) => (
-                      <Star key={i} className="w-3.5 h-3.5 fill-amber-400" />
-                    ))}
-                  </div>
-                </div>
-                <p className="text-xs text-brand-primary font-mono font-bold">{video.role}</p>
-                <p className="text-xs text-slate-300 line-clamp-2">{video.description}</p>
-              </div>
-            </div>
-          ))}
-        </div>
-
-        {/* Written Review Cards Row */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 text-left pt-2">
-          <div className="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-md space-y-4">
-            <div className="flex items-center justify-between">
-              <div className="flex gap-1 text-amber-400">
-                {[...Array(5)].map((_, i) => (
-                  <Star key={i} className="w-4 h-4 fill-amber-400" />
-                ))}
-              </div>
-              <span className="px-2.5 py-0.5 bg-blue-50 text-blue-700 text-[10px] font-bold font-mono rounded-md border border-blue-200">
-                GOOGLE REVIEW
-              </span>
-            </div>
-            <p className="text-xs sm:text-sm text-slate-700 leading-relaxed font-sans italic">
-              "Samson completely transformed our Shopify storefront. The speed improvements alone increased our conversion rate by over 40% in the first month. Highly recommended!"
-            </p>
-            <div className="pt-2 border-t border-slate-100 flex items-center justify-between">
-              <div>
-                <h4 className="font-display font-bold text-xs text-slate-900">Verified Client</h4>
-                <p className="text-[10px] text-slate-500">Google My Business</p>
-              </div>
-            </div>
-          </div>
-
-          <div className="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-md space-y-4">
-            <div className="flex items-center justify-between">
-              <div className="flex gap-1 text-amber-400">
-                {[...Array(5)].map((_, i) => (
-                  <Star key={i} className="w-4 h-4 fill-amber-400" />
-                ))}
-              </div>
-              <span className="px-2.5 py-0.5 bg-emerald-50 text-emerald-700 text-[10px] font-bold font-mono rounded-md border border-emerald-200">
-                UPWORK 5-STAR
-              </span>
-            </div>
-            <p className="text-xs sm:text-sm text-slate-700 leading-relaxed font-sans italic">
-              "Working with Samson B was an absolute pleasure. His attention to detail, clear communication, and speed optimizations are world-class."
-            </p>
-            <div className="pt-2 border-t border-slate-100 flex items-center justify-between">
-              <div>
-                <h4 className="font-display font-bold text-xs text-slate-900">E-Commerce Founder</h4>
-                <p className="text-[10px] text-slate-500">Upwork Verified Client</p>
-              </div>
-            </div>
-          </div>
-
-          <div className="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-md space-y-4">
-            <div className="flex items-center justify-between">
-              <div className="flex gap-1 text-amber-400">
-                {[...Array(5)].map((_, i) => (
-                  <Star key={i} className="w-4 h-4 fill-amber-400" />
-                ))}
-              </div>
-              <span className="px-2.5 py-0.5 bg-amber-50 text-amber-700 text-[10px] font-bold font-mono rounded-md border border-amber-200">
-                CONTRA VERIFIED PRO
-              </span>
-            </div>
-            <p className="text-xs sm:text-sm text-slate-700 leading-relaxed font-sans italic">
-              "Pristine code execution and fast delivery. Samson understands human purchase psychology and designed our store for max sales."
-            </p>
-            <div className="pt-2 border-t border-slate-100 flex items-center justify-between">
-              <div>
-                <h4 className="font-display font-bold text-xs text-slate-900">Brand CEO</h4>
-                <p className="text-[10px] text-slate-500">Contra Verified Client</p>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* CTA Button to Reviews Page */}
-        <div className="pt-2">
-          <button
-            onClick={() => navigate('/reviews')}
-            className="px-8 py-4 bg-gradient-to-r from-brand-primary to-brand-accent hover:opacity-95 text-white font-extrabold text-sm rounded-xl shadow-xl hover:scale-105 active:scale-95 transition-all duration-300 inline-flex items-center gap-2.5 cursor-pointer"
-          >
-            <span>See More Reviews & Video Testimonials</span>
-            <ArrowRight className="w-4 h-4" />
-          </button>
-        </div>
-      </section>
-
-      {/* 5. PORTFOLIO CAROUSEL / HIGHLIGHT GRID */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12 text-center">
-        <div className="space-y-3 max-w-2xl mx-auto">
-          <h2 className="font-display font-extrabold text-3xl text-brand-secondary">
-            Featured Case Studies
-          </h2>
-          <p className="text-slate-500 text-sm">
-            Read exactly how we engineered speed transformations and conversion surges for real operations.
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 text-left">
-          {projectsData.slice(0, 4).map((project) => (
-            <div
-              key={project.slug}
-              className="bg-slate-900 border border-white/10 rounded-3xl p-5 sm:p-6 flex flex-col justify-between hover:border-cyan-500/50 transition-all duration-300 shadow-2xl group relative overflow-hidden"
-            >
-              {/* Top Image Showcase Area */}
-              <div className="relative w-full aspect-[16/10] rounded-2xl overflow-hidden bg-slate-950 p-2 border border-white/10 group-hover:border-cyan-500/30 transition-all">
-                {/* Floating Badges */}
-                <div className="absolute top-4 left-4 right-4 z-20 flex items-center justify-between pointer-events-none">
-                  <span className="px-3 py-1 bg-blue-600 text-white font-extrabold text-[11px] rounded-full shadow-lg border border-blue-400/30">
-                    {project.platformBadge || 'WordPress & Elementor'}
-                  </span>
-                  <span className="px-3 py-1 bg-emerald-500 text-slate-950 font-extrabold text-[11px] rounded-full shadow-lg border border-emerald-300/40">
-                    {project.metricBadge || project.metrics[0]?.value}
-                  </span>
-                </div>
-
-                {/* Project Image Preview */}
-                {project.imageUrl ? (
-                  <img
-                    src={project.imageUrl}
-                    alt={project.title}
-                    referrerPolicy="no-referrer"
-                    className="w-full h-full object-cover rounded-xl group-hover:scale-[1.02] transition-transform duration-500"
-                  />
-                ) : (
-                  <div className={`w-full h-full rounded-xl bg-gradient-to-tr ${project.imageColor}`} />
-                )}
-              </div>
-
-              {/* Card Body */}
-              <div className="pt-5 space-y-3 flex-1 flex flex-col justify-between">
-                <div>
-                  <h3 className="font-display font-extrabold text-xl sm:text-2xl text-white tracking-tight group-hover:text-cyan-300 transition-colors">
-                    {project.title}
-                  </h3>
-                  <p className="text-xs sm:text-sm text-slate-300 font-sans leading-relaxed mt-2 line-clamp-2">
-                    {project.tagline || project.description}
-                  </p>
-                </div>
-
-                {/* Footer info row matching Image 1 */}
-                <div className="pt-4 border-t border-white/10 flex items-center justify-between gap-4 mt-2">
-                  <div className="text-xs font-mono">
-                    <span className="text-cyan-400 font-bold">Key Metric: </span>
-                    <span className="text-white font-extrabold">{project.keyMetricText || (project.metrics[0]?.value + ' ' + project.metrics[0]?.label)}</span>
-                  </div>
-
-                  <button
-                    onClick={() => navigate(`/case-studies/${project.slug}`)}
-                    className="text-xs font-bold text-cyan-400 group-hover:text-cyan-300 hover:underline flex items-center gap-1 shrink-0 cursor-pointer"
-                  >
-                    <span>View Details</span>
-                    <ArrowUpRight className="w-4 h-4" />
-                  </button>
-                </div>
-              </div>
-            </div>
-          ))}
-        </div>
-
-        <button
-          onClick={() => navigate('/case-studies')}
-          className="px-6 py-3 bg-slate-900 text-white font-bold text-xs rounded-xl hover:bg-slate-800 transition-colors cursor-pointer inline-flex items-center gap-2"
-        >
-          <span>Explore All Case Studies</span>
-          <ArrowRight className="w-4 h-4" />
-        </button>
-      </section>
-
-      {/* 6. OUR FOUR-STEP COOPERATIVE PROCESS */}
-      <section className="bg-brand-dark py-20 text-white relative">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_right_bottom,#2563EB,transparent_40%)] opacity-20" />
-        
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-12">
-          
-          <div className="text-center max-w-2xl mx-auto space-y-3">
-            <h2 className="font-display font-extrabold text-3xl tracking-tight">
-              Our Cooperative Process
-            </h2>
-            <p className="text-slate-400 text-sm">
-              How Samson B coordinates your project from empty Canvas to live, sub-second conversion metrics.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
-            {[
-              { num: '01', title: 'Interactive Blueprinting', desc: 'We host a free consultation call to outline your catalogs, speed parameters, and specific layout demands.' },
-              { num: '02', title: 'Figma Component Design', desc: 'We design modern bento-grid concepts, typography structures, and sliding modules completely from scratch.' },
-              { num: '03', title: 'Sub-Second Code Assembly', desc: 'We engineer theme Liquid files or custom React components with zero redundant plugins, keeping things lightning fast.' },
-              { num: '04', title: 'Core Validation & Launch', desc: 'We execute complete speed, SEO, cross-browser, and responsive tests to secure a 95+ mobile score before final launch.' }
-            ].map((step, i) => (
-              <div
-                key={i}
-                className="bg-white/5 border border-white/10 p-6 rounded-2xl space-y-4 text-left hover:border-brand-primary transition-all duration-300"
+                type="button"
+                onClick={() => navigate('/book')}
+                className="min-h-[48px] px-6 py-3 bg-[#D4262C] hover:bg-[#B81E24] text-white font-display font-bold text-base uppercase tracking-wide rounded-lg inline-flex items-center gap-2 transition-colors cursor-pointer"
               >
-                <span className="block font-display font-extrabold text-3xl text-brand-primary">
-                  {step.num}
-                </span>
-                <h3 className="font-display font-bold text-base">
-                  {step.title}
-                </h3>
-                <p className="text-xs text-slate-400 leading-relaxed">
-                  {step.desc}
-                </p>
-              </div>
-            ))}
-          </div>
-
-        </div>
-      </section>
-
-      {/* 7. CLIENT FAQS */}
-      <section className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12 text-left">
-        <div className="text-center space-y-3">
-          <h2 className="font-display font-extrabold text-3xl text-brand-secondary">
-            Homebase FAQs
-          </h2>
-          <p className="text-sm text-slate-500">
-            Answers regarding our craft, timelines, and specialized layouts.
-          </p>
-        </div>
-
-        <div className="space-y-4">
-          {homeFaqs.map((faq, index) => (
-            <div
-              key={index}
-              className="bg-white border border-slate-100 rounded-xl overflow-hidden shadow-sm"
-            >
-              <button
-                onClick={() => toggleFaq(index)}
-                className="w-full flex items-center justify-between p-5 font-display font-bold text-sm text-brand-secondary text-left focus:outline-none"
-              >
-                {faq.q}
-                <ChevronDown className={`w-4 h-4 text-slate-400 transition-transform duration-300 ${activeFaq === index ? 'rotate-180' : ''}`} />
+                <PhoneCall className="w-4 h-4" aria-hidden="true" />
+                <span>Book a free call</span>
               </button>
-              
-              {activeFaq === index && (
-                <div className="px-5 pb-5 pt-1 text-xs text-slate-500 leading-relaxed border-t border-slate-50 animate-fade-in">
-                  {faq.a}
+            </div>
+
+            {/* Center Contact Lines with Outlined Crimson Icons */}
+            <div className="lg:col-span-4 space-y-3 border-y lg:border-y-0 lg:border-x border-white/12 py-6 lg:py-0 lg:px-8">
+              <a
+                href={`mailto:${OWNER_CONTACT.email}`}
+                className="flex items-center gap-3.5 text-sm text-white hover:text-[#9EC0FF] transition-colors min-h-[44px]"
+              >
+                <span className="w-9 h-9 rounded-full border border-[#D4262C] bg-[#02113B] flex items-center justify-center shrink-0">
+                  <Mail className="w-4 h-4 text-[#D4262C]" aria-hidden="true" />
+                </span>
+                <span>{OWNER_CONTACT.email}</span>
+              </a>
+
+              <button
+                type="button"
+                onClick={() => navigate('/work')}
+                className="flex items-center gap-3.5 text-sm text-white hover:text-[#9EC0FF] transition-colors min-h-[44px] w-full text-left cursor-pointer"
+              >
+                <span className="w-9 h-9 rounded-full border border-[#D4262C] bg-[#02113B] flex items-center justify-center shrink-0">
+                  <Globe className="w-4 h-4 text-[#D4262C]" aria-hidden="true" />
+                </span>
+                <span>whizwaydigit.com</span>
+              </button>
+
+              <a
+                href={`${OWNER_CONTACT.whatsappUrl}?text=${encodeURIComponent(
+                  'Hi Samson, I want to talk about improving my Shopify store.'
+                )}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-3.5 text-sm text-white hover:text-[#9EC0FF] transition-colors min-h-[44px]"
+              >
+                <span className="w-9 h-9 rounded-full border border-[#D4262C] bg-[#02113B] flex items-center justify-center shrink-0">
+                  <MessageCircle className="w-4 h-4 text-[#D4262C]" aria-hidden="true" />
+                </span>
+                <span>WhatsApp · +234 811 528 8446</span>
+              </a>
+            </div>
+
+            {/* Right Framed Showcase Mockup */}
+            <div className="lg:col-span-4">
+              <button
+                type="button"
+                onClick={() => navigate('/book')}
+                className="w-full rounded-xl overflow-hidden bg-[#02113B] border border-white/15 hover:border-[#D4262C] p-4 text-left space-y-3 transition-colors group cursor-pointer"
+              >
+                <div className="aspect-[16/10] rounded-lg overflow-hidden bg-[#041A54] border border-white/10">
+                  <img
+                    src={featuredWork[2]?.imageUrl || featuredWork[0].imageUrl}
+                    alt="Shopify Storefront Redesign Showcase"
+                    loading="lazy"
+                    referrerPolicy="no-referrer"
+                    className="w-full h-full object-cover object-top group-hover:scale-[1.02] transition-transform duration-300"
+                  />
                 </div>
+                <div className="flex items-center justify-between gap-2 text-xs">
+                  <span className="font-mono uppercase tracking-wider text-[#9EC0FF]">
+                    Free Store Audit &amp; Call
+                  </span>
+                  <span className="font-display font-bold uppercase text-sm text-[#D4262C] inline-flex items-center gap-1">
+                    <span>Request Review</span>
+                    <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                  </span>
+                </div>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* PROJECT MODAL */}
+      {selectedProject && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={selectedProject.title}
+          className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto"
+          onClick={() => setSelectedProject(null)}
+        >
+          <div
+            className="bg-[#041A54] text-white border border-white/15 rounded-xl max-w-3xl w-full max-h-[90vh] overflow-y-auto p-6 sm:p-8 space-y-6 relative"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <button
+              type="button"
+              onClick={() => setSelectedProject(null)}
+              aria-label="Close project details"
+              className="min-h-[44px] min-w-[44px] p-2 rounded-lg bg-[#02113B] text-white absolute top-4 right-4 flex items-center justify-center cursor-pointer"
+            >
+              <X className="w-5 h-5" />
+            </button>
+
+            <div className="space-y-2 pr-12">
+              <div className="flex items-center gap-2 text-xs font-mono text-[#9EC0FF]">
+                <span className="font-semibold text-[#D4262C] uppercase">
+                  {selectedProject.projectStatus}
+                </span>
+                <span aria-hidden="true">·</span>
+                <span>{selectedProject.platformBadge}</span>
+              </div>
+              <h3 className="font-display font-bold text-2xl sm:text-3xl uppercase">
+                {selectedProject.title}
+              </h3>
+              {selectedProject.disclaimer && (
+                <p className="text-xs text-[#D7E3FC] bg-[#02113B] border border-white/15 rounded-lg p-2.5">
+                  {selectedProject.disclaimer}
+                </p>
               )}
             </div>
-          ))}
-        </div>
-      </section>
 
-      {/* 8. CALL TO ACTION SECTION */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="relative bg-gradient-to-tr from-brand-secondary to-indigo-950 text-white rounded-3xl p-10 sm:p-16 overflow-hidden border border-white/10 shadow-2xl text-center space-y-6">
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_30%,#0D6EFD,transparent_50%)] opacity-35" />
-          
-          <div className="relative z-10 max-w-2xl mx-auto space-y-4">
-            <span className="inline-flex items-center gap-1 px-3 py-1 bg-white/5 border border-white/10 rounded-full text-[10px] font-mono tracking-widest uppercase text-brand-accent">
-              SECURE YOUR COMPETITIVE MOAT
-            </span>
-            <h2 className="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl tracking-tight leading-tight">
-              Ready to Formulate Your Custom Scope?
-            </h2>
-            <p className="text-sm text-slate-300 leading-relaxed">
-              Skip slow, bloated builders. Let's review your speed parameters and craft a bespoke digital strategy that positions your business at the forefront of your industry.
-            </p>
-          </div>
+            {selectedProject.imageUrl && (
+              <div className="aspect-video rounded-lg overflow-hidden bg-[#02113B] border border-white/15">
+                <img
+                  src={selectedProject.imageUrl}
+                  alt={selectedProject.title}
+                  referrerPolicy="no-referrer"
+                  className="w-full h-full object-cover object-top"
+                />
+              </div>
+            )}
 
-          <div className="relative z-10 flex flex-wrap items-center justify-center gap-4 pt-4">
-            <button
-              onClick={() => navigate('/contact')}
-              className="px-6 py-3.5 bg-gradient-to-r from-brand-primary to-brand-accent text-white font-bold rounded-xl shadow-[0_0_20px_rgba(13,110,253,0.3)] hover:scale-[1.02] active:scale-95 transition-all duration-300 flex items-center gap-2 cursor-pointer"
-            >
-              Get a Free Consultation
-              <ArrowRight className="w-4 h-4" />
-            </button>
-            <a
-              href="https://contra.com/bojesomosamson_7r8j3ji9/work?r=bojesomosamson_7r8j3ji9&redirectTo=%2Fbojesomosamson_7r8j3ji9%3FstartInquiry%3Dtrue"
-              target="_blank"
-              rel="noreferrer"
-              className="px-6 py-3.5 bg-white/5 border border-white/10 hover:bg-white/10 hover:border-amber-400 text-white font-bold rounded-xl transition-all duration-300 cursor-pointer flex items-center justify-center gap-2"
-            >
-              <svg className="w-4 h-4 fill-current text-amber-400" viewBox="0 0 24 24">
-                <path d="M12 0L14.59 8.41L23 11L14.59 13.59L12 22L9.41 13.59L1 11L9.41 8.41L12 0Z"/>
-              </svg>
-              <span>Hire me on Contra</span>
-            </a>
-          </div>
-        </div>
-      </section>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div className="p-4 rounded-lg bg-[#02113B] border border-white/12 space-y-1.5">
+                <span className="text-xs font-mono uppercase font-semibold text-[#D4262C]">
+                  Problem
+                </span>
+                <p className="text-sm text-[#D7E3FC]">{selectedProject.problem}</p>
+              </div>
+              <div className="p-4 rounded-lg bg-[#02113B] border border-white/12 space-y-1.5">
+                <span className="text-xs font-mono uppercase font-semibold text-emerald-400">
+                  What I did
+                </span>
+                <p className="text-sm text-[#D7E3FC]">{selectedProject.whatIDid}</p>
+              </div>
+              <div className="p-4 rounded-lg bg-[#02113B] border border-white/12 space-y-1.5">
+                <span className="text-xs font-mono uppercase font-semibold text-[#9EC0FF]">
+                  How I did it
+                </span>
+                <p className="text-sm text-[#D7E3FC]">{selectedProject.howIDidIt}</p>
+              </div>
+              <div className="p-4 rounded-lg bg-[#02113B] border border-white/12 space-y-1.5">
+                <span className="text-xs font-mono uppercase font-semibold text-[#CBD8F6]">
+                  Result
+                </span>
+                <p className="text-sm text-[#D7E3FC]">
+                  {selectedProject.results?.[0] || 'Results not measured yet'}
+                </p>
+              </div>
+            </div>
 
-      {/* LIGHTBOX AND VIDEO TESTIMONIAL MODALS */}
-      {lightboxImg && (
-        <div className="fixed inset-0 bg-black/95 backdrop-blur-md z-50 flex items-center justify-center p-4 sm:p-8 animate-fade-in" style={{ textLeft: 'left' }}>
-          <button
-            onClick={() => setLightboxImg(null)}
-            className="absolute top-6 right-6 p-3 rounded-full bg-white/10 hover:bg-white/20 text-white transition-all duration-200 cursor-pointer z-50"
-            aria-label="Close Lightbox"
-          >
-            <X className="w-6 h-6" />
-          </button>
-          <div className="max-w-5xl max-h-[85vh] overflow-y-auto rounded-xl border border-white/10 shadow-2xl relative">
-            <img
-              src={lightboxImg}
-              alt="Fullscreen Screenshot Proof"
-              referrerPolicy="no-referrer"
-              className="w-full h-auto max-h-[85vh] object-contain mx-auto"
-            />
-          </div>
-        </div>
-      )}
+            {selectedProject.technologies && (
+              <p className="text-xs font-mono text-[#9EC0FF]">
+                <strong className="text-white">Tools:</strong>{' '}
+                {selectedProject.technologies.join(' · ')}
+              </p>
+            )}
 
-      {activeVideoUrl && (
-        <div className="fixed inset-0 bg-black/95 backdrop-blur-md z-50 flex items-center justify-center p-4 sm:p-6 animate-fade-in">
-          <button
-            onClick={() => {
-              setActiveVideoUrl(null);
-              setActiveVideoClient('');
-            }}
-            className="absolute top-6 right-6 p-3 rounded-full bg-white/10 hover:bg-white/20 text-white transition-all duration-200 cursor-pointer z-50"
-            aria-label="Close Video Testimonial"
-          >
-            <X className="w-6 h-6" />
-          </button>
-          <div className="w-full max-w-sm aspect-[9/16] max-h-[90vh] bg-slate-950 rounded-2xl border border-white/15 overflow-hidden shadow-2xl relative flex flex-col justify-center">
-            <video
-              src={activeVideoUrl}
-              autoPlay
-              controls
-              playsInline
-              referrerPolicy="no-referrer"
-              className="w-full h-full object-cover"
-            />
-            <div className="absolute bottom-16 inset-x-0 p-5 bg-gradient-to-t from-slate-950/90 via-slate-950/40 to-transparent text-left space-y-1 pointer-events-none">
-              <span className="text-[10px] uppercase font-mono tracking-widest text-brand-primary font-bold">CLIENT TESTIMONIAL VIDEO</span>
-              <h4 className="font-display font-extrabold text-sm text-white">{activeVideoClient}</h4>
-              <p className="text-[10px] text-slate-300">Verified Client Success Video • WhizwayDigit Client</p>
+            <div className="pt-4 border-t border-white/15 flex justify-end">
+              <button
+                type="button"
+                onClick={() => {
+                  setSelectedProject(null);
+                  navigate('/book');
+                }}
+                className="min-h-[44px] px-5 py-2.5 bg-[#D4262C] hover:bg-[#B81E24] text-white font-display font-bold text-sm uppercase tracking-wider rounded-lg cursor-pointer"
+              >
+                Book a free call
+              </button>
             </div>
           </div>
         </div>
       )}
 
+      {/* LIGHTBOX */}
+      {lightboxImg && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={lightboxImg.title}
+          className="fixed inset-0 z-50 bg-black/90 flex items-center justify-center p-4"
+          onClick={() => setLightboxImg(null)}
+        >
+          <button
+            type="button"
+            onClick={() => setLightboxImg(null)}
+            aria-label="Close image"
+            className="min-h-[44px] min-w-[44px] p-2.5 rounded-full bg-white/15 text-white absolute top-5 right-5 flex items-center justify-center cursor-pointer"
+          >
+            <X className="w-6 h-6" />
+          </button>
+          <img
+            src={lightboxImg.url}
+            alt={lightboxImg.title}
+            referrerPolicy="no-referrer"
+            className="max-w-5xl max-h-[85vh] w-auto object-contain rounded-lg"
+            onClick={(e) => e.stopPropagation()}
+          />
+        </div>
+      )}
+
+      {/* VIDEO MODAL */}
+      {activeVideo && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={`${activeVideo.name} video testimonial`}
+          className="fixed inset-0 z-50 bg-black/90 flex items-center justify-center p-4"
+          onClick={() => setActiveVideo(null)}
+        >
+          <button
+            type="button"
+            onClick={() => setActiveVideo(null)}
+            aria-label="Close video"
+            className="min-h-[44px] min-w-[44px] p-2.5 rounded-full bg-white/15 text-white absolute top-5 right-5 flex items-center justify-center cursor-pointer"
+          >
+            <X className="w-6 h-6" />
+          </button>
+          <div
+            className="w-full max-w-sm aspect-[9/16] max-h-[85vh] bg-black rounded-xl overflow-hidden border border-white/20"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <video src={activeVideo.url} controls autoPlay playsInline className="w-full h-full object-cover" />
+          </div>
+        </div>
+      )}
     </div>
   );
 }

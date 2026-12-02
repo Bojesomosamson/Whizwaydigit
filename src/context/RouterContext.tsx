@@ -1,5 +1,7 @@
 import React, { createContext, useContext, useState, useEffect, ReactNode } from 'react';
-import { RouterState, PageName } from '../types';
+import { RouterState } from '../types';
+import { getBlogPostBySlug } from '../services/blogStorage';
+import { OWNER_CONTACT, SCHEMA_SAME_AS } from '../data/creator_profiles';
 
 interface RouterContextType {
   state: RouterState;
@@ -9,74 +11,67 @@ interface RouterContextType {
 
 const RouterContext = createContext<RouterContextType | undefined>(undefined);
 
-export function parsePath(pathname: string): RouterState {
+export function resolveLegacyRedirect(pathname: string): string | null {
   const cleanPath = pathname.replace(/\/+$/, '') || '/';
-  
+  if (cleanPath === '/portfolio' || cleanPath === '/case-studies') {
+    return '/work';
+  }
+  if (cleanPath.startsWith('/portfolio/')) {
+    return `/work/${cleanPath.slice('/portfolio/'.length)}`;
+  }
+  if (cleanPath.startsWith('/case-studies/')) {
+    return `/work/${cleanPath.slice('/case-studies/'.length)}`;
+  }
+  if (cleanPath === '/insights') {
+    return '/blog';
+  }
+  if (cleanPath.startsWith('/insights/')) {
+    return `/blog/${cleanPath.slice('/insights/'.length)}`;
+  }
+  if (cleanPath === '/contact' || cleanPath === '/book-a-call') {
+    return '/book';
+  }
+  if (cleanPath === '/pricing' || cleanPath.startsWith('/services/')) {
+    return '/services';
+  }
+  if (cleanPath === '/faq' || cleanPath === '/resources') {
+    return '/';
+  }
+  return null;
+}
+
+export function parsePath(pathname: string): RouterState {
+  const redirected = resolveLegacyRedirect(pathname);
+  const cleanPath = (redirected || pathname).replace(/\/+$/, '') || '/';
+
   if (cleanPath === '/' || cleanPath === '') {
     return { page: 'home' };
   }
-  if (cleanPath === '/about') {
-    return { page: 'about' };
+  if (cleanPath === '/work') {
+    return { page: 'work' };
+  }
+  if (cleanPath.startsWith('/work/')) {
+    const slug = cleanPath.slice('/work/'.length);
+    return { page: 'work', projectSlug: slug };
   }
   if (cleanPath === '/services') {
     return { page: 'services' };
   }
-  if (cleanPath === '/services/website-development' || cleanPath === '/website-development' || cleanPath === '/services/web-development') {
-    return { page: 'website-development' };
-  }
-  if (cleanPath === '/services/optimization' || cleanPath === '/optimization') {
-    return { page: 'optimization' };
-  }
-  if (cleanPath === '/services/automation' || cleanPath === '/automation') {
-    return { page: 'automation' };
-  }
-  if (cleanPath.startsWith('/services/')) {
-    const slug = cleanPath.split('/services/')[1];
-    if (['ecommerce-website-development', 'custom-website-development', 'website-redesign-development', 'landing-page-development'].includes(slug)) {
-      return { page: 'website-development', serviceSlug: slug };
-    }
-    if (['conversion-rate-optimization', 'seo-search-optimization', 'speed-performance-optimization', 'ux-ui-optimization'].includes(slug)) {
-      return { page: 'optimization', serviceSlug: slug };
-    }
-    if (['ai-business-automation', 'ecommerce-automation', 'marketing-automation'].includes(slug)) {
-      return { page: 'automation', serviceSlug: slug };
-    }
-    return { page: 'services', serviceSlug: slug };
-  }
-  if (cleanPath === '/portfolio') {
-    return { page: 'portfolio' };
-  }
-  if (cleanPath === '/case-studies') {
-    return { page: 'case-studies' };
-  }
-  if (cleanPath.startsWith('/case-studies/')) {
-    const slug = cleanPath.split('/case-studies/')[1];
-    return { page: 'case-studies', projectSlug: slug };
-  }
   if (cleanPath === '/reviews') {
     return { page: 'reviews' };
   }
-  if (cleanPath === '/pricing') {
-    return { page: 'pricing' };
+  if (cleanPath === '/about') {
+    return { page: 'about' };
   }
   if (cleanPath === '/blog') {
     return { page: 'blog' };
   }
   if (cleanPath.startsWith('/blog/')) {
-    const slug = cleanPath.split('/blog/')[1];
+    const slug = cleanPath.slice('/blog/'.length);
     return { page: 'blog', blogSlug: slug };
   }
-  if (cleanPath === '/resources') {
-    return { page: 'resources' };
-  }
-  if (cleanPath === '/faq') {
-    return { page: 'faq' };
-  }
-  if (cleanPath === '/contact') {
-    return { page: 'contact' };
-  }
-  if (cleanPath === '/book-a-call') {
-    return { page: 'book-a-call' };
+  if (cleanPath === '/book') {
+    return { page: 'book' };
   }
   if (cleanPath === '/privacy-policy') {
     return { page: 'privacy-policy' };
@@ -101,34 +96,18 @@ export function formatStateToPath(state: RouterState): string {
   switch (state.page) {
     case 'home':
       return '/';
-    case 'about':
-      return '/about';
+    case 'work':
+      return state.projectSlug ? `/work/${state.projectSlug}` : '/work';
     case 'services':
       return '/services';
-    case 'website-development':
-      return state.serviceSlug ? `/services/website-development` : '/services/website-development';
-    case 'optimization':
-      return state.serviceSlug ? `/services/optimization` : '/services/optimization';
-    case 'automation':
-      return state.serviceSlug ? `/services/automation` : '/services/automation';
-    case 'portfolio':
-      return '/portfolio';
-    case 'case-studies':
-      return state.projectSlug ? `/case-studies/${state.projectSlug}` : '/case-studies';
     case 'reviews':
       return '/reviews';
-    case 'pricing':
-      return '/pricing';
+    case 'about':
+      return '/about';
     case 'blog':
       return state.blogSlug ? `/blog/${state.blogSlug}` : '/blog';
-    case 'resources':
-      return '/resources';
-    case 'faq':
-      return '/faq';
-    case 'contact':
-      return '/contact';
-    case 'book-a-call':
-      return '/book-a-call';
+    case 'book':
+      return '/book';
     case 'privacy-policy':
       return '/privacy-policy';
     case 'terms-conditions':
@@ -145,16 +124,21 @@ export function formatStateToPath(state: RouterState): string {
 }
 
 export const RouterProvider = ({ children }: { children: ReactNode }) => {
-  // Use hash-based or history-based routing depending on preference.
-  // In our sandboxed iFrame, standard pathname history works beautifully
-  // if we intercept clicks and handle history popstate events.
   const [state, setState] = useState<RouterState>(() => {
     const pathname = window.location.pathname;
+    const redirected = resolveLegacyRedirect(pathname);
+    if (redirected) {
+      window.history.replaceState(null, '', redirected);
+    }
     return parsePath(pathname);
   });
 
   useEffect(() => {
     const handlePopState = () => {
+      const redirected = resolveLegacyRedirect(window.location.pathname);
+      if (redirected) {
+        window.history.replaceState(null, '', redirected);
+      }
       setState(parsePath(window.location.pathname));
     };
 
@@ -163,15 +147,16 @@ export const RouterProvider = ({ children }: { children: ReactNode }) => {
   }, []);
 
   const navigate = (path: string) => {
-    // Intercept fully qualified external URLs, do not route them.
-    if (path.startsWith('http') && !path.includes(window.location.host)) {
-      window.open(path, '_blank', 'noopener,noreferrer');
+    if (path.startsWith('http')) {
+      window.location.assign(path);
       return;
     }
 
-    const stateObj = parsePath(path);
+    const redirected = resolveLegacyRedirect(path);
+    const targetPath = redirected || path;
+    const stateObj = parsePath(targetPath);
     setState(stateObj);
-    window.history.pushState(null, '', path);
+    window.history.pushState(null, '', targetPath);
     window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
   };
 
@@ -179,64 +164,48 @@ export const RouterProvider = ({ children }: { children: ReactNode }) => {
     window.history.back();
   };
 
-  // Dynamically update document title, meta headers and schema layouts for SEO
   useEffect(() => {
-    let title = 'WhizwayDigit - High-Converting Web & Shopify Solutions';
-    let description = 'Helping Businesses Grow With High-Converting Websites, Shopify Stores & Digital Solutions by Samson B.';
+    const canonicalPath = formatStateToPath(state);
+    const canonicalUrl = `https://whizwaydigit.com${canonicalPath === '/' ? '' : canonicalPath}`;
 
-    if (state.page === 'home') {
-      title = 'WhizwayDigit | High-Converting Websites & Shopify Stores';
-    } else if (state.page === 'about') {
-      title = 'Our Story | WhizwayDigit Digital Agency';
-      description = 'Founded by Samson B, WhizwayDigit crafts premium high-converting sites and Shopify systems.';
+    let title = 'WhizwayDigit | Shopify Store Design, CRO & Automation by Samson Bojesomo';
+    let description =
+      'I design, market and automate Shopify stores so more visitors become buyers. 390+ Shopify projects delivered across 7+ years of experience by Samson Bojesomo.';
+
+    if (state.page === 'work') {
+      title = 'Shopify Work & Store Redesigns | WhizwayDigit';
+      description =
+        'See client Shopify stores, Replo landing pages, design concepts, and store audits by Samson Bojesomo.';
     } else if (state.page === 'services') {
-      if (state.serviceSlug) {
-        // Find service name
-        const serviceName = state.serviceSlug
-          .split('-')
-          .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
-          .join(' ');
-        title = `${serviceName} Services | WhizwayDigit`;
-        description = `Get premium, high-converting custom ${serviceName} solutions built by Samson B and his team of experts.`;
-      } else {
-        title = 'Our Services | Custom Web & Shopify Development';
-      }
-    } else if (state.page === 'portfolio') {
-      title = 'Premium Portfolio | WhizwayDigit Agency';
-      description = 'Explore our portfolio of award-winning websites, custom SaaS panels, and high-converting checkouts.';
-    } else if (state.page === 'case-studies') {
-      if (state.projectSlug) {
-        const projectName = state.projectSlug
-          .split('-')
-          .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
-          .join(' ');
-        title = `Case Study: ${projectName} | WhizwayDigit`;
-        description = `Deep dive into the problem, bespoke solution, and outstanding conversion metrics of our ${projectName} project.`;
-      } else {
-        title = 'Case Studies | WhizwayDigit Impact Studies';
-      }
+      title = 'Shopify Services: Design, Speed, SEO, CRO & Automation | WhizwayDigit';
+      description =
+        '7 clear Shopify services: Plan, Build, Speed and SEO, Get customers, Keep customers, Automate, and Measure and improve.';
     } else if (state.page === 'reviews') {
-      title = 'Client Reviews & Success Stories | WhizwayDigit';
-    } else if (state.page === 'pricing') {
-      title = 'Custom Pricing & Quotes | WhizwayDigit';
+      title = 'Client Reviews & Video Testimonials | WhizwayDigit';
+      description =
+        'Watch client feedback videos and read verified reviews from Upwork, Contra, and Google.';
+    } else if (state.page === 'about') {
+      title = 'About Samson Bojesomo | WhizwayDigit Shopify Specialist';
+      description =
+        'Meet Samson Bojesomo, Shopify store designer, marketer, and CRO specialist with 7+ years of Shopify experience and 390+ projects delivered.';
     } else if (state.page === 'blog') {
       if (state.blogSlug) {
-        const blogTitle = state.blogSlug
-          .split('-')
-          .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
-          .join(' ');
-        title = `${blogTitle} | WhizwayDigit Blog`;
+        const post = getBlogPostBySlug(state.blogSlug);
+        if (post) {
+          title = `${post.title} | WhizwayDigit Blog`;
+          description = post.excerpt;
+        } else {
+          title = 'Blog Article | WhizwayDigit';
+        }
       } else {
-        title = 'Industry Insights & Web Strategy Blog | WhizwayDigit';
+        title = 'Shopify CRO, SEO & Store Design Blog | WhizwayDigit';
+        description =
+          'Plain-English Shopify guides covering conversion rate optimization, store speed, AI search readiness, and automation.';
       }
-    } else if (state.page === 'resources') {
-      title = 'Free Web Checklists & Design Templates | WhizwayDigit';
-    } else if (state.page === 'faq') {
-      title = 'Frequently Asked Questions | WhizwayDigit Support';
-    } else if (state.page === 'contact') {
-      title = 'Start Your Project | Contact WhizwayDigit';
-    } else if (state.page === 'book-a-call') {
-      title = 'Book a Free Consultation Call | WhizwayDigit';
+    } else if (state.page === 'book') {
+      title = 'Book a Free Call or Request a Store Audit | WhizwayDigit';
+      description =
+        'Request a free Shopify store audit or book a consultation call directly with Samson Bojesomo.';
     } else if (state.page === 'privacy-policy') {
       title = 'Privacy Policy | WhizwayDigit';
     } else if (state.page === 'terms-conditions') {
@@ -246,60 +215,134 @@ export const RouterProvider = ({ children }: { children: ReactNode }) => {
     } else if (state.page === 'cookies-policy') {
       title = 'Cookies Policy | WhizwayDigit';
     } else if (state.page === 'thank-you') {
-      title = 'Thank You for Your Inquiry | WhizwayDigit';
+      title = 'Request Received | WhizwayDigit';
     } else if (state.page === '404') {
       title = 'Page Not Found | WhizwayDigit';
     }
 
     document.title = title;
 
-    // Simulate update of SEO Meta Tags (useful for screen readers and client headers)
-    const metaDescription = document.querySelector('meta[name="description"]');
-    if (metaDescription) {
-      metaDescription.setAttribute('content', description);
-    } else {
-      const newMeta = document.createElement('meta');
-      newMeta.name = 'description';
-      newMeta.content = description;
-      document.head.appendChild(newMeta);
-    }
+    const upsertMeta = (attr: 'name' | 'property', key: string, content: string) => {
+      let el = document.querySelector(`meta[${attr}="${key}"]`) as HTMLMetaElement | null;
+      if (!el) {
+        el = document.createElement('meta');
+        el.setAttribute(attr, key);
+        document.head.appendChild(el);
+      }
+      el.setAttribute('content', content);
+    };
 
-    // Dynamic schema JSON-LD injection
+    upsertMeta('name', 'description', description);
+    upsertMeta('property', 'og:title', title);
+    upsertMeta('property', 'og:description', description);
+    upsertMeta('property', 'og:url', canonicalUrl);
+
+    let canonicalEl = document.querySelector('link[rel="canonical"]') as HTMLLinkElement | null;
+    if (!canonicalEl) {
+      canonicalEl = document.createElement('link');
+      canonicalEl.rel = 'canonical';
+      document.head.appendChild(canonicalEl);
+    }
+    canonicalEl.href = canonicalUrl;
+
     const existingSchema = document.getElementById('seo-schema');
     if (existingSchema) {
       existingSchema.remove();
     }
+
+    const schemaNodes: Record<string, unknown>[] = [
+      {
+        '@type': 'ProfessionalService',
+        name: OWNER_CONTACT.brand,
+        url: canonicalUrl,
+        image: OWNER_CONTACT.logoUrl,
+        email: OWNER_CONTACT.email,
+        founder: {
+          '@type': 'Person',
+          name: OWNER_CONTACT.name,
+          jobTitle: 'Shopify Designer, Marketer & CRO Specialist',
+          sameAs: SCHEMA_SAME_AS
+        },
+        description
+      }
+    ];
+
+    if (state.page === 'services') {
+      schemaNodes.push({
+        '@type': 'Service',
+        serviceType: 'Shopify Store Design, CRO, Speed Optimization, and Automation',
+        provider: {
+          '@type': 'Person',
+          name: OWNER_CONTACT.name
+        },
+        areaServed: 'Worldwide'
+      });
+    }
+
+    if (state.page === 'blog' && state.blogSlug) {
+      const post = getBlogPostBySlug(state.blogSlug);
+      if (post) {
+        schemaNodes.push({
+          '@type': 'BlogPosting',
+          headline: post.title,
+          description: post.excerpt,
+          datePublished: post.publishedAtIso || '2026-12-01T00:00:00Z',
+          dateModified: post.publishedAtIso || '2026-12-01T00:00:00Z',
+          author: {
+            '@type': 'Person',
+            name: OWNER_CONTACT.name
+          },
+          publisher: {
+            '@type': 'Organization',
+            name: OWNER_CONTACT.brand,
+            logo: {
+              '@type': 'ImageObject',
+              url: OWNER_CONTACT.logoUrl
+            }
+          },
+          mainEntityOfPage: canonicalUrl
+        });
+
+        schemaNodes.push({
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://whizwaydigit.com/' },
+            { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://whizwaydigit.com/blog' },
+            { '@type': 'ListItem', position: 3, name: post.title, item: canonicalUrl }
+          ]
+        });
+
+        if (post.faqItems && post.faqItems.length > 0) {
+          schemaNodes.push({
+            '@type': 'FAQPage',
+            mainEntity: post.faqItems.map((f) => ({
+              '@type': 'Question',
+              name: f.question,
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: f.answer
+              }
+            }))
+          });
+        }
+      }
+    }
+
     const schemaScript = document.createElement('script');
     schemaScript.id = 'seo-schema';
     schemaScript.type = 'application/ld+json';
-    schemaScript.innerHTML = JSON.stringify({
+    schemaScript.textContent = JSON.stringify({
       '@context': 'https://schema.org',
-      '@type': 'ProfessionalService',
-      'name': 'WhizwayDigit',
-      'image': 'https://whizwaydigit-logo.png',
-      'url': window.location.href,
-      'telephone': '+1-000-000-0000',
-      'address': {
-        '@type': 'PostalAddress',
-        'addressLocality': 'Delaware',
-        'addressCountry': 'US'
-      },
-      'founder': {
-        '@type': 'Person',
-        'name': 'Samson B'
-      },
-      'description': description
+      '@graph': schemaNodes
     });
     document.head.appendChild(schemaScript);
   }, [state]);
 
-  // Intercept all document clicks on internal links to enable seamless transitions
   useEffect(() => {
     const handleLinkClick = (e: MouseEvent) => {
       const target = e.target as HTMLElement;
       const anchor = target.closest('a');
-
-      if (anchor && anchor.getAttribute('href')?.startsWith('/')) {
+      if (anchor && anchor.getAttribute('href')?.startsWith('/') && !anchor.getAttribute('target')) {
         const href = anchor.getAttribute('href');
         if (href) {
           e.preventDefault();

@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { founderImages } from '../data/cloudinary_assets';
 
 export default function Preloader() {
   const [loading, setLoading] = useState(true);
@@ -6,9 +7,11 @@ export default function Preloader() {
   const [fadeOut, setFadeOut] = useState(false);
 
   useEffect(() => {
-    // Check if preloader was already shown in this session
-    const hasPreloaded = sessionStorage.getItem('whizway_preloader_shown');
-    if (hasPreloaded) {
+    const prefersReducedMotion =
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (prefersReducedMotion) {
       setLoading(false);
       return;
     }
@@ -20,11 +23,10 @@ export default function Preloader() {
           setFadeOut(true);
           setTimeout(() => {
             setLoading(false);
-            sessionStorage.setItem('whizway_preloader_shown', 'true');
-          }, 400);
+          }, 300);
           return 100;
         }
-        return prev + 10;
+        return prev + 5;
       });
     }, 45);
 
@@ -35,32 +37,112 @@ export default function Preloader() {
 
   return (
     <div
-      className={`fixed inset-0 z-[100] bg-slate-950 text-white flex flex-col items-center justify-center p-6 select-none transition-opacity duration-500 ${
+      role="status"
+      aria-label="Loading WhizwayDigit portfolio"
+      className={`fixed inset-0 z-[100] bg-[#02113B] text-white overflow-hidden flex flex-col items-center justify-between select-none transition-opacity duration-300 ${
         fadeOut ? 'opacity-0 pointer-events-none' : 'opacity-100'
       }`}
     >
-      <div className="flex flex-col items-center text-center space-y-6 max-w-sm mx-auto">
-        {/* Clean Typography Branding */}
-        <div className="flex flex-col items-center select-none py-2">
-          <span className="font-display font-black text-3xl sm:text-4xl text-white tracking-tight leading-none animate-pulse">
-            WhizwayDigit
-          </span>
-          <span className="font-mono text-[10px] sm:text-[11px] text-cyan-400 font-extrabold tracking-[0.25em] uppercase leading-none mt-2">
-            BY SAMSON B
-          </span>
-        </div>
+      {/* Blueprint Grid Background */}
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 pointer-events-none"
+        style={{
+          backgroundImage:
+            'linear-gradient(to right, rgba(158, 192, 255, 0.06) 1px, transparent 1px), linear-gradient(to bottom, rgba(158, 192, 255, 0.06) 1px, transparent 1px)',
+          backgroundSize: '64px 64px'
+        }}
+      />
 
-        {/* Loading Progress Line */}
-        <div className="w-48 sm:w-56 space-y-2">
-          <div className="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden p-0.5 border border-white/5">
+      {/* Ambient Navy-Blue Radial Glow */}
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 pointer-events-none"
+        style={{
+          backgroundImage:
+            'radial-gradient(circle at 50% 56%, rgba(41, 171, 226, 0.22), rgba(2, 17, 59, 0.92) 66%)'
+        }}
+      />
+
+      {/* Top Headline Lockup: Handwritten script + Bold Portfolio display */}
+      <div className="relative z-10 pt-10 sm:pt-14 px-6 text-center space-y-0.5">
+        <p
+          className="text-2xl sm:text-4xl text-[#D7E3FC] tracking-wide"
+          style={{ fontFamily: '"Caveat", cursive, sans-serif' }}
+        >
+          Explore my creative
+        </p>
+        <h2
+          className="font-display font-extrabold tracking-tight leading-[0.9] text-[#29ABE2]"
+          style={{ fontSize: 'clamp(3.25rem, 11vw, 6.25rem)' }}
+        >
+          Portfolio
+        </h2>
+      </div>
+
+      {/* Center Stage: Founder Cutout Inside Dashed Circular Frame */}
+      <div className="relative z-10 flex-1 w-full flex items-end justify-center overflow-hidden">
+        {/* Dashed Circular Ring behind Samson */}
+        <div className="relative flex items-end justify-center w-[280px] h-[300px] sm:w-[340px] sm:h-[360px]">
+          <div
+            aria-hidden="true"
+            className="absolute bottom-6 sm:bottom-8 w-[220px] h-[220px] sm:w-[270px] sm:h-[270px] rounded-full border-2 border-dashed border-[#9EC0FF]/45 bg-[#041A54]/55 shadow-[0_0_50px_rgba(41,171,226,0.2)]"
+          />
+
+          {/* Founder Cutout Portrait rising cleanly above the dashed ring */}
+          <img
+            src={founderImages.avatar2}
+            alt="Samson Bojesomo — WhizwayDigit"
+            referrerPolicy="no-referrer"
+            className="relative z-10 h-[285px] sm:h-[345px] w-auto object-contain object-bottom drop-shadow-[0_14px_28px_rgba(2,17,59,0.9)]"
+          />
+        </div>
+      </div>
+
+      {/* Bottom Sweeping Wave Overlay + Progress Bar */}
+      <div className="relative z-20 w-full -mt-20 sm:-mt-24 pointer-events-none">
+        <svg
+          viewBox="0 0 1440 240"
+          preserveAspectRatio="none"
+          aria-hidden="true"
+          className="w-full h-[135px] sm:h-[185px] block"
+        >
+          <defs>
+            <linearGradient id="preloader-wave-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stopColor="#0EA5E9" />
+              <stop offset="48%" stopColor="#041A54" />
+              <stop offset="100%" stopColor="#29ABE2" />
+            </linearGradient>
+            <linearGradient id="preloader-wave-rim" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stopColor="#38BDF8" />
+              <stop offset="50%" stopColor="#1D4ED8" />
+              <stop offset="100%" stopColor="#7DD3FC" />
+            </linearGradient>
+          </defs>
+          {/* Subtle top highlight wave rim */}
+          <path
+            d="M0,48 C240,180 490,225 760,155 C1030,85 1230,20 1440,85 L1440,240 L0,240 Z"
+            fill="url(#preloader-wave-rim)"
+            opacity="0.65"
+          />
+          {/* Main sweeping wave fill */}
+          <path
+            d="M0,62 C245,190 495,232 765,165 C1035,98 1235,34 1440,98 L1440,240 L0,240 Z"
+            fill="url(#preloader-wave-grad)"
+          />
+        </svg>
+
+        {/* Brand Label + Loading Progress Bar seated inside the wave */}
+        <div className="bg-[#041A54]/0 absolute inset-x-0 bottom-5 sm:bottom-7 flex flex-col items-center justify-center gap-2 px-6">
+          <div className="flex items-center gap-2.5 text-xs font-mono uppercase tracking-widest text-[#D7E3FC]">
+            <span>WhizwayDigit · Samson Bojesomo</span>
+            <span className="text-[#38BDF8] font-bold tabular-nums">{progress}%</span>
+          </div>
+          <div className="w-52 sm:w-64 h-1.5 bg-white/15 rounded-full overflow-hidden backdrop-blur-sm">
             <div
-              className="h-full bg-gradient-to-r from-brand-primary via-blue-400 to-brand-accent rounded-full transition-all duration-150 ease-out shadow-[0_0_12px_rgba(13,110,253,0.8)]"
+              className="h-full bg-gradient-to-r from-[#D4262C] via-[#38BDF8] to-[#7DD3FC] rounded-full transition-all duration-100"
               style={{ width: `${progress}%` }}
             />
-          </div>
-          <div className="flex justify-between items-center text-[10px] font-mono text-slate-500 font-semibold">
-            <span>LOADING ASSETS</span>
-            <span>{progress}%</span>
           </div>
         </div>
       </div>

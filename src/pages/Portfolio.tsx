@@ -1,170 +1,263 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import { useRouter } from '../context/RouterContext';
-import { cloudinaryPortfolioData } from '../data/cloudinary_assets';
-import { Sparkles, ArrowRight, Maximize2, X, FolderOpen, BookOpen } from 'lucide-react';
+import { projectsData, ExtendedProjectItem, getProjectBySlug } from '../data/projects';
+import { ArrowRight, X, PhoneCall } from 'lucide-react';
 
-type FilterType = 'all' | 'e-commerce' | 'web-design' | 'cro';
+type WorkFilter = 'all' | 'Client work' | 'Concept' | 'Audit';
 
 export default function Portfolio() {
-  const { navigate } = useRouter();
-  const [activeFilter, setActiveFilter] = useState<FilterType>('all');
-  const [lightboxImg, setLightboxImg] = useState<string | null>(null);
+  const { state, navigate } = useRouter();
+  const [activeFilter, setActiveFilter] = useState<WorkFilter>('all');
+  const [selectedProject, setSelectedProject] = useState<ExtendedProjectItem | null>(null);
 
-  const filters: { label: string; value: FilterType }[] = [
-    { label: 'All Verified Projects (31+)', value: 'all' },
-    { label: 'Shopify & E-Commerce', value: 'e-commerce' },
-    { label: 'Custom Websites & UI/UX', value: 'web-design' },
-    { label: 'CRO & Funnel Visuals', value: 'cro' }
+  useEffect(() => {
+    if (state.projectSlug) {
+      const found = getProjectBySlug(state.projectSlug);
+      if (found) setSelectedProject(found);
+    }
+  }, [state.projectSlug]);
+
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setSelectedProject(null);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, []);
+
+  const filters: { label: string; value: WorkFilter }[] = [
+    { label: `All (${projectsData.length})`, value: 'all' },
+    {
+      label: `Client work (${projectsData.filter((p) => p.projectStatus === 'Client work').length})`,
+      value: 'Client work'
+    },
+    {
+      label: `Concept (${projectsData.filter((p) => p.projectStatus === 'Concept').length})`,
+      value: 'Concept'
+    },
+    {
+      label: `Audit (${projectsData.filter((p) => p.projectStatus === 'Audit').length})`,
+      value: 'Audit'
+    }
   ];
 
-  const filteredStorefronts = activeFilter === 'all'
-    ? cloudinaryPortfolioData
-    : cloudinaryPortfolioData.filter((item) => item.category === activeFilter);
+  const filteredProjects = useMemo(() => {
+    if (activeFilter === 'all') return projectsData;
+    return projectsData.filter((p) => p.projectStatus === activeFilter);
+  }, [activeFilter]);
 
   return (
-    <div className="space-y-16 py-16 animate-fade-in text-slate-800">
-      
-      {/* 1. PORTFOLIO HERO */}
-      <section className="relative overflow-hidden pt-12 pb-8 text-center">
-        <div className="absolute inset-0 bg-slate-50/50" />
-        <div className="absolute top-0 left-1/3 w-[300px] h-[300px] bg-brand-primary/5 rounded-full filter blur-[80px]" />
-
-        <div className="max-w-4xl mx-auto px-4 relative z-10 space-y-4">
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-brand-primary/10 border border-brand-primary/20 rounded-full text-xs font-semibold text-brand-primary">
-            VERIFIED DIGITAL BUILDS & STOREFRONTS
-          </span>
-          <h1 className="font-display font-extrabold text-4xl sm:text-5xl text-brand-secondary tracking-tight">
-            Our Portfolio
-          </h1>
-          <p className="text-slate-500 font-sans max-w-2xl mx-auto text-sm sm:text-base leading-relaxed">
-            Browse our catalog of custom-designed e-commerce storefronts, Shopify builds, and web applications created for global brands.
+    <div className="bg-[var(--bg-page)] text-[var(--text-primary)] py-14 sm:py-20 text-left">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+        {/* Header */}
+        <section className="max-w-3xl space-y-4">
+          <p className="text-xs font-semibold tracking-wider text-[#D4262C]">
+            Shopify Portfolio
           </p>
+          <h1 className="font-display font-bold text-3xl sm:text-5xl text-[var(--text-primary)] tracking-tight">
+            My Shopify stores, concepts, and audits
+          </h1>
+          <p className="text-base text-[var(--text-secondary)] leading-relaxed">
+            Every project below is marked clearly as Client work, Concept, or Audit so you always know what was built for a live store and what is a design or audit study.
+          </p>
+        </section>
 
-          <div className="pt-2">
-            <button
-              onClick={() => navigate('/case-studies')}
-              className="inline-flex items-center gap-2 px-4 py-2 bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold rounded-xl shadow-md transition-all cursor-pointer"
-            >
-              <BookOpen className="w-3.5 h-3.5 text-brand-primary" />
-              <span>Looking for In-Depth Conversion Case Studies? View Case Studies</span>
-              <ArrowRight className="w-3.5 h-3.5" />
-            </button>
+        {/* Filter Segmented Control */}
+        <div className="border-b border-[var(--border-subtle)] pb-5">
+          <div className="inline-flex flex-wrap items-center gap-1 p-1 rounded-lg bg-[var(--bg-surface)] border border-[var(--border-subtle)]">
+            {filters.map((f) => (
+              <button
+                key={f.value}
+                type="button"
+                onClick={() => setActiveFilter(f.value)}
+                className={`min-h-[40px] px-4 py-1.5 rounded-md text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                  activeFilter === f.value
+                    ? 'bg-[#D4262C] text-white'
+                    : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
+                }`}
+              >
+                {f.label}
+              </button>
+            ))}
           </div>
         </div>
-      </section>
 
-      {/* 2. CATEGORY FILTERS BAR */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-wrap items-center justify-center gap-2 border-b border-slate-100 pb-5">
-          {filters.map((f) => (
-            <button
-              key={f.value}
-              onClick={() => setActiveFilter(f.value)}
-              className={`px-4 py-2 text-xs font-semibold rounded-lg transition-all duration-200 cursor-pointer ${
-                activeFilter === f.value
-                  ? 'bg-brand-secondary text-white shadow-md'
-                  : 'bg-slate-50 text-slate-500 hover:bg-slate-100'
-              }`}
+        {/* Portfolio Grid */}
+        <section className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+          {filteredProjects.map((project, index) => (
+            <article
+              key={project.id}
+              onClick={() => setSelectedProject(project)}
+              className="group cursor-pointer flex flex-col justify-between space-y-3"
             >
-              {f.label}
-            </button>
-          ))}
-        </div>
-      </section>
-
-      {/* 3. VERIFIED STOREFRONTS GALLERY GRID */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
-        <div className="flex items-center justify-between border-b border-slate-100 pb-3">
-          <span className="text-xs font-mono font-bold uppercase tracking-wider text-slate-400">
-            Showing {filteredStorefronts.length} Verified Deliveries
-          </span>
-          <span className="text-xs text-brand-primary font-semibold">
-            ✓ 100% Real Client Storefronts
-          </span>
-        </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-          {filteredStorefronts.map((item) => (
-            <div
-              key={item.id}
-              onClick={() => setLightboxImg(item.url)}
-              className="bg-white rounded-xl overflow-hidden border border-slate-200 shadow-md hover:shadow-xl group cursor-pointer hover:scale-[1.02] transition-all duration-300 flex flex-col"
-            >
-              <div className="relative aspect-[4/3] bg-slate-100 overflow-hidden">
+              <div className="aspect-video rounded-lg overflow-hidden bg-[#041A54] border border-white/15 group-hover:border-[#D4262C] transition-colors">
                 <img
-                  src={item.url}
-                  alt={item.title}
-                  referrerPolicy="no-referrer"
+                  src={project.imageUrl}
+                  alt={project.title}
                   loading="lazy"
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  referrerPolicy="no-referrer"
+                  className="w-full h-full object-cover object-top group-hover:scale-[1.02] transition-transform duration-300"
                 />
-                <div className="absolute inset-0 bg-slate-950/20 group-hover:bg-slate-950/10 transition-colors" />
-                
-                {/* Hover Magnify Icon */}
-                <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-200">
-                  <div className="p-2.5 rounded-full bg-brand-primary text-white shadow-lg">
-                    <Maximize2 className="w-4 h-4" />
+              </div>
+
+              <div className="pt-1 pb-3 border-b border-white/12 flex items-center justify-between gap-3">
+                <div className="flex items-center gap-3 min-w-0">
+                  <span className="font-display font-extrabold text-2xl text-[#D4262C] tabular-nums shrink-0">
+                    {String(index + 1).padStart(2, '0')}
+                  </span>
+                  <div className="min-w-0">
+                    <h2 className="font-display font-bold text-lg uppercase tracking-wide text-white truncate group-hover:text-[#9EC0FF] transition-colors">
+                      {project.title}
+                    </h2>
+                    <p className="text-[11px] font-mono uppercase tracking-wider text-[#9EC0FF] truncate">
+                      {project.projectStatus} · {project.platformBadge}
+                    </p>
                   </div>
                 </div>
+                <ArrowRight
+                  className="w-4 h-4 text-[#D7E3FC] group-hover:text-[#D4262C] group-hover:translate-x-0.5 transition-all shrink-0"
+                  aria-hidden="true"
+                />
               </div>
-              
-              <div className="p-4 flex-grow flex flex-col justify-between border-t border-slate-100 bg-slate-50/50">
-                <div>
-                  <span className="text-[8px] font-mono tracking-widest text-slate-400 uppercase font-bold block mb-1">
-                    {item.category === 'e-commerce' ? 'SHOPIFY STOREFRONT' : item.category === 'cro' ? 'SALES ANALYSIS GRAPH' : 'CUSTOM INTERFACE'}
-                  </span>
-                  <h4 className="font-display font-bold text-xs text-brand-secondary line-clamp-1">
-                    {item.title}
-                  </h4>
-                </div>
-                <span className="text-[9px] text-emerald-600 font-semibold font-mono block mt-2">
-                  ✓ Verified Client Launch
-                </span>
-              </div>
-            </div>
+            </article>
           ))}
-        </div>
-      </section>
+        </section>
 
-      {/* 4. WORK WITH SAMSON */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="bg-slate-50 border border-slate-100 rounded-3xl p-8 sm:p-12 text-center space-y-5">
-          <div className="max-w-xl mx-auto space-y-2">
-            <h3 className="font-display font-extrabold text-xl sm:text-2xl text-brand-secondary">Ready to Craft an Award-Winning Platform Together?</h3>
-            <p className="text-xs sm:text-sm text-slate-500 font-sans">
-              Let's discuss your design preferences, CMS needs, and speed goals on our free call. Samson B manages every milestone natively.
+        {/* Bottom CTA */}
+        <section className="rounded-2xl bg-[#041A54] text-white border border-white/15 p-8 sm:p-12 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+          <div className="space-y-2 max-w-xl">
+            <h2 className="font-display font-bold text-2xl sm:text-3xl">
+              Want me to review your Shopify store?
+            </h2>
+            <p className="text-sm sm:text-base text-[#D7E3FC]">
+              Book a free call and I will walk through practical layout, speed, and checkout improvements.
             </p>
           </div>
           <button
-            onClick={() => navigate('/contact')}
-            className="px-5 py-3 bg-brand-primary hover:bg-brand-accent text-white font-bold text-xs rounded-xl shadow-md transition-colors cursor-pointer"
+            type="button"
+            onClick={() => navigate('/book')}
+            className="min-h-[48px] px-6 py-3 bg-[#D4262C] hover:bg-[#B81E24] text-white font-display font-bold text-sm rounded-lg flex items-center gap-2 shrink-0 whitespace-nowrap cursor-pointer"
           >
-            Start Your Project
+            <PhoneCall className="w-4 h-4" aria-hidden="true" />
+            <span>Book a free call</span>
           </button>
-        </div>
-      </section>
+        </section>
+      </div>
 
-      {/* LIGHTBOX ZOOM MODAL */}
-      {lightboxImg && (
-        <div className="fixed inset-0 bg-black/95 backdrop-blur-md z-50 flex items-center justify-center p-4 sm:p-8 animate-fade-in text-left">
-          <button
-            onClick={() => setLightboxImg(null)}
-            className="absolute top-6 right-6 p-3 rounded-full bg-white/10 hover:bg-white/20 text-white transition-all duration-200 cursor-pointer z-50"
-            aria-label="Close Lightbox"
+      {/* Accessible Project Modal */}
+      {selectedProject && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={selectedProject.title}
+          className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto"
+          onClick={() => setSelectedProject(null)}
+        >
+          <div
+            className="bg-[var(--bg-page)] text-[var(--text-primary)] border border-[var(--border-subtle)] rounded-xl max-w-3xl w-full max-h-[90vh] overflow-y-auto p-6 sm:p-8 space-y-6 relative"
+            onClick={(e) => e.stopPropagation()}
           >
-            <X className="w-6 h-6" />
-          </button>
-          <div className="max-w-5xl max-h-[85vh] overflow-y-auto rounded-xl border border-white/10 shadow-2xl relative">
-            <img
-              src={lightboxImg}
-              alt="Fullscreen Screenshot Proof"
-              referrerPolicy="no-referrer"
-              className="w-full h-auto max-h-[85vh] object-contain mx-auto"
-            />
+            <button
+              type="button"
+              onClick={() => setSelectedProject(null)}
+              aria-label="Close project details"
+              className="min-h-[44px] min-w-[44px] p-2 rounded-lg bg-[var(--bg-surface)] text-[var(--text-primary)] absolute top-4 right-4 flex items-center justify-center cursor-pointer"
+            >
+              <X className="w-5 h-5" />
+            </button>
+
+            <div className="space-y-2 pr-12">
+              <div className="flex flex-wrap items-center gap-2 text-xs text-[var(--text-muted)]">
+                <span className="font-semibold text-[#D4262C]">
+                  {selectedProject.projectStatus}
+                </span>
+                <span aria-hidden="true">·</span>
+                <span>{selectedProject.client}</span>
+                <span aria-hidden="true">·</span>
+                <span>{selectedProject.industry}</span>
+              </div>
+              <h2 className="font-display font-bold text-2xl sm:text-3xl">
+                {selectedProject.title}
+              </h2>
+              {selectedProject.disclaimer && (
+                <p className="text-xs text-[var(--text-secondary)] bg-[var(--bg-surface)] border border-[var(--border-subtle)] rounded-lg p-3">
+                  {selectedProject.disclaimer}
+                </p>
+              )}
+            </div>
+
+            {selectedProject.imageUrl && (
+              <div className="aspect-video rounded-lg overflow-hidden bg-[#02113B] border border-[var(--border-subtle)]">
+                <img
+                  src={selectedProject.imageUrl}
+                  alt={selectedProject.title}
+                  referrerPolicy="no-referrer"
+                  className="w-full h-full object-cover object-top"
+                />
+              </div>
+            )}
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div className="p-4 rounded-lg bg-[var(--bg-surface)] border border-[var(--border-subtle)] space-y-1.5">
+                <span className="text-xs font-semibold text-[#D4262C]">Problem</span>
+                <p className="text-sm text-[var(--text-secondary)]">{selectedProject.problem}</p>
+              </div>
+              <div className="p-4 rounded-lg bg-[var(--bg-surface)] border border-[var(--border-subtle)] space-y-1.5">
+                <span className="text-xs font-semibold text-emerald-500">What I did</span>
+                <p className="text-sm text-[var(--text-secondary)]">{selectedProject.whatIDid}</p>
+              </div>
+              <div className="p-4 rounded-lg bg-[var(--bg-surface)] border border-[var(--border-subtle)] space-y-1.5">
+                <span className="text-xs font-semibold text-[var(--text-primary)]">
+                  How I did it
+                </span>
+                <p className="text-sm text-[var(--text-secondary)]">{selectedProject.howIDidIt}</p>
+              </div>
+              <div className="p-4 rounded-lg bg-[var(--bg-surface)] border border-[var(--border-subtle)] space-y-1.5">
+                <span className="text-xs font-semibold text-[var(--text-muted)]">Result</span>
+                <p className="text-sm text-[var(--text-secondary)]">
+                  {selectedProject.results?.[0] || 'Results not measured yet'}
+                </p>
+              </div>
+            </div>
+
+            {selectedProject.keyFeatures && selectedProject.keyFeatures.length > 0 && (
+              <div className="p-4 rounded-lg bg-[var(--bg-surface)] border border-[var(--border-subtle)] space-y-2">
+                <span className="text-xs font-semibold text-[var(--text-muted)] block">
+                  Key fixes
+                </span>
+                <ul className="list-disc pl-5 space-y-1 text-sm text-[var(--text-secondary)]">
+                  {selectedProject.keyFeatures.map((feat) => (
+                    <li key={feat}>{feat}</li>
+                  ))}
+                </ul>
+              </div>
+            )}
+
+            {selectedProject.technologies && (
+              <p className="text-xs text-[var(--text-muted)]">
+                <strong className="text-[var(--text-primary)]">Tools:</strong>{' '}
+                {selectedProject.technologies.join(' · ')}
+              </p>
+            )}
+
+            <div className="pt-4 border-t border-[var(--border-subtle)] flex flex-wrap items-center justify-between gap-3">
+              <span className="text-xs text-[var(--text-muted)]">
+                Want help with a store like this?
+              </span>
+              <button
+                type="button"
+                onClick={() => {
+                  setSelectedProject(null);
+                  navigate('/book');
+                }}
+                className="min-h-[44px] px-5 py-2.5 bg-[#D4262C] hover:bg-[#B81E24] text-white font-display font-bold text-sm rounded-lg cursor-pointer"
+              >
+                Book a free call
+              </button>
+            </div>
           </div>
         </div>
       )}
-
     </div>
   );
 }

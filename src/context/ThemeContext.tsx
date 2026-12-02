@@ -1,72 +1,48 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
 
-export type ThemeMode = 'default' | 'dark-mode';
-
-export interface ThemeOption {
-  id: ThemeMode;
-  label: string;
-  shortLabel: string;
-  description: string;
-}
-
-export const THEME_OPTIONS: ThemeOption[] = [
-  {
-    id: 'default',
-    label: 'Standard Brand Theme',
-    shortLabel: 'Light',
-    description: 'Original crisp design layout',
-  },
-  {
-    id: 'dark-mode',
-    label: 'Full Dark Mode',
-    shortLabel: 'Dark',
-    description: 'Sleek dark theme canvas',
-  },
-];
+export type ThemeMode = 'dark' | 'light';
 
 interface ThemeContextType {
   theme: ThemeMode;
-  setTheme: (mode: ThemeMode) => void;
-  toggleTheme: () => void;
-  activeOption: ThemeOption;
+  isLight: boolean;
 }
 
 const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
-  const [theme, setThemeState] = useState<ThemeMode>(() => {
-    if (typeof window !== 'undefined') {
-      const saved = localStorage.getItem('whizway_theme') as ThemeMode;
-      if (saved === 'dark-mode') {
-        return 'dark-mode';
-      }
+  const [theme, setTheme] = useState<ThemeMode>(() => {
+    if (typeof window !== 'undefined' && window.matchMedia) {
+      return window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
     }
-    return 'default';
+    return 'dark';
   });
 
-  const setTheme = (mode: ThemeMode) => {
-    setThemeState(mode);
-    if (typeof window !== 'undefined') {
-      localStorage.setItem('whizway_theme', mode);
-    }
-  };
+  useEffect(() => {
+    if (typeof window === 'undefined' || !window.matchMedia) return;
+    const mq = window.matchMedia('(prefers-color-scheme: light)');
+    const handleChange = (e: MediaQueryListEvent) => {
+      setTheme(e.matches ? 'light' : 'dark');
+    };
 
-  const toggleTheme = () => {
-    setTheme(theme === 'default' ? 'dark-mode' : 'default');
-  };
+    setTheme(mq.matches ? 'light' : 'dark');
+    mq.addEventListener('change', handleChange);
+    return () => mq.removeEventListener('change', handleChange);
+  }, []);
 
   useEffect(() => {
     const root = document.documentElement;
     root.classList.remove('theme-bw-contrast', 'theme-eye-care', 'theme-dark-mode');
-    if (theme === 'dark-mode') {
-      root.classList.add('theme-dark-mode');
+    if (theme === 'light') {
+      root.classList.add('light-theme');
+      root.classList.remove('dark');
+    } else {
+      root.classList.remove('light-theme');
+      root.classList.add('dark');
     }
   }, [theme]);
 
-  const activeOption = THEME_OPTIONS.find((opt) => opt.id === theme) || THEME_OPTIONS[0];
-
   return (
-    <ThemeContext.Provider value={{ theme, setTheme, toggleTheme, activeOption }}>
+    <ThemeContext.Provider value={{ theme, isLight: theme === 'light' }}>
       {children}
     </ThemeContext.Provider>
   );
@@ -79,4 +55,3 @@ export function useTheme() {
   }
   return context;
 }
-
