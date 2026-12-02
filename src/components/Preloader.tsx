@@ -54,29 +54,29 @@ export default function Preloader() {
         }}
       />
 
-      {/* Ambient Navy-Blue Radial Glow */}
+      {/* Ambient Crimson & Navy Studio Glow */}
       <div
         aria-hidden="true"
         className="absolute inset-0 pointer-events-none"
         style={{
           backgroundImage:
-            'radial-gradient(circle at 50% 56%, rgba(41, 171, 226, 0.22), rgba(2, 17, 59, 0.92) 66%)'
+            'radial-gradient(circle at 50% 54%, rgba(212, 38, 44, 0.24), rgba(2, 17, 59, 0.94) 66%)'
         }}
       />
 
-      {/* Top Headline Lockup: Handwritten script + Bold Portfolio display */}
+      {/* Top Headline Lockup: Handwritten script + Bold WhizwayDigit Brand Display */}
       <div className="relative z-10 pt-10 sm:pt-14 px-6 text-center space-y-0.5">
         <p
           className="text-2xl sm:text-4xl text-[#D7E3FC] tracking-wide"
           style={{ fontFamily: '"Caveat", cursive, sans-serif' }}
         >
-          Explore my creative
+          Explore my Expertise
         </p>
         <h2
-          className="font-display font-extrabold tracking-tight leading-[0.9] text-[#29ABE2]"
-          style={{ fontSize: 'clamp(3.25rem, 11vw, 6.25rem)' }}
+          className="font-display font-extrabold uppercase tracking-tight leading-[0.88] text-[#D4262C]"
+          style={{ fontSize: 'clamp(3.15rem, 11.5vw, 6.5rem)' }}
         >
-          Portfolio
+          WhizwayDigit
         </h2>
       </div>
 
@@ -86,7 +86,7 @@ export default function Preloader() {
         <div className="relative flex items-end justify-center w-[280px] h-[300px] sm:w-[340px] sm:h-[360px]">
           <div
             aria-hidden="true"
-            className="absolute bottom-6 sm:bottom-8 w-[220px] h-[220px] sm:w-[270px] sm:h-[270px] rounded-full border-2 border-dashed border-[#9EC0FF]/45 bg-[#041A54]/55 shadow-[0_0_50px_rgba(41,171,226,0.2)]"
+            className="absolute bottom-6 sm:bottom-8 w-[220px] h-[220px] sm:w-[270px] sm:h-[270px] rounded-full border-2 border-dashed border-[#D4262C]/55 bg-[#041A54]/75 shadow-[0_0_55px_rgba(212,38,44,0.22)]"
           />
 
           {/* Founder Cutout Portrait rising cleanly above the dashed ring */}
@@ -99,7 +99,7 @@ export default function Preloader() {
         </div>
       </div>
 
-      {/* Bottom Sweeping Wave Overlay + Progress Bar */}
+      {/* Bottom Sweeping Brand Wave Overlay + Progress Bar */}
       <div className="relative z-20 w-full -mt-20 sm:-mt-24 pointer-events-none">
         <svg
           viewBox="0 0 1440 240"
@@ -109,21 +109,21 @@ export default function Preloader() {
         >
           <defs>
             <linearGradient id="preloader-wave-grad" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stopColor="#0EA5E9" />
+              <stop offset="0%" stopColor="#9E1920" />
               <stop offset="48%" stopColor="#041A54" />
-              <stop offset="100%" stopColor="#29ABE2" />
+              <stop offset="100%" stopColor="#D4262C" />
             </linearGradient>
             <linearGradient id="preloader-wave-rim" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stopColor="#38BDF8" />
-              <stop offset="50%" stopColor="#1D4ED8" />
-              <stop offset="100%" stopColor="#7DD3FC" />
+              <stop offset="0%" stopColor="#D4262C" />
+              <stop offset="50%" stopColor="#9EC0FF" />
+              <stop offset="100%" stopColor="#D4262C" />
             </linearGradient>
           </defs>
           {/* Subtle top highlight wave rim */}
           <path
             d="M0,48 C240,180 490,225 760,155 C1030,85 1230,20 1440,85 L1440,240 L0,240 Z"
             fill="url(#preloader-wave-rim)"
-            opacity="0.65"
+            opacity="0.55"
           />
           {/* Main sweeping wave fill */}
           <path
@@ -133,14 +133,14 @@ export default function Preloader() {
         </svg>
 
         {/* Brand Label + Loading Progress Bar seated inside the wave */}
-        <div className="bg-[#041A54]/0 absolute inset-x-0 bottom-5 sm:bottom-7 flex flex-col items-center justify-center gap-2 px-6">
+        <div className="absolute inset-x-0 bottom-5 sm:bottom-7 flex flex-col items-center justify-center gap-2 px-6">
           <div className="flex items-center gap-2.5 text-xs font-mono uppercase tracking-widest text-[#D7E3FC]">
-            <span>WhizwayDigit · Samson Bojesomo</span>
-            <span className="text-[#38BDF8] font-bold tabular-nums">{progress}%</span>
+            <span>Samson Bojesomo · Shopify &amp; CRO</span>
+            <span className="text-white font-bold tabular-nums">{progress}%</span>
           </div>
-          <div className="w-52 sm:w-64 h-1.5 bg-white/15 rounded-full overflow-hidden backdrop-blur-sm">
+          <div className="w-52 sm:w-64 h-1.5 bg-[#02113B]/60 border border-white/12 rounded-full overflow-hidden backdrop-blur-sm">
             <div
-              className="h-full bg-gradient-to-r from-[#D4262C] via-[#38BDF8] to-[#7DD3FC] rounded-full transition-all duration-100"
+              className="h-full bg-gradient-to-r from-[#D4262C] via-[#FF4D54] to-white rounded-full transition-all duration-100"
               style={{ width: `${progress}%` }}
             />
           </div>
