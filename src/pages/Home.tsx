@@ -7,6 +7,7 @@ import {
   croProofsData,
   clientVideosData
 } from '../data/cloudinary_assets';
+import { cloudinaryVideoPoster } from '../utils/media';
 import { getAllBlogPosts } from '../services/blogStorage';
 import { OWNER_CONTACT } from '../data/creator_profiles';
 import {
@@ -67,12 +68,16 @@ export default function Home() {
       a: 'Yes. Every item in my portfolio is clearly labeled as Client work, Concept, or Audit, with unverified numbers kept out.'
     },
     {
+      q: 'What does your Shopify conversion rate optimization (CRO) audit check?',
+      a: 'Checking the website alone misses hidden funnel drop-offs. I combine mobile homepage, product page, and cart drawer UX checks with Shopify Analytics, Google Analytics 4 (GA4), and Microsoft Clarity—auditing visitor sessions, add-to-cart rates, and checkout leaks so we know exactly how to fix conversions.'
+    },
+    {
       q: 'How much do Shopify projects cost?',
       a: 'Pricing depends on whether you need a focused landing page, a CRO cleanup, or a full store build. Request a free audit or call for a clear quote.'
     },
     {
       q: 'How do I get started?',
-      a: 'Book a free call or send your store URL through the audit form. I will inspect your mobile buying path and reply with plain-English next steps.'
+      a: 'Book a free call or send your store URL through the audit form. I will inspect your mobile buying path and analytics funnel, then reply with plain-English next steps.'
     }
   ];
 
@@ -225,6 +230,8 @@ export default function Home() {
               <img
                 src={founderImages.avatar2}
                 alt="Samson Bojesomo — Shopify Store Designer and CRO Specialist"
+                fetchPriority="high"
+                decoding="async"
                 referrerPolicy="no-referrer"
                 className="h-[340px] sm:h-[430px] lg:h-[540px] xl:h-[585px] w-auto object-contain object-bottom drop-shadow-[0_14px_34px_rgba(2,17,59,0.85)]"
               />
@@ -419,7 +426,7 @@ export default function Home() {
                       <img
                         src={item.url}
                         alt={item.title}
-                        loading="eager"
+                        loading="lazy"
                         decoding="async"
                         referrerPolicy="no-referrer"
                         className="w-full h-full object-contain p-1 group-hover:scale-[1.02] transition-transform duration-300"
@@ -646,12 +653,13 @@ export default function Home() {
                 }
                 className="rounded-lg overflow-hidden bg-[#02113B] border border-white/15 hover:border-[#D4262C] text-left flex flex-col justify-between aspect-[3/4] relative group cursor-pointer transition-colors"
               >
-                <video
-                  src={`${vid.url}#t=0.5`}
-                  preload="metadata"
-                  muted
-                  playsInline
-                  className="absolute inset-0 w-full h-full object-cover opacity-55 group-hover:opacity-75 transition-opacity pointer-events-none"
+                <img
+                  src={cloudinaryVideoPoster(vid.url)}
+                  alt={`${vid.clientName} — ${vid.role} video review`}
+                  loading="lazy"
+                  decoding="async"
+                  referrerPolicy="no-referrer"
+                  className="absolute inset-0 w-full h-full object-cover opacity-60 group-hover:opacity-80 transition-opacity pointer-events-none"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#02113B] via-[#041A54]/30 to-[#041A54]/35 pointer-events-none" />
 

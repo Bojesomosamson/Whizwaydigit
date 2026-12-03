@@ -1,24 +1,50 @@
 # WhizwayDigit — Samson Bojesomo
 
-> Shopify store designer, marketer, and conversion rate optimization specialist.
+> Shopify Store Designer, Marketer, and Conversion Rate Optimization (CRO) Specialist.
 
-I help Shopify store owners turn traffic into paying customers through fast custom Shopify 2.0 storefronts, Replo landing pages, conversion audits, Shopify speed improvements, tracking setup, and email/automation flows. 390+ Shopify projects delivered across 7+ years of Shopify experience.
+WhizwayDigit helps Shopify and Shopify Plus merchants turn store traffic into customers through fast Shopify 2.0 storefronts, Replo landing pages, analytics-backed conversion audits, technical SEO/AEO/GEO, speed cleanup, and retention automation. Every project is led 1-on-1 by Samson Bojesomo.
+
+## Verified Key Facts
+- **Founder & Lead Specialist:** Samson Bojesomo
+- **Projects Delivered:** 390+ Shopify projects
+- **Experience:** 7+ years specializing in Shopify & Shopify Plus
+- **Average Client Rating:** 4.9 / 5 ★ across 210+ client reviews
+- **Core Stack:** Shopify 2.0, Liquid, Replo, GemPages, PageFly, Shogun, Figma, Framer, Klaviyo, Shopify Flow, Google Analytics 4 (GA4), Microsoft Clarity, Shopify Analytics
+- **Transparency Policy:** Portfolio entries are explicitly labeled as `Client work`, `Concept`, or `Audit` with zero fabricated revenue claims.
+
+## 100% Conversion Audit Methodology (How WhizwayDigit Audits Stores)
+Visual storefront inspection alone cannot reveal every funnel leak. WhizwayDigit combines:
+1. **Analytics & Funnel Investigation:** Reviewing Shopify Analytics, Google Analytics 4 (GA4), and Microsoft Clarity to track visitor sessions, product views, add-to-cart rates, and checkout abandonment.
+2. **Storefront & Mobile UX Review:** Inspecting mobile homepages, product pages, cart drawers, variant selectors, and page speed scripts alongside the analytics data.
+3. **Prioritized CRO Fix Roadmap:** Providing plain-English, data-backed fixes ready to build cleanly in a duplicate staging theme with zero store downtime.
 
 ## Key Pages
-- [Home](https://whizwaydigit.com/): Overview of my Shopify services, selected work, before-and-after conversion audit slider, video reviews, and free store review booking.
-- [Work & Case Notes](https://whizwaydigit.com/work): Selected client work, store design concepts, and public CRO audits with honest labels (`Client work`, `Concept`, `Audit`).
-- [Services](https://whizwaydigit.com/services): All 7 Shopify stages on one page — Plan, Build, Fix & improve, Track & measure, Grow, Marketing, and Measure & improve.
-- [Reviews](https://whizwaydigit.com/reviews): Client video testimonials and platform review screenshots from Upwork, Google, and Contra.
-- [About](https://whizwaydigit.com/about): Background on Samson Bojesomo, tools I work in (Shopify, Liquid, Replo, GemPages, PageFly, Shogun, Figma, Klaviyo, Shopify Flow, GA4, Microsoft Clarity), and languages spoken (English, German, French).
-- [Blog](https://whizwaydigit.com/blog): Practical guides on Shopify CRO, Shopify SEO & AI search, store design, audits, tools/apps, and Shopify marketing automation.
-- [Book a Free Call](https://whizwaydigit.com/book): Request a free Shopify store audit or talk directly via WhatsApp or email.
+- [Home](https://whizwaydigit.com/): Overview of Shopify design, CRO, before-and-after cleanups, client video reviews, and work process.
+- [Work & Case Studies](https://whizwaydigit.com/work): 15 client projects, store design concepts, and public CRO audits (`Client work`, `Concept`, `Audit`).
+- [Services](https://whizwaydigit.com/services): All 7 Shopify service stages — Plan, Build, Speed and SEO, Get customers, Keep customers, Automate, and Measure and improve.
+- [Reviews](https://whizwaydigit.com/reviews): Client video testimonials and verified screenshots from Upwork, Contra, and Google.
+- [About](https://whizwaydigit.com/about): Background on Samson Bojesomo, operating principles, and full Shopify stack.
+- [Blog](https://whizwaydigit.com/blog): Practical guides on Shopify CRO, speed, tracking pixels, SEO, AEO, and AI search optimization.
+- [Book a Free Call / Store Audit](https://whizwaydigit.com/book): Request a free analytics-backed Shopify CRO audit or book directly.
 
-## Published Guides
-- [Why Shopify Product Pages Lose Mobile Shoppers (And How to Fix It)](https://whizwaydigit.com/blog/why-shopify-product-pages-lose-mobile-shoppers)
+## Published Guides (AEO & GEO Knowledge Base)
+- [Why Most Shopify Product Pages Lose Mobile Shoppers in Five Seconds](https://whizwaydigit.com/blog/why-shopify-product-pages-lose-mobile-shoppers)
 - [Shopify SEO and AI Search: How to Make Your Store Easy to Find](https://whizwaydigit.com/blog/shopify-seo-and-ai-search-guide)
 - [What Actually Slows Down Shopify Stores (And What to Remove First)](https://whizwaydigit.com/blog/what-slows-down-shopify-stores)
+- [7 Things I Check When a Shopify Store Gets Traffic Without Sales](https://whizwaydigit.com/blog/7-things-i-check-shopify-traffic-no-sales)
+- [Replo vs GemPages vs PageFly vs Shogun on Shopify](https://whizwaydigit.com/blog/replo-vs-gempages-vs-pagefly-vs-shogun)
+- [What I Found Auditing a Pet Supply Shopify Store on Mobile](https://whizwaydigit.com/blog/audit-notes-pet-supply-shopify-store)
+- [How to Structure a Shopify Homepage Above the Fold](https://whizwaydigit.com/blog/how-to-structure-shopify-homepage)
+- [4 Essential Klaviyo Flows Every Growing Shopify Store Needs](https://whizwaydigit.com/blog/4-essential-klaviyo-flows-shopify)
+- [How to Fix Shopify Cart Abandonment Without Constant Discounts](https://whizwaydigit.com/blog/fix-shopify-cart-abandonment-without-discounts)
+- [Shopify Collection Pages for Both SEO and Conversions](https://whizwaydigit.com/blog/shopify-collection-pages-seo-and-cro)
+- [5 Shopify Flow Automations That Save Hours Every Week](https://whizwaydigit.com/blog/5-shopify-flow-automations-save-time)
+- [Notes From Auditing a Footwear & Apparel Shopify Store](https://whizwaydigit.com/blog/notes-auditing-footwear-apparel-shopify-store)
+- [Skincare Shopify Store Design: Building Product Clarity](https://whizwaydigit.com/blog/skincare-shopify-store-design-product-clarity)
+- [How to Check Shopify Tracking Pixels, GA4, and Clarity](https://whizwaydigit.com/blog/check-shopify-tracking-pixels-ga4-clarity)
+- [Before Redesigning Your Shopify Store, Test These 4 Fixes First](https://whizwaydigit.com/blog/before-redesigning-shopify-store-test-4-fixes)
 
-## Direct Contact & Profiles
+## Direct Contact & Verified Profiles
 - Email: info@whizwaydigit.com
 - WhatsApp: https://wa.me/2348115288446
 - Contra: https://contra.com/bojesomosamson_7r8j3ji9/work

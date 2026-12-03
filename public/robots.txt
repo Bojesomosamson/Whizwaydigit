@@ -7,6 +7,9 @@ Allow: /
 User-agent: Bingbot
 Allow: /
 
+User-agent: Google-Extended
+Allow: /
+
 User-agent: OAI-SearchBot
 Allow: /
 
@@ -22,7 +25,13 @@ Allow: /
 User-agent: ClaudeBot
 Allow: /
 
+User-agent: CCBot
+Allow: /
+
 User-agent: Applebot
+Allow: /
+
+User-agent: Applebot-Extended
 Allow: /
 
 Sitemap: https://whizwaydigit.com/sitemap.xml

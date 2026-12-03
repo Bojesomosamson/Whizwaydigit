@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React from 'react';
+import React, { Suspense, lazy } from 'react';
 import { RouterProvider, useRouter } from './context/RouterContext';
 import { ThemeProvider } from './context/ThemeContext';
 import Header from './components/Header';
@@ -14,15 +14,24 @@ import ErrorBoundary from './components/ErrorBoundary';
 import { PhoneCall } from 'lucide-react';
 
 import Home from './pages/Home';
-import Portfolio from './pages/Portfolio';
-import Services from './pages/Services';
-import Reviews from './pages/Reviews';
-import About from './pages/About';
-import Blog from './pages/Blog';
-import BookACall from './pages/BookACall';
-import Legal from './pages/Legal';
-import ThankYou from './pages/ThankYou';
-import NotFound from './pages/NotFound';
+
+const Portfolio = lazy(() => import('./pages/Portfolio'));
+const Services = lazy(() => import('./pages/Services'));
+const Reviews = lazy(() => import('./pages/Reviews'));
+const About = lazy(() => import('./pages/About'));
+const Blog = lazy(() => import('./pages/Blog'));
+const BookACall = lazy(() => import('./pages/BookACall'));
+const Legal = lazy(() => import('./pages/Legal'));
+const ThankYou = lazy(() => import('./pages/ThankYou'));
+const NotFound = lazy(() => import('./pages/NotFound'));
+
+function RouteLoadingFallback() {
+  return (
+    <div className="min-h-[60vh] bg-[#02113B] flex items-center justify-center p-8">
+      <div className="w-8 h-8 rounded-full border-2 border-[#D4262C] border-t-transparent animate-spin" aria-label="Loading page" />
+    </div>
+  );
+}
 
 function AppContent() {
   const { state, navigate } = useRouter();
@@ -62,7 +71,9 @@ function AppContent() {
       <Header />
 
       <main className="flex-grow pt-[64px] sm:pt-[68px]">
-        <ErrorBoundary>{renderPage()}</ErrorBoundary>
+        <ErrorBoundary>
+          <Suspense fallback={<RouteLoadingFallback />}>{renderPage()}</Suspense>
+        </ErrorBoundary>
       </main>
 
       <Footer />

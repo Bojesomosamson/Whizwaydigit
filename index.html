@@ -42,7 +42,21 @@
     <link rel="icon" type="image/jpeg" href="https://res.cloudinary.com/h4ihjmt1/image/upload/v1793628798/My_New_Logo_branded_one_fduvvp.jpg" />
     <link rel="shortcut icon" href="https://res.cloudinary.com/h4ihjmt1/image/upload/v1793628798/My_New_Logo_branded_one_fduvvp.jpg" />
     <link rel="apple-touch-icon" href="https://res.cloudinary.com/h4ihjmt1/image/upload/v1793628798/My_New_Logo_branded_one_fduvvp.jpg" />
+    <link rel="dns-prefetch" href="https://res.cloudinary.com" />
     <link rel="preconnect" href="https://res.cloudinary.com" crossorigin />
+    <link
+      rel="preload"
+      as="image"
+      href="https://res.cloudinary.com/h4ihjmt1/image/upload/c_fill,g_face,w_560,h_560,f_auto,q_auto/v1784636736/ff87bc9e-2b0e-49f7-ba4c-fbca57b7934e_p5glte.jpg"
+      fetchpriority="high"
+    />
+    <link
+      rel="preload"
+      as="image"
+      href="https://res.cloudinary.com/h4ihjmt1/image/upload/f_auto,q_auto,w_800/v1796249286/portrait_no_bg_yvtgj1.png"
+      fetchpriority="high"
+    />
+    <link rel="alternate" type="text/plain" title="LLM & AI Search Context (llms.txt)" href="https://whizwaydigit.com/llms.txt" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -50,28 +64,58 @@
       rel="stylesheet"
     />
 
-    <!-- Core Organization & WebSite JSON-LD -->
+    <!-- Core Organization, Founder & Service JSON-LD (SEO + AEO + GEO) -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@graph": [
         {
-          "@type": "Organization",
-          "@id": "https://whizwaydigit.com/#organization",
-          "name": "WhizwayDigit",
-          "url": "https://whizwaydigit.com/",
-          "logo": "https://res.cloudinary.com/h4ihjmt1/image/upload/v1793628798/My_New_Logo_branded_one_fduvvp.jpg",
-          "email": "info@whizwaydigit.com",
-          "founder": {
-            "@type": "Person",
-            "name": "Samson Bojesomo"
-          },
+          "@type": "Person",
+          "@id": "https://whizwaydigit.com/#founder",
+          "name": "Samson Bojesomo",
+          "jobTitle": "Shopify Store Designer, Marketer & CRO Specialist",
+          "url": "https://whizwaydigit.com/about",
+          "image": "https://res.cloudinary.com/h4ihjmt1/image/upload/f_auto,q_auto,w_800/v1796249286/portrait_no_bg_yvtgj1.png",
+          "worksFor": { "@id": "https://whizwaydigit.com/#organization" },
+          "knowsAbout": [
+            "Shopify 2.0",
+            "Liquid",
+            "Replo",
+            "Shopify Conversion Rate Optimization",
+            "Shopify Analytics",
+            "Google Analytics 4",
+            "Microsoft Clarity",
+            "Shopify Speed Optimization",
+            "Shopify SEO",
+            "Answer Engine Optimization",
+            "Generative Engine Optimization",
+            "Klaviyo",
+            "Shopify Flow"
+          ],
           "sameAs": [
             "https://contra.com/bojesomosamson_7r8j3ji9/work",
             "https://www.behance.net/samsonboj",
             "https://www.linkedin.com/in/samsonwhizwaydigitshopifycroexpert",
             "https://www.upwork.com/freelancers/~014763bef730442a8f",
-            "https://www.instagram.com/whizwaydigit"
+            "https://www.instagram.com/whizwaydigit",
+            "https://x.com/bojesomo_samson"
+          ]
+        },
+        {
+          "@type": "Organization",
+          "@id": "https://whizwaydigit.com/#organization",
+          "name": "WhizwayDigit",
+          "url": "https://whizwaydigit.com/",
+          "logo": "https://res.cloudinary.com/h4ihjmt1/image/upload/f_auto,q_auto,w_160/v1793628798/My_New_Logo_branded_one_fduvvp.jpg",
+          "email": "info@whizwaydigit.com",
+          "founder": { "@id": "https://whizwaydigit.com/#founder" },
+          "sameAs": [
+            "https://contra.com/bojesomosamson_7r8j3ji9/work",
+            "https://www.behance.net/samsonboj",
+            "https://www.linkedin.com/in/samsonwhizwaydigitshopifycroexpert",
+            "https://www.upwork.com/freelancers/~014763bef730442a8f",
+            "https://www.instagram.com/whizwaydigit",
+            "https://x.com/bojesomo_samson"
           ]
         },
         {
@@ -88,12 +132,21 @@
           "url": "https://whizwaydigit.com/",
           "image": "https://res.cloudinary.com/h4ihjmt1/image/upload/v1793628798/My_New_Logo_branded_one_fduvvp.jpg",
           "email": "info@whizwaydigit.com",
-          "description": "I design, market and automate Shopify stores so more visitors become buyers.",
+          "founder": { "@id": "https://whizwaydigit.com/#founder" },
+          "areaServed": "Worldwide",
+          "description": "Shopify store design, Replo landing pages, analytics-backed conversion rate optimization, speed improvements, and marketing automation by Samson Bojesomo. 390+ Shopify projects delivered across 7+ years.",
+          "aggregateRating": {
+            "@type": "AggregateRating",
+            "ratingValue": "4.9",
+            "bestRating": "5",
+            "ratingCount": "210"
+          },
           "serviceType": [
             "Shopify Store Design",
             "Shopify Conversion Rate Optimization",
             "Replo Landing Pages",
             "Shopify Speed and SEO",
+            "Shopify Analytics & GA4 Audits",
             "Shopify Marketing Automation"
           ]
         }

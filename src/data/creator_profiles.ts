@@ -90,7 +90,7 @@ export const OWNER_CONTACT = {
   whatsappUrl: 'https://wa.me/2348115288446',
   instagramUrl: 'https://www.instagram.com/whizwaydigit',
   calendlyUrl: 'https://calendly.com/bojesomosamson/30min',
-  logoUrl: 'https://res.cloudinary.com/h4ihjmt1/image/upload/v1793628798/My_New_Logo_branded_one_fduvvp.jpg'
+  logoUrl: 'https://res.cloudinary.com/h4ihjmt1/image/upload/f_auto,q_auto,w_160/v1793628798/My_New_Logo_branded_one_fduvvp.jpg'
 };
 
 export const SCHEMA_SAME_AS = [

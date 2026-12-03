@@ -1,11 +1,12 @@
 import { ProjectItem } from '../types';
+import { optimizeCloudinaryImage } from '../utils/media';
 import caseDietollemodeImg from '../assets/images/case_dietollemode_1783468213854.jpg';
 import caseFreshmillsImg from '../assets/images/case_freshmills_1783468198063.jpg';
 import caseMisterteeImg from '../assets/images/case_mistertee_1783468245288.jpg';
 
 export type ExtendedProjectItem = ProjectItem;
 
-export const projectsData: ExtendedProjectItem[] = [
+const rawProjectsData: ExtendedProjectItem[] = [
   {
     id: 'gripjoy',
     title: 'GripJoy',
@@ -486,6 +487,11 @@ export const projectsData: ExtendedProjectItem[] = [
     imageUrl: 'https://res.cloudinary.com/h4ihjmt1/image/upload/v1784637213/bombas_store_fgblex.jpg'
   }
 ];
+
+export const projectsData: ExtendedProjectItem[] = rawProjectsData.map((project) => ({
+  ...project,
+  imageUrl: optimizeCloudinaryImage(project.imageUrl, 960),
+}));
 
 export function getProjectBySlug(slug: string): ExtendedProjectItem | undefined {
   return projectsData.find((p) => p.slug === slug || p.id === slug);

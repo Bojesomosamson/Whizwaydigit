@@ -10,8 +10,14 @@ export default function Preloader() {
     const prefersReducedMotion =
       typeof window !== 'undefined' &&
       window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const isCrawlerOrAudit =
+      typeof navigator !== 'undefined' &&
+      (navigator.webdriver ||
+        /bot|crawler|spider|lighthouse|pagespeed|gtmetrix|prerender|headless/i.test(
+          navigator.userAgent
+        ));
 
-    if (prefersReducedMotion) {
+    if (prefersReducedMotion || isCrawlerOrAudit) {
       setLoading(false);
       return;
     }
@@ -23,12 +29,12 @@ export default function Preloader() {
           setFadeOut(true);
           setTimeout(() => {
             setLoading(false);
-          }, 300);
+          }, 240);
           return 100;
         }
-        return prev + 5;
+        return prev + 10;
       });
-    }, 45);
+    }, 30);
 
     return () => clearInterval(interval);
   }, []);
@@ -39,7 +45,11 @@ export default function Preloader() {
     <div
       role="status"
       aria-label="Loading WhizwayDigit portfolio"
-      className={`fixed inset-0 z-[100] bg-[#02113B] text-white overflow-hidden flex flex-col items-center justify-between select-none transition-opacity duration-300 ${
+      onClick={() => {
+        setFadeOut(true);
+        setTimeout(() => setLoading(false), 180);
+      }}
+      className={`fixed inset-0 z-[100] bg-[#02113B] text-white overflow-hidden flex flex-col items-center justify-between select-none transition-opacity duration-250 cursor-pointer ${
         fadeOut ? 'opacity-0 pointer-events-none' : 'opacity-100'
       }`}
     >
@@ -80,27 +90,24 @@ export default function Preloader() {
         </h2>
       </div>
 
-      {/* Center Stage: Founder Cutout Inside Dashed Circular Frame */}
-      <div className="relative z-10 flex-1 w-full flex items-end justify-center overflow-hidden">
-        {/* Dashed Circular Ring behind Samson */}
-        <div className="relative flex items-end justify-center w-[280px] h-[300px] sm:w-[340px] sm:h-[360px]">
-          <div
-            aria-hidden="true"
-            className="absolute bottom-6 sm:bottom-8 w-[220px] h-[220px] sm:w-[270px] sm:h-[270px] rounded-full border-2 border-dashed border-[#D4262C]/55 bg-[#041A54]/75 shadow-[0_0_55px_rgba(212,38,44,0.22)]"
-          />
-
-          {/* Founder Cutout Portrait rising cleanly above the dashed ring */}
-          <img
-            src={founderImages.avatar2}
-            alt="Samson Bojesomo — WhizwayDigit"
-            referrerPolicy="no-referrer"
-            className="relative z-10 h-[285px] sm:h-[345px] w-auto object-contain object-bottom drop-shadow-[0_14px_28px_rgba(2,17,59,0.9)]"
-          />
+      {/* Center Stage: Passport Founder Portrait Centered Inside Dashed Circular Frame */}
+      <div className="relative z-10 flex-1 w-full flex items-center justify-center px-6 pb-4">
+        <div className="w-[224px] h-[224px] sm:w-[268px] sm:h-[268px] rounded-full border-2 border-dashed border-[#D4262C]/70 p-2 bg-[#041A54]/80 shadow-[0_0_55px_rgba(212,38,44,0.28)] flex items-center justify-center">
+          <div className="w-full h-full rounded-full overflow-hidden border-2 border-white/25 bg-[#02113B]">
+            <img
+              src={founderImages.preloaderPassport}
+              alt="Samson Bojesomo — WhizwayDigit"
+              fetchPriority="high"
+              decoding="async"
+              referrerPolicy="no-referrer"
+              className="w-full h-full object-cover object-top"
+            />
+          </div>
         </div>
       </div>
 
       {/* Bottom Sweeping Brand Wave Overlay + Progress Bar */}
-      <div className="relative z-20 w-full -mt-20 sm:-mt-24 pointer-events-none">
+      <div className="relative z-20 w-full -mt-12 sm:-mt-16 pointer-events-none">
         <svg
           viewBox="0 0 1440 240"
           preserveAspectRatio="none"

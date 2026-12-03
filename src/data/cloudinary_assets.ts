@@ -37,12 +37,16 @@ export interface SalesProofItem {
   description: string;
 }
 
+import { optimizeCloudinaryImage } from '../utils/media';
+
 export const founderImages = {
-  avatar1: 'https://res.cloudinary.com/h4ihjmt1/image/upload/v1784636295/Untitled_design_3_ckt2uc.jpg',
-  avatar2: 'https://res.cloudinary.com/h4ihjmt1/image/upload/v1796249286/portrait_no_bg_yvtgj1.png'
+  avatar1: optimizeCloudinaryImage('https://res.cloudinary.com/h4ihjmt1/image/upload/v1784636295/Untitled_design_3_ckt2uc.jpg', 800),
+  avatar2: optimizeCloudinaryImage('https://res.cloudinary.com/h4ihjmt1/image/upload/v1796249286/portrait_no_bg_yvtgj1.png', 800),
+  preloaderPassport:
+    'https://res.cloudinary.com/h4ihjmt1/image/upload/c_fill,g_face,w_560,h_560,f_auto,q_auto/v1784636736/ff87bc9e-2b0e-49f7-ba4c-fbca57b7934e_p5glte.jpg'
 };
 
-export const cloudinaryPortfolioData: CloudinaryPortfolioItem[] = [
+const rawCloudinaryPortfolioData: CloudinaryPortfolioItem[] = [
   {
     id: 'cp-xparts-auto',
     url: 'https://res.cloudinary.com/h4ihjmt1/image/upload/v1784636570/Shopify_CRO_Skin_Care_Store_Redesign_1_adawt2.jpg',
@@ -101,6 +105,10 @@ export const cloudinaryPortfolioData: CloudinaryPortfolioItem[] = [
   }
 ];
 
+export const cloudinaryPortfolioData: CloudinaryPortfolioItem[] = rawCloudinaryPortfolioData.map(
+  (item) => ({ ...item, url: optimizeCloudinaryImage(item.url, 960) })
+);
+
 export const croProofsData: CroProofItem[] = [
   {
     id: 'cro-rumbiro-compare',
@@ -125,7 +133,7 @@ export const croProofsData: CroProofItem[] = [
 export const salesProofsData: SalesProofItem[] = [
   {
     id: 'sp2',
-    url: 'https://res.cloudinary.com/h4ihjmt1/image/upload/v1784637317/Screenshot_2026-07-18_231226_fotx4c.png',
+    url: optimizeCloudinaryImage('https://res.cloudinary.com/h4ihjmt1/image/upload/v1784637317/Screenshot_2026-07-18_231226_fotx4c.png', 1000),
     title: 'Shopify Store Analytics Snapshot',
     description: 'Client dashboard snapshot. Private store details stay hidden until full client permission is confirmed.'
   }
@@ -169,7 +177,7 @@ export const clientVideosData: ClientVideoTestimonial[] = [
   }
 ];
 
-export const freelanceReviewsScreenshots: FreelanceReviewScreenshot[] = [
+const rawFreelanceReviewsScreenshots: FreelanceReviewScreenshot[] = [
   {
     id: 'rev-up1',
     url: 'https://res.cloudinary.com/h4ihjmt1/image/upload/v1784648028/Screenshot_2026-07-21_161922_iwrqvr.png',
@@ -269,3 +277,7 @@ export const freelanceReviewsScreenshots: FreelanceReviewScreenshot[] = [
     rating: 5
   }
 ];
+
+export const freelanceReviewsScreenshots: FreelanceReviewScreenshot[] = rawFreelanceReviewsScreenshots.map(
+  (item) => ({ ...item, url: optimizeCloudinaryImage(item.url, 900) })
+);

@@ -1,6 +1,8 @@
 import React, { createContext, useContext, useState, useEffect, ReactNode } from 'react';
 import { RouterState } from '../types';
 import { getBlogPostBySlug } from '../services/blogStorage';
+import { getProjectBySlug } from '../data/projects';
+import { servicesData } from '../data/services';
 import { OWNER_CONTACT, SCHEMA_SAME_AS } from '../data/creator_profiles';
 
 interface RouterContextType {
@@ -171,11 +173,26 @@ export const RouterProvider = ({ children }: { children: ReactNode }) => {
     let title = 'WhizwayDigit | Shopify Store Design, CRO & Automation by Samson Bojesomo';
     let description =
       'I design, market and automate Shopify stores so more visitors become buyers. 390+ Shopify projects delivered across 7+ years of experience by Samson Bojesomo.';
+    let ogImage = 'https://res.cloudinary.com/h4ihjmt1/image/upload/v1793628798/My_New_Logo_branded_one_fduvvp.jpg';
+    let ogType = 'website';
 
     if (state.page === 'work') {
-      title = 'Shopify Work & Store Redesigns | WhizwayDigit';
-      description =
-        'See client Shopify stores, Replo landing pages, design concepts, and store audits by Samson Bojesomo.';
+      if (state.projectSlug) {
+        const project = getProjectBySlug(state.projectSlug);
+        if (project) {
+          title = `${project.title} — ${project.platformBadge || project.projectStatus} Case Study | WhizwayDigit`;
+          description = project.description || project.tagline || project.keyMetricText || description;
+          if (project.imageUrl && project.imageUrl.startsWith('http')) {
+            ogImage = project.imageUrl;
+          }
+        } else {
+          title = 'Shopify Case Study | WhizwayDigit';
+        }
+      } else {
+        title = 'Shopify Work & Store Redesigns | WhizwayDigit';
+        description =
+          'See client Shopify stores, Replo landing pages, design concepts, and store audits by Samson Bojesomo.';
+      }
     } else if (state.page === 'services') {
       title = 'Shopify Services: Design, Speed, SEO, CRO & Automation | WhizwayDigit';
       description =
@@ -183,7 +200,7 @@ export const RouterProvider = ({ children }: { children: ReactNode }) => {
     } else if (state.page === 'reviews') {
       title = 'Client Reviews & Video Testimonials | WhizwayDigit';
       description =
-        'Watch client feedback videos and read verified reviews from Upwork, Contra, and Google.';
+        'Watch client feedback videos and read verified 4.9/5 reviews across 210+ Shopify projects from Upwork, Google, and Contra.';
     } else if (state.page === 'about') {
       title = 'About Samson Bojesomo | WhizwayDigit Shopify Specialist';
       description =
@@ -193,7 +210,11 @@ export const RouterProvider = ({ children }: { children: ReactNode }) => {
         const post = getBlogPostBySlug(state.blogSlug);
         if (post) {
           title = `${post.title} | WhizwayDigit Blog`;
-          description = post.excerpt;
+          description = post.aiAnswerSummary || post.excerpt;
+          ogType = 'article';
+          if (post.coverImageUrl && post.coverImageUrl.startsWith('http')) {
+            ogImage = post.coverImageUrl;
+          }
         } else {
           title = 'Blog Article | WhizwayDigit';
         }
@@ -205,7 +226,7 @@ export const RouterProvider = ({ children }: { children: ReactNode }) => {
     } else if (state.page === 'book') {
       title = 'Book a Free Call or Request a Store Audit | WhizwayDigit';
       description =
-        'Request a free Shopify store audit or book a consultation call directly with Samson Bojesomo.';
+        'Request a free Shopify conversion audit backed by Shopify Analytics, GA4, and mobile UX review, or book a call directly with Samson Bojesomo.';
     } else if (state.page === 'privacy-policy') {
       title = 'Privacy Policy | WhizwayDigit';
     } else if (state.page === 'terms-conditions') {
@@ -233,9 +254,14 @@ export const RouterProvider = ({ children }: { children: ReactNode }) => {
     };
 
     upsertMeta('name', 'description', description);
+    upsertMeta('property', 'og:type', ogType);
     upsertMeta('property', 'og:title', title);
     upsertMeta('property', 'og:description', description);
     upsertMeta('property', 'og:url', canonicalUrl);
+    upsertMeta('property', 'og:image', ogImage);
+    upsertMeta('name', 'twitter:title', title);
+    upsertMeta('name', 'twitter:description', description);
+    upsertMeta('name', 'twitter:image', ogImage);
 
     let canonicalEl = document.querySelector('link[rel="canonical"]') as HTMLLinkElement | null;
     if (!canonicalEl) {
@@ -257,6 +283,13 @@ export const RouterProvider = ({ children }: { children: ReactNode }) => {
         url: canonicalUrl,
         image: OWNER_CONTACT.logoUrl,
         email: OWNER_CONTACT.email,
+        areaServed: 'Worldwide',
+        aggregateRating: {
+          '@type': 'AggregateRating',
+          ratingValue: '4.9',
+          bestRating: '5',
+          ratingCount: '210'
+        },
         founder: {
           '@type': 'Person',
           name: OWNER_CONTACT.name,
@@ -267,16 +300,68 @@ export const RouterProvider = ({ children }: { children: ReactNode }) => {
       }
     ];
 
+    if (state.page === 'work' && state.projectSlug) {
+      const project = getProjectBySlug(state.projectSlug);
+      if (project) {
+        schemaNodes.push({
+          '@type': 'CreativeWork',
+          name: project.title,
+          description: project.description || project.tagline,
+          creator: {
+            '@type': 'Person',
+            name: OWNER_CONTACT.name
+          },
+          about: project.servicesProvided,
+          url: canonicalUrl
+        });
+        schemaNodes.push({
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://whizwaydigit.com/' },
+            { '@type': 'ListItem', position: 2, name: 'Work', item: 'https://whizwaydigit.com/work' },
+            { '@type': 'ListItem', position: 3, name: project.title, item: canonicalUrl }
+          ]
+        });
+      }
+    }
+
     if (state.page === 'services') {
       schemaNodes.push({
         '@type': 'Service',
-        serviceType: 'Shopify Store Design, CRO, Speed Optimization, and Automation',
+        serviceType: 'Shopify Store Design, CRO, Analytics Auditing, Speed Optimization, and Automation',
         provider: {
           '@type': 'Person',
           name: OWNER_CONTACT.name
         },
-        areaServed: 'Worldwide'
+        areaServed: 'Worldwide',
+        hasOfferCatalog: {
+          '@type': 'OfferCatalog',
+          name: 'Shopify Store Services',
+          itemListElement: servicesData.map((s) => ({
+            '@type': 'Offer',
+            itemOffered: {
+              '@type': 'Service',
+              name: `${s.stageNumber}. ${s.name}`,
+              description: s.tagline
+            }
+          }))
+        }
       });
+
+      const allServiceFaqs = servicesData.flatMap((s) => s.faq);
+      if (allServiceFaqs.length > 0) {
+        schemaNodes.push({
+          '@type': 'FAQPage',
+          mainEntity: allServiceFaqs.map((f) => ({
+            '@type': 'Question',
+            name: f.question,
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: f.answer
+            }
+          }))
+        });
+      }
     }
 
     if (state.page === 'blog' && state.blogSlug) {
@@ -285,7 +370,7 @@ export const RouterProvider = ({ children }: { children: ReactNode }) => {
         schemaNodes.push({
           '@type': 'BlogPosting',
           headline: post.title,
-          description: post.excerpt,
+          description: post.aiAnswerSummary || post.excerpt,
           datePublished: post.publishedAtIso || '2026-12-01T00:00:00Z',
           dateModified: post.publishedAtIso || '2026-12-01T00:00:00Z',
           author: {

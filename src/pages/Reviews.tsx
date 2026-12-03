@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useRouter } from '../context/RouterContext';
 import { clientVideosData, freelanceReviewsScreenshots } from '../data/cloudinary_assets';
+import { cloudinaryVideoPoster } from '../utils/media';
 import { FREELANCE_PLATFORMS } from '../data/creator_profiles';
 import { Star, Play, Maximize2, X, ExternalLink, PhoneCall } from 'lucide-react';
 
@@ -111,12 +112,13 @@ export default function Reviews() {
                 onClick={() => setActiveVideoUrl(video.url)}
                 className="rounded-xl overflow-hidden bg-[#02113B] border border-white/15 hover:border-[#D4262C] aspect-[3/4] relative group text-left flex flex-col justify-between cursor-pointer transition-colors"
               >
-                <video
-                  src={`${video.url}#t=0.5`}
-                  preload="metadata"
-                  muted
-                  playsInline
-                  className="absolute inset-0 w-full h-full object-cover opacity-55 group-hover:opacity-75 transition-opacity pointer-events-none"
+                <img
+                  src={cloudinaryVideoPoster(video.url)}
+                  alt={`${video.clientName} Shopify testimonial video thumbnail`}
+                  loading="lazy"
+                  decoding="async"
+                  referrerPolicy="no-referrer"
+                  className="absolute inset-0 w-full h-full object-cover opacity-60 group-hover:opacity-80 transition-opacity pointer-events-none"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#02113B] via-[#041A54]/30 to-[#041A54]/35 pointer-events-none" />
 
