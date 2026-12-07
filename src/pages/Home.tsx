@@ -25,7 +25,8 @@ import {
   Compass,
   Layout,
   Code2,
-  Rocket
+  Rocket,
+  CheckCircle2
 } from 'lucide-react';
 
 export default function Home() {
@@ -52,32 +53,32 @@ export default function Home() {
 
   const homeFaqs = [
     {
-      q: 'What kind of stores do you work on?',
-      a: 'I focus strictly on Shopify and Shopify Plus stores, including Shopify 2.0 themes, Liquid sections, Replo, GemPages, PageFly, and Shogun.'
+      q: 'What is a Shopify CRO audit?',
+      a: 'A Shopify CRO audit is a conversion diagnostic that pinpoints exactly where shoppers drop off between landing on your store and completing checkout. I combine a mobile UX review of your homepage, product pages, and cart drawer with Shopify Analytics, Google Analytics 4 (GA4), and Microsoft Clarity heatmaps. You get a prioritized fix list backed by real session, add-to-cart, and checkout data rather than guesswork.'
     },
     {
-      q: 'Will my store go offline while you redesign it?',
-      a: 'No. I work in a duplicate Shopify theme or draft Replo page and only publish after you inspect and approve every detail.'
+      q: "How can I increase my Shopify store's conversion rate?",
+      a: 'You increase your Shopify conversion rate by fixing friction above the fold on mobile, clarifying product value, speeding up slow Liquid sections, and streamlining the cart drawer. Most DTC brands lose buyers because variant selectors, shipping clarity, and trust proof are buried below the scroll or slowed down by bloated apps. Paired with GA4 funnel tracking and automated Klaviyo recovery flows, clean Shopify 2.0 or Replo layouts turn existing ad traffic into more completed orders.'
     },
     {
-      q: 'Who handles the design and development work?',
-      a: 'I handle every project directly from audit to launch. You talk straight with me—Samson Bojesomo—never through account managers.'
+      q: 'Why is my Shopify store getting traffic but no sales?',
+      a: 'Getting traffic without sales usually happens when ad clicks land on a slow or confusing product page that fails to build trust in the first five seconds. Hidden shipping costs, weak mobile layout hierarchy, broken cart drawers, and missing social proof cause visitors to bounce before adding to cart. Auditing Shopify Analytics alongside GA4 and Clarity session recordings reveals the exact page element leaking those shoppers.'
     },
     {
-      q: 'Do you show real client work vs portfolio concepts?',
-      a: 'Yes. Every item in my portfolio is clearly labeled as Client work, Concept, or Audit, with unverified numbers kept out.'
+      q: 'Which Shopify themes and page builders do you work with?',
+      a: 'I work with Shopify and Shopify Plus stores across Shopify 2.0 themes, custom Liquid sections, Replo, GemPages, PageFly, and Shogun. Whether you run Dawn, Prestige, Impulse, or a bespoke storefront, I build clean, modular sections that match your brand and load fast on mobile. Every template stays easy for your team to update inside the Shopify Theme Editor without touching code.'
     },
     {
-      q: 'What does your Shopify conversion rate optimization (CRO) audit check?',
-      a: 'Checking the website alone misses hidden funnel drop-offs. I combine mobile homepage, product page, and cart drawer UX checks with Shopify Analytics, Google Analytics 4 (GA4), and Microsoft Clarity—auditing visitor sessions, add-to-cart rates, and checkout leaks so we know exactly how to fix conversions.'
+      q: 'Will my store go offline during a redesign?',
+      a: 'No, all work is built in a duplicate staging theme and published only after testing. Your live checkout, inventory, orders, and customer traffic remain completely uninterrupted while we design and build the upgrades. Once you inspect and approve the staging preview across desktop and mobile devices, we push the new theme live cleanly.'
     },
     {
-      q: 'How much do Shopify projects cost?',
-      a: 'Pricing depends on whether you need a focused landing page, a CRO cleanup, or a full store build. Request a free audit or call for a clear quote.'
+      q: 'How much does Shopify CRO or a store redesign cost?',
+      a: 'Project pricing depends on scope—whether you need a focused CRO audit, a high-converting Replo landing page, or a complete Shopify 2.0 store redesign. After inspecting your store URL and conversion bottlenecks, I share a fixed milestone quote with clear deliverables before any work starts. Request a free Shopify CRO audit or book a call to get an exact breakdown for your store.'
     },
     {
       q: 'How do I get started?',
-      a: 'Book a free call or send your store URL through the audit form. I will inspect your mobile buying path and analytics funnel, then reply with plain-English next steps.'
+      a: 'Send your store URL for a free CRO audit or book a free call. I will review your mobile storefront alongside key funnel metrics and follow up directly with clear, actionable next steps you can implement right away or have me build for you.'
     }
   ];
 
@@ -171,25 +172,25 @@ export default function Home() {
     { value: '390+', label: 'Shopify Projects Delivered' },
     { value: '7+', label: 'Years of Shopify Experience' },
     { value: '4.9/5', star: '★', label: 'Average Client Rating' },
-    { value: '210+', label: 'Reviews' }
+    { value: '210+', label: 'Reviews', href: '/reviews' }
   ];
 
   return (
     <div className="bg-[#02113B] text-white text-left">
       {/* =====================================================================
-          BAND 1: EDITORIAL POSTER HERO (NAVY + MOVING WHIZWAYDIGIT + CUTOUT PORTRAIT)
+          BAND 1: SERVICE-FIRST HERO (SHOPIFY DESIGNER & CRO SPECIALIST)
           ===================================================================== */}
       <section className="bg-[#02113B] border-b border-white/14 pt-6 sm:pt-8 overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           {/* Top Editorial Micro-Header */}
           <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-white/12 text-[11px] sm:text-xs font-mono tracking-wider text-[#9EC0FF] uppercase">
-            <span>Shopify Store Designer · CRO Specialist</span>
+            <span>WhizwayDigit · Led 1-on-1 by Samson Bojesomo</span>
             <span>Open for Shopify Projects</span>
           </div>
         </div>
 
-        {/* Layered Template Stage: Moving WHIZWAYDIGIT Backdrop (z-0) -> Founder Cutout (z-10) -> Left & Right Columns (z-20) */}
-        <div className="relative pt-4 sm:pt-6 lg:min-h-[610px] xl:min-h-[650px] flex flex-col justify-end overflow-hidden">
+        {/* Layered Template Stage: Moving Role Backdrop (z-[1]) -> Founder Cutout (z-10) -> Left Services/CTA & Right KPIs (z-20) */}
+        <div className="relative pt-4 sm:pt-6 lg:min-h-[630px] xl:min-h-[670px] flex flex-col justify-end overflow-hidden">
           {/* Ambient Crimson Studio Glow behind Founder Cutout */}
           <div
             aria-hidden="true"
@@ -200,40 +201,45 @@ export default function Home() {
             }}
           />
 
-          {/* Layer 0: Smooth Moving WHIZWAYDIGIT Crimson Backdrop */}
-          <div
-            aria-hidden="true"
-            className="relative lg:absolute lg:inset-x-0 lg:top-4 z-0 pointer-events-none select-none overflow-hidden"
-          >
+          {/* Layer 0: Smooth Moving Single-H1 Backdrop */}
+          <div className="relative lg:absolute lg:inset-x-0 lg:top-6 z-[1] pointer-events-none select-none overflow-hidden">
             <div className="flex w-max animate-hero-marquee">
               {[0, 1].map((half) => (
                 <div key={half} className="flex items-center shrink-0">
-                  {[0, 1, 2].map((repeat) => (
-                    <span
-                      key={repeat}
-                      className="font-display font-extrabold uppercase tracking-[-0.02em] leading-[0.84] whitespace-nowrap pr-10 sm:pr-16 bg-gradient-to-b from-[#D4262C] via-[#D4262C]/88 to-[#02113B]/10 bg-clip-text text-transparent"
-                      style={{ fontSize: 'clamp(4.6rem, 15vw, 13.2rem)' }}
-                    >
-                      WHIZWAYDIGIT
-                    </span>
-                  ))}
+                  {[0, 1].map((repeat) =>
+                    half === 0 && repeat === 0 ? (
+                      <h1
+                        key={repeat}
+                        className="font-display font-extrabold uppercase tracking-[-0.02em] leading-[0.86] whitespace-nowrap pr-12 sm:pr-20 bg-gradient-to-b from-[#D4262C] via-[#D4262C]/82 to-transparent bg-clip-text text-transparent"
+                        style={{ fontSize: 'clamp(3.6rem, 11vw, 9.8rem)' }}
+                      >
+                        Shopify CRO Expert &amp; Store Designer
+                      </h1>
+                    ) : (
+                      <span
+                        key={repeat}
+                        aria-hidden="true"
+                        className="font-display font-extrabold uppercase tracking-[-0.02em] leading-[0.86] whitespace-nowrap pr-12 sm:pr-20 bg-gradient-to-b from-[#D4262C] via-[#D4262C]/82 to-transparent bg-clip-text text-transparent"
+                        style={{ fontSize: 'clamp(3.6rem, 11vw, 9.8rem)' }}
+                      >
+                        Shopify CRO Expert &amp; Store Designer
+                      </span>
+                    )
+                  )}
                 </div>
               ))}
             </div>
-            {/* Soft bottom fade so foreground copy glides over cleanly */}
-            <div className="hidden lg:block absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#02113B] via-[#02113B]/55 to-transparent" />
           </div>
 
-          {/* Layer 1: Centered Transparent Founder Portrait (stands in front of moving WHIZWAYDIGIT) */}
-          <div className="relative -mt-10 sm:-mt-16 lg:mt-0 lg:absolute lg:inset-x-0 lg:bottom-0 z-10 flex justify-center pointer-events-none">
-            <div className="relative flex justify-center">
+          {/* Layer 1: Centered Transparent Founder Portrait standing in front of moving marquee */}
+          <div className="relative -mt-12 sm:-mt-16 lg:mt-0 lg:absolute lg:inset-x-0 lg:top-[58px] xl:top-[68px] lg:bottom-0 z-10 flex justify-center items-end pointer-events-none">
+            <div className="relative flex justify-center h-[350px] sm:h-[440px] lg:h-full">
               <img
                 src={founderImages.avatar2}
-                alt="Samson Bojesomo — Shopify Store Designer and CRO Specialist"
+                alt="Samson Bojesomo, Shopify CRO expert at WhizwayDigit"
                 fetchPriority="high"
                 decoding="async"
-                referrerPolicy="no-referrer"
-                className="h-[340px] sm:h-[430px] lg:h-[540px] xl:h-[585px] w-auto object-contain object-bottom drop-shadow-[0_14px_34px_rgba(2,17,59,0.85)]"
+                className="h-full w-auto max-w-none object-contain object-bottom drop-shadow-[0_14px_34px_rgba(2,17,59,0.85)]"
               />
               <div
                 aria-hidden="true"
@@ -242,27 +248,46 @@ export default function Home() {
             </div>
           </div>
 
-          {/* Layer 2: Foreground 12-Col Poster Split (Left Identity/CTAs | Center Portrait Space | Right Statement/KPIs) */}
-          <div className="relative z-20 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-12 sm:pb-14 lg:pt-44 xl:pt-48">
+          {/* Layer 2: Foreground 12-Col Poster Split (Left Services & Outcome CTA | Center Portrait Space | Right Proof KPIs) */}
+          <div className="relative z-20 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-10 sm:pb-12 lg:pt-36 xl:pt-40">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-6 items-end">
-              {/* Left Identity & Pitch */}
-              <div className="lg:col-span-4 space-y-4">
-                <div className="space-y-1 drop-shadow-[0_2px_12px_rgba(2,17,59,0.92)]">
-                  <p className="text-base sm:text-lg italic text-[#D7E3FC]">Hello, I&apos;m</p>
-                  <h1
-                    className="font-display font-extrabold text-white uppercase leading-[0.92] tracking-tight"
-                    style={{ fontSize: 'clamp(2.75rem, 4.4vw, 4.25rem)' }}
-                  >
-                    Samson Bojesomo
-                  </h1>
-                  <p className="font-display font-bold text-lg sm:text-xl text-[#D4262C] uppercase tracking-wide pt-1">
-                    Shopify Designer &amp; CRO Specialist
+              {/* Left Service-First Value Proposition & Core Services */}
+              <div className="lg:col-span-4 space-y-3.5">
+                <div className="space-y-1.5 drop-shadow-[0_2px_12px_rgba(2,17,59,0.92)]">
+                  <p className="font-mono text-xs font-bold uppercase tracking-wider text-[#D4262C]">
+                    Shopify Design · Conversion Rate Optimization · Automation
                   </p>
+                  <h2
+                    className="font-display font-extrabold text-white uppercase leading-[0.94] tracking-tight"
+                    style={{ fontSize: 'clamp(2.35rem, 3.85vw, 3.6rem)' }}
+                  >
+                    Turn Your Shopify Traffic Into Sales
+                  </h2>
                 </div>
 
-                <p className="text-sm sm:text-base text-[#D7E3FC] leading-relaxed drop-shadow-[0_1px_8px_rgba(2,17,59,0.9)]">
-                  I design, market and automate Shopify stores so more visitors become buyers—combining fast Shopify 2.0 storefronts, Replo landing pages, and clean checkout flows.
+                <p className="text-sm text-[#D7E3FC] leading-relaxed drop-shadow-[0_1px_8px_rgba(2,17,59,0.9)]">
+                  I&apos;m Samson Bojesomo, a Shopify CRO specialist and founder of WhizwayDigit. I help Shopify and Shopify Plus brands increase conversion rates by fixing product pages that leak sales, slow themes and checkout drop-offs. Every change is backed by Shopify Analytics and GA4 data.
                 </p>
+
+                {/* Visible Core Services List (never truncated on mobile or desktop) */}
+                <div className="grid grid-cols-1 gap-1 border-y border-white/12 py-2.5 bg-[#02113B]/60 backdrop-blur-xs rounded-lg px-3">
+                  {[
+                    'Shopify store redesign (Shopify 2.0 & Replo)',
+                    'Conversion rate audits with GA4',
+                    'Shopify speed & technical SEO',
+                    'Email & automation (Klaviyo, Shopify Flow)'
+                  ].map((service) => (
+                    <button
+                      key={service}
+                      type="button"
+                      onClick={() => navigate('/services')}
+                      className="flex items-start gap-2 text-left text-xs sm:text-[13px] font-medium text-white hover:text-[#9EC0FF] transition-colors py-0.5 compact-control cursor-pointer"
+                    >
+                      <CheckCircle2 className="w-3.5 h-3.5 text-[#D4262C] shrink-0 mt-0.5" aria-hidden="true" />
+                      <span>{service}</span>
+                    </button>
+                  ))}
+                </div>
 
                 <div className="flex flex-wrap items-center gap-3 pt-1">
                   <button
@@ -271,14 +296,14 @@ export default function Home() {
                     className="min-h-[46px] px-6 py-2.5 bg-[#D4262C] hover:bg-[#B81E24] text-white font-display font-bold text-base uppercase tracking-wide rounded-lg inline-flex items-center gap-2 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
                   >
                     <PhoneCall className="w-4 h-4" aria-hidden="true" />
-                    <span>Book a free call</span>
+                    <span>Get a Free Shopify CRO Audit</span>
                   </button>
                   <button
                     type="button"
-                    onClick={() => navigate('/work')}
+                    onClick={() => navigate('/services')}
                     className="min-h-[46px] px-5 py-2.5 bg-[#041A54]/90 hover:bg-[#072060] border border-white/22 text-white font-display font-bold text-base uppercase tracking-wide rounded-lg inline-flex items-center gap-2 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
                   >
-                    <span>See work</span>
+                    <span>All Services</span>
                     <ArrowRight className="w-4 h-4" aria-hidden="true" />
                   </button>
                 </div>
@@ -290,7 +315,7 @@ export default function Home() {
               {/* Right Statement + Vertical Stacked KPIs */}
               <div className="lg:col-span-3 flex flex-col justify-end space-y-6">
                 <p className="text-sm text-[#D7E3FC] leading-relaxed border-b border-white/12 pb-5 drop-shadow-[0_1px_8px_rgba(2,17,59,0.9)]">
-                  Turning ad traffic into reliable Shopify sales through clearer product pages, speed, and automation.
+                  I turn ad traffic into reliable Shopify sales for DTC brands in the US, UK and Europe through clearer product pages, faster stores and smart automation.
                 </p>
 
                 <div className="divide-y divide-white/12">
@@ -300,9 +325,18 @@ export default function Home() {
                         {stat.value}
                         {stat.star && <span className="text-white ml-1">{stat.star}</span>}
                       </span>
-                      <span className="text-xs font-medium text-[#CBD8F6] text-right uppercase tracking-wider leading-snug">
-                        {stat.label}
-                      </span>
+                      {stat.href ? (
+                        <a
+                          href={stat.href}
+                          className="text-xs font-medium text-[#CBD8F6] hover:text-white underline underline-offset-4 decoration-[#D4262C] text-right uppercase tracking-wider leading-snug transition-colors"
+                        >
+                          {stat.label}
+                        </a>
+                      ) : (
+                        <span className="text-xs font-medium text-[#CBD8F6] text-right uppercase tracking-wider leading-snug">
+                          {stat.label}
+                        </span>
+                      )}
                     </div>
                   ))}
                 </div>
@@ -320,7 +354,7 @@ export default function Home() {
           {/* Selected Projects Header */}
           <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-white/14">
             <h2 className="font-display font-extrabold text-2xl sm:text-3xl uppercase tracking-wide text-white">
-              Selected Projects
+              Selected Shopify CRO &amp; Redesign Projects
             </h2>
             <button
               type="button"
@@ -343,7 +377,7 @@ export default function Home() {
                 <div className="aspect-video rounded-lg overflow-hidden bg-[#02113B] border border-white/15 group-hover:border-[#D4262C] transition-colors">
                   <img
                     src={project.imageUrl}
-                    alt={project.title}
+                    alt={`${project.title} Shopify redesign by WhizwayDigit`}
                     loading="lazy"
                     referrerPolicy="no-referrer"
                     className="w-full h-full object-cover object-top group-hover:scale-[1.02] transition-transform duration-300"
@@ -379,7 +413,7 @@ export default function Home() {
               <div>
                 <h2 className="font-display font-extrabold text-2xl sm:text-3xl uppercase tracking-wide text-white">
                   {proofTab === 'before-after'
-                    ? 'Before & After Layout Cleanups'
+                    ? 'Shopify Store Before & After Redesigns'
                     : 'Recent Storefront Snapshots'}
                 </h2>
                 <p className="text-xs sm:text-sm text-[#CBD8F6] mt-1">
@@ -504,7 +538,7 @@ export default function Home() {
               <div className="space-y-4">
                 <div className="flex items-center justify-between gap-2">
                   <h2 className="font-display font-extrabold text-2xl uppercase tracking-wide text-white">
-                    Services &amp; Skills
+                    Shopify CRO &amp; Design Services
                   </h2>
                   <button
                     type="button"
@@ -559,7 +593,7 @@ export default function Home() {
             {/* Column 2: 5-Step Vertical Work Process */}
             <div className="lg:col-span-5 p-7 sm:p-10 border-b lg:border-b-0 lg:border-r border-white/12 space-y-6">
               <h2 className="font-display font-extrabold text-2xl uppercase tracking-wide text-white">
-                Work Process
+                My Shopify CRO Process
               </h2>
 
               <ol className="space-y-5">
@@ -627,7 +661,7 @@ export default function Home() {
           <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-white/14">
             <div>
               <h2 className="font-display font-extrabold text-2xl sm:text-3xl uppercase tracking-wide text-white">
-                Real Feedback From Store Owners
+                Shopify Store Owner Reviews
               </h2>
               <p className="text-xs sm:text-sm text-[#CBD8F6] mt-1">
                 Click any card to watch video feedback from Shopify store owners.
@@ -763,7 +797,7 @@ export default function Home() {
                 Quick Answers
               </p>
               <h2 className="font-display font-extrabold text-3xl sm:text-4xl uppercase tracking-wide text-white">
-                Questions Store Owners Ask
+                Shopify CRO FAQs
               </h2>
               <p className="text-sm text-[#D7E3FC] leading-relaxed">
                 Straight answers about how we work together, timelines, and pricing.

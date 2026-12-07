@@ -41,7 +41,7 @@ import { optimizeCloudinaryImage } from '../utils/media';
 
 export const founderImages = {
   avatar1: optimizeCloudinaryImage('https://res.cloudinary.com/h4ihjmt1/image/upload/v1784636295/Untitled_design_3_ckt2uc.jpg', 800),
-  avatar2: optimizeCloudinaryImage('https://res.cloudinary.com/h4ihjmt1/image/upload/v1796249286/portrait_no_bg_yvtgj1.png', 800),
+  avatar2: '/samson-bojesomo-shopify-cro-expert.webp',
   preloaderPassport:
     'https://res.cloudinary.com/h4ihjmt1/image/upload/c_fill,g_face,w_560,h_560,f_auto,q_auto/v1784636736/ff87bc9e-2b0e-49f7-ba4c-fbca57b7934e_p5glte.jpg'
 };

@@ -168,12 +168,12 @@ export const RouterProvider = ({ children }: { children: ReactNode }) => {
 
   useEffect(() => {
     const canonicalPath = formatStateToPath(state);
-    const canonicalUrl = `https://whizwaydigit.com${canonicalPath === '/' ? '' : canonicalPath}`;
+    const canonicalUrl = `https://whizwaydigit.com${canonicalPath === '/' ? '/' : canonicalPath}`;
 
-    let title = 'WhizwayDigit | Shopify Store Design, CRO & Automation by Samson Bojesomo';
+    let title = 'Shopify CRO Expert & Store Designer | WhizwayDigit';
     let description =
-      'I design, market and automate Shopify stores so more visitors become buyers. 390+ Shopify projects delivered across 7+ years of experience by Samson Bojesomo.';
-    let ogImage = 'https://res.cloudinary.com/h4ihjmt1/image/upload/v1793628798/My_New_Logo_branded_one_fduvvp.jpg';
+      'Shopify CRO specialist Samson Bojesomo helps Shopify brands increase conversion rates with data-backed store redesigns, speed fixes and automation. Get a free store audit.';
+    let ogImage = 'https://whizwaydigit.com/samson-bojesomo-shopify-cro-expert.webp';
     let ogType = 'website';
 
     if (state.page === 'work') {
@@ -274,6 +274,10 @@ export const RouterProvider = ({ children }: { children: ReactNode }) => {
     const existingSchema = document.getElementById('seo-schema');
     if (existingSchema) {
       existingSchema.remove();
+    }
+
+    if (state.page === 'home') {
+      return;
     }
 
     const schemaNodes: Record<string, unknown>[] = [
