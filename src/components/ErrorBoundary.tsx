@@ -51,12 +51,13 @@ export default class ErrorBoundary extends Component<Props, State> {
             </div>
 
             <div className="flex flex-col sm:flex-row gap-3 pt-2">
-              <button
-                onClick={this.handleReset}
-                className="flex-1 py-3 px-4 bg-[#D4262C] hover:bg-[#B81E24] text-white font-bold rounded-xl text-xs uppercase tracking-wider transition-all cursor-pointer shadow-lg"
+              <a
+                href="/blog"
+                onClick={() => this.setState({ hasError: false, error: undefined })}
+                className="flex-1 min-h-[44px] py-3 px-4 bg-[#D4262C] hover:bg-[#B81E24] text-white font-bold rounded-xl text-xs uppercase tracking-wider transition-all cursor-pointer shadow-lg inline-flex items-center justify-center"
               >
                 Back to Blog
-              </button>
+              </a>
               <button
                 onClick={() => window.location.reload()}
                 className="py-3 px-4 bg-white/10 hover:bg-white/20 border border-white/15 text-white font-bold rounded-xl text-xs uppercase tracking-wider transition-all cursor-pointer"

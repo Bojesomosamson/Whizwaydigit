@@ -8,7 +8,7 @@
     <title>Shopify CRO Expert &amp; Store Designer | WhizwayDigit</title>
     <meta
       name="description"
-      content="Shopify CRO specialist Samson Bojesomo helps Shopify brands increase conversion rates with data-backed store redesigns, speed fixes and automation. Get a free store audit."
+      content="Shopify CRO expert Samson Bojesomo helps Shopify brands lift conversions with data-backed redesigns, speed fixes and automation. Get a free store audit."
     />
     <meta
       name="keywords"
@@ -24,24 +24,27 @@
     <meta property="og:title" content="Shopify CRO Expert &amp; Store Designer | WhizwayDigit" />
     <meta
       property="og:description"
-      content="Shopify CRO specialist Samson Bojesomo helps Shopify brands increase conversion rates with data-backed store redesigns, speed fixes and automation. Get a free store audit."
+      content="Shopify CRO expert Samson Bojesomo helps Shopify brands lift conversions with data-backed redesigns, speed fixes and automation. Get a free store audit."
     />
     <meta property="og:site_name" content="WhizwayDigit" />
-    <meta property="og:image" content="https://whizwaydigit.com/samson-bojesomo-shopify-cro-expert.webp" />
+    <meta property="og:image" content="https://whizwaydigit.com/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
 
     <!-- Twitter Card Metadata -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Shopify CRO Expert &amp; Store Designer | WhizwayDigit" />
     <meta
       name="twitter:description"
-      content="Shopify CRO specialist Samson Bojesomo helps Shopify brands increase conversion rates with data-backed store redesigns, speed fixes and automation. Get a free store audit."
+      content="Shopify CRO expert Samson Bojesomo helps Shopify brands lift conversions with data-backed redesigns, speed fixes and automation. Get a free store audit."
     />
-    <meta name="twitter:image" content="https://whizwaydigit.com/samson-bojesomo-shopify-cro-expert.webp" />
+    <meta name="twitter:image" content="https://whizwaydigit.com/og-image.jpg" />
 
-    <!-- Favicon (Official WhizwayDigit Logo) -->
-    <link rel="icon" type="image/jpeg" href="https://res.cloudinary.com/h4ihjmt1/image/upload/v1793628798/My_New_Logo_branded_one_fduvvp.jpg" />
-    <link rel="shortcut icon" href="https://res.cloudinary.com/h4ihjmt1/image/upload/v1793628798/My_New_Logo_branded_one_fduvvp.jpg" />
-    <link rel="apple-touch-icon" href="https://res.cloudinary.com/h4ihjmt1/image/upload/v1793628798/My_New_Logo_branded_one_fduvvp.jpg" />
+    <!-- Favicon & App Icons -->
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
     <link rel="dns-prefetch" href="https://res.cloudinary.com" />
     <link rel="preconnect" href="https://res.cloudinary.com" crossorigin />
     <link
@@ -65,7 +68,7 @@
     />
 
     <!-- Core Business, Founder & WebSite JSON-LD (SEO + AEO + GEO) -->
-    <script type="application/ld+json">
+    <script id="core-schema" type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@graph": [
@@ -75,7 +78,7 @@
           "name": "WhizwayDigit",
           "url": "https://whizwaydigit.com",
           "logo": "https://res.cloudinary.com/h4ihjmt1/image/upload/f_auto,q_auto,w_160/v1793628798/My_New_Logo_branded_one_fduvvp.jpg",
-          "image": "https://whizwaydigit.com/samson-bojesomo-shopify-cro-expert.webp",
+          "image": "https://whizwaydigit.com/og-image.jpg",
           "description": "Shopify CRO specialist and store design agency helping Shopify and Shopify Plus brands increase conversion rates through redesigns, speed optimization and automation.",
           "founder": {
             "@id": "https://whizwaydigit.com/#samson"
@@ -154,6 +157,15 @@
     </script>
   </head>
   <body>
+    <!-- Static fallback form for Netlify Forms crawler detection -->
+    <form name="audit-request" netlify netlify-honeypot="website_fax" hidden>
+      <input type="text" name="name" />
+      <input type="email" name="email" />
+      <input type="tel" name="whatsapp" />
+      <input type="text" name="storeUrl" />
+      <textarea name="biggestProblem"></textarea>
+      <input type="text" name="website_fax" />
+    </form>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

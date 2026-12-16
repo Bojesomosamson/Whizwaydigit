@@ -38,13 +38,9 @@ function cleanText(text: string): string {
 
 function BlogPostDetail({
   slug,
-  onBack,
-  onNavigate,
   onEdit
 }: {
   slug: string;
-  onBack: () => void;
-  onNavigate: (path: string) => void;
   onEdit: (post: BlogPostItem) => void;
 }) {
   const post = getBlogPostBySlug(slug, true);
@@ -65,13 +61,12 @@ function BlogPostDetail({
         <p className="text-sm text-[var(--text-secondary)]">
           This article could not be found in the blog list.
         </p>
-        <button
-          type="button"
-          onClick={onBack}
-          className="min-h-[44px] px-5 py-2.5 bg-[#D4262C] text-white font-bold text-sm rounded-xl cursor-pointer"
+        <a
+          href="/blog"
+          className="min-h-[44px] px-5 py-2.5 bg-[#D4262C] text-white font-bold text-sm rounded-xl inline-flex items-center justify-center"
         >
           Back to blog
-        </button>
+        </a>
       </div>
     );
   }
@@ -90,14 +85,13 @@ function BlogPostDetail({
       <div className="max-w-4xl mx-auto px-4 sm:px-6 space-y-8">
         {/* Top Bar */}
         <div className="flex flex-wrap items-center justify-between gap-3 pb-5 border-b border-[var(--border-subtle)]">
-          <button
-            type="button"
-            onClick={onBack}
-            className="min-h-[44px] inline-flex items-center gap-2 text-sm font-bold text-[var(--text-secondary)] hover:text-[var(--text-primary)] cursor-pointer"
+          <a
+            href="/blog"
+            className="min-h-[44px] inline-flex items-center gap-2 text-sm font-bold text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
           >
             <ChevronLeft className="w-4 h-4" aria-hidden="true" />
             <span>Back to blog</span>
-          </button>
+          </a>
 
           <div className="flex items-center gap-2">
             {post.status === 'draft' && (
@@ -289,13 +283,12 @@ function BlogPostDetail({
               Shopify store designer, marketer, and CRO specialist.
             </p>
           </div>
-          <button
-            type="button"
-            onClick={() => onNavigate('/book')}
-            className="min-h-[44px] px-5 py-2.5 bg-[#D4262C] hover:bg-[#B81E24] text-white font-display font-bold text-sm rounded-xl shrink-0 cursor-pointer"
+          <a
+            href="/book"
+            className="min-h-[44px] px-5 py-2.5 bg-[#D4262C] hover:bg-[#B81E24] text-white font-display font-bold text-sm rounded-xl inline-flex items-center justify-center shrink-0"
           >
             Book a free call
-          </button>
+          </a>
         </section>
 
         {/* Related Posts */}
@@ -306,11 +299,10 @@ function BlogPostDetail({
             </h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               {related.map((r) => (
-                <button
+                <a
                   key={r.id}
-                  type="button"
-                  onClick={() => onNavigate(`/blog/${r.slug}`)}
-                  className="p-5 rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] hover:border-[#D4262C] text-left space-y-2 cursor-pointer"
+                  href={`/blog/${r.slug}`}
+                  className="p-5 rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] hover:border-[#D4262C] text-left space-y-2 block"
                 >
                   <span className="text-xs font-mono text-[#D4262C] font-bold">
                     {r.categoryLabel}
@@ -319,7 +311,7 @@ function BlogPostDetail({
                     {r.title}
                   </h3>
                   <span className="text-xs text-[var(--text-muted)] block">{r.date}</span>
-                </button>
+                </a>
               ))}
             </div>
           </section>
@@ -330,7 +322,7 @@ function BlogPostDetail({
 }
 
 export default function Blog() {
-  const { state, navigate } = useRouter();
+  const { state } = useRouter();
   const [posts, setPosts] = useState<BlogPostItem[]>(() => getAllBlogPosts(true));
   const [viewMode, setViewMode] = useState<'published' | 'drafts'>('published');
   const [activeCategory, setActiveCategory] = useState<string>('all');
@@ -369,8 +361,6 @@ export default function Blog() {
       <>
         <BlogPostDetail
           slug={state.blogSlug}
-          onBack={() => navigate('/blog')}
-          onNavigate={(path) => navigate(path)}
           onEdit={(post) => {
             setPostToEdit(post);
             setCreatorOpen(true);
@@ -513,9 +503,9 @@ export default function Blog() {
                 key={post.id}
                 className="rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] hover:border-[#D4262C] overflow-hidden flex flex-col justify-between transition-colors"
               >
-                <div
-                  onClick={() => navigate(`/blog/${post.slug}`)}
-                  className="cursor-pointer"
+                <a
+                  href={`/blog/${post.slug}`}
+                  className="block"
                 >
                   <div className="relative aspect-video bg-[#02113B] overflow-hidden">
                     <img
@@ -528,21 +518,21 @@ export default function Blog() {
                       }}
                       className="w-full h-full object-cover"
                     />
-                    <span className="absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-[#041A54]/90 text-white text-[11px] font-mono font-bold">
+                    <span className="absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-[#041A54]/90 text-white text-xs font-mono font-bold">
                       {post.categoryLabel || getCategoryDisplayLabel(post.category)}
                     </span>
                     {post.status === 'draft' && (
-                      <span className="absolute top-3 right-3 px-2.5 py-1 rounded-lg bg-amber-500 text-slate-950 text-[11px] font-mono font-bold">
+                      <span className="absolute top-3 right-3 px-2.5 py-1 rounded-lg bg-amber-500 text-slate-950 text-xs font-mono font-bold">
                         {post.scheduledDate || post.scheduledDay || 'Draft'}
                       </span>
                     )}
                   </div>
-                </div>
+                </a>
 
                 <div className="p-6 space-y-4 flex-1 flex flex-col justify-between">
-                  <div
-                    onClick={() => navigate(`/blog/${post.slug}`)}
-                    className="space-y-2 cursor-pointer"
+                  <a
+                    href={`/blog/${post.slug}`}
+                    className="space-y-2 block"
                   >
                     <h2 className="font-display font-bold text-lg text-[var(--text-primary)] leading-snug">
                       {post.title}
@@ -550,17 +540,16 @@ export default function Blog() {
                     <p className="text-sm text-[var(--text-secondary)] line-clamp-2">
                       {post.excerpt}
                     </p>
-                  </div>
+                  </a>
 
                   <div className="pt-3 border-t border-[var(--border-subtle)] flex items-center justify-between gap-2 text-xs">
-                    <button
-                      type="button"
-                      onClick={() => navigate(`/blog/${post.slug}`)}
-                      className="min-h-[44px] font-bold text-[#D4262C] inline-flex items-center gap-1 cursor-pointer"
+                    <a
+                      href={`/blog/${post.slug}`}
+                      className="min-h-[44px] font-bold text-[#D4262C] inline-flex items-center gap-1"
                     >
                       <span>{post.status === 'draft' ? 'Preview draft' : 'Read post'}</span>
                       <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-                    </button>
+                    </a>
 
                     <div className="flex items-center gap-2">
                       <button

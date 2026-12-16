@@ -63,7 +63,7 @@ export default function Header() {
             >
               <img
                 src={OWNER_CONTACT.logoUrl}
-                alt=""
+                alt="WhizwayDigit logo"
                 className="h-7 w-7 object-cover rounded bg-white p-0.5 shrink-0"
               />
               <span className="font-display font-bold text-lg text-white tracking-tight whitespace-nowrap shrink-0">
@@ -101,13 +101,16 @@ export default function Header() {
 
             {/* Zone 3: Single Primary Action */}
             <div className="hidden md:flex items-center shrink-0">
-              <button
-                type="button"
-                onClick={() => handleNav('/book')}
-                className="min-h-[44px] px-5 py-2 bg-[#D4262C] hover:bg-[#B81E24] text-white font-display font-bold text-sm rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              <a
+                href="/book"
+                onClick={(e) => {
+                  e.preventDefault();
+                  handleNav('/book');
+                }}
+                className="min-h-[44px] px-5 py-2 bg-[#D4262C] hover:bg-[#B81E24] text-white font-display font-bold text-sm rounded-lg inline-flex items-center justify-center transition-colors whitespace-nowrap shrink-0 cursor-pointer"
               >
                 Book a free call
-              </button>
+              </a>
             </div>
 
             {/* Mobile Hamburger */}
@@ -152,13 +155,16 @@ export default function Header() {
             })}
 
             <div className="pt-6 border-t-0">
-              <button
-                type="button"
-                onClick={() => handleNav('/book')}
-                className="w-full min-h-[48px] px-5 py-3 bg-[#D4262C] hover:bg-[#B81E24] text-white font-display font-bold text-base rounded-lg cursor-pointer"
+              <a
+                href="/book"
+                onClick={(e) => {
+                  e.preventDefault();
+                  handleNav('/book');
+                }}
+                className="w-full min-h-[48px] px-5 py-3 bg-[#D4262C] hover:bg-[#B81E24] text-white font-display font-bold text-base rounded-lg inline-flex items-center justify-center cursor-pointer"
               >
                 Book a free call
-              </button>
+              </a>
             </div>
           </nav>
         </div>

@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React, { Suspense, lazy } from 'react';
+import React from 'react';
 import { RouterProvider, useRouter } from './context/RouterContext';
 import { ThemeProvider } from './context/ThemeContext';
 import Header from './components/Header';
@@ -14,27 +14,18 @@ import ErrorBoundary from './components/ErrorBoundary';
 import { PhoneCall } from 'lucide-react';
 
 import Home from './pages/Home';
-
-const Portfolio = lazy(() => import('./pages/Portfolio'));
-const Services = lazy(() => import('./pages/Services'));
-const Reviews = lazy(() => import('./pages/Reviews'));
-const About = lazy(() => import('./pages/About'));
-const Blog = lazy(() => import('./pages/Blog'));
-const BookACall = lazy(() => import('./pages/BookACall'));
-const Legal = lazy(() => import('./pages/Legal'));
-const ThankYou = lazy(() => import('./pages/ThankYou'));
-const NotFound = lazy(() => import('./pages/NotFound'));
-
-function RouteLoadingFallback() {
-  return (
-    <div className="min-h-[60vh] bg-[#02113B] flex items-center justify-center p-8">
-      <div className="w-8 h-8 rounded-full border-2 border-[#D4262C] border-t-transparent animate-spin" aria-label="Loading page" />
-    </div>
-  );
-}
+import Portfolio from './pages/Portfolio';
+import Services from './pages/Services';
+import Reviews from './pages/Reviews';
+import About from './pages/About';
+import Blog from './pages/Blog';
+import BookACall from './pages/BookACall';
+import Legal from './pages/Legal';
+import ThankYou from './pages/ThankYou';
+import NotFound from './pages/NotFound';
 
 function AppContent() {
-  const { state, navigate } = useRouter();
+  const { state } = useRouter();
 
   const renderPage = () => {
     switch (state.page) {
@@ -71,9 +62,7 @@ function AppContent() {
       <Header />
 
       <main className="flex-grow pt-[64px] sm:pt-[68px]">
-        <ErrorBoundary>
-          <Suspense fallback={<RouteLoadingFallback />}>{renderPage()}</Suspense>
-        </ErrorBoundary>
+        <ErrorBoundary>{renderPage()}</ErrorBoundary>
       </main>
 
       <Footer />
@@ -81,14 +70,13 @@ function AppContent() {
       {/* Mobile sticky Book a free call bar (desktop uses sticky header CTA) */}
       {state.page !== 'book' && (
         <div className="fixed bottom-5 left-4 z-40 sm:hidden">
-          <button
-            type="button"
-            onClick={() => navigate('/book')}
-            className="min-h-[44px] px-4 py-2.5 bg-[#D4262C] hover:bg-[#B81E24] text-white font-display font-bold text-xs rounded-xl shadow-lg flex items-center gap-2 cursor-pointer"
+          <a
+            href="/book"
+            className="min-h-[44px] px-4 py-2.5 bg-[#D4262C] hover:bg-[#B81E24] text-white font-display font-bold text-xs rounded-xl shadow-lg flex items-center gap-2"
           >
             <PhoneCall className="w-3.5 h-3.5" aria-hidden="true" />
             <span>Book a free call</span>
-          </button>
+          </a>
         </div>
       )}
 
@@ -98,10 +86,10 @@ function AppContent() {
   );
 }
 
-export default function App() {
+export default function App({ initialPath }: { initialPath?: string }) {
   return (
     <ThemeProvider>
-      <RouterProvider>
+      <RouterProvider initialPath={initialPath}>
         <AppContent />
       </RouterProvider>
     </ThemeProvider>

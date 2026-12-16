@@ -1,5 +1,4 @@
 import React, { useState, useEffect } from 'react';
-import { useRouter } from '../context/RouterContext';
 import { projectsData, ExtendedProjectItem } from '../data/projects';
 import {
   founderImages,
@@ -10,6 +9,7 @@ import {
 import { cloudinaryVideoPoster } from '../utils/media';
 import { getAllBlogPosts } from '../services/blogStorage';
 import { OWNER_CONTACT } from '../data/creator_profiles';
+import { HOME_FAQS } from '../utils/routeMeta';
 import {
   ArrowRight,
   PhoneCall,
@@ -25,13 +25,10 @@ import {
   Compass,
   Layout,
   Code2,
-  Rocket,
-  CheckCircle2
+  Rocket
 } from 'lucide-react';
 
 export default function Home() {
-  const { navigate } = useRouter();
-
   const [selectedProject, setSelectedProject] = useState<ExtendedProjectItem | null>(null);
   const [lightboxImg, setLightboxImg] = useState<{ url: string; title: string } | null>(null);
   const [activeVideo, setActiveVideo] = useState<{ url: string; name: string; role: string } | null>(null);
@@ -51,72 +48,18 @@ export default function Home() {
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, []);
 
-  const homeFaqs = [
-    {
-      q: 'What is a Shopify CRO audit?',
-      a: 'A Shopify CRO audit is a conversion diagnostic that pinpoints exactly where shoppers drop off between landing on your store and completing checkout. I combine a mobile UX review of your homepage, product pages, and cart drawer with Shopify Analytics, Google Analytics 4 (GA4), and Microsoft Clarity heatmaps. You get a prioritized fix list backed by real session, add-to-cart, and checkout data rather than guesswork.'
-    },
-    {
-      q: "How can I increase my Shopify store's conversion rate?",
-      a: 'You increase your Shopify conversion rate by fixing friction above the fold on mobile, clarifying product value, speeding up slow Liquid sections, and streamlining the cart drawer. Most DTC brands lose buyers because variant selectors, shipping clarity, and trust proof are buried below the scroll or slowed down by bloated apps. Paired with GA4 funnel tracking and automated Klaviyo recovery flows, clean Shopify 2.0 or Replo layouts turn existing ad traffic into more completed orders.'
-    },
-    {
-      q: 'Why is my Shopify store getting traffic but no sales?',
-      a: 'Getting traffic without sales usually happens when ad clicks land on a slow or confusing product page that fails to build trust in the first five seconds. Hidden shipping costs, weak mobile layout hierarchy, broken cart drawers, and missing social proof cause visitors to bounce before adding to cart. Auditing Shopify Analytics alongside GA4 and Clarity session recordings reveals the exact page element leaking those shoppers.'
-    },
-    {
-      q: 'Which Shopify themes and page builders do you work with?',
-      a: 'I work with Shopify and Shopify Plus stores across Shopify 2.0 themes, custom Liquid sections, Replo, GemPages, PageFly, and Shogun. Whether you run Dawn, Prestige, Impulse, or a bespoke storefront, I build clean, modular sections that match your brand and load fast on mobile. Every template stays easy for your team to update inside the Shopify Theme Editor without touching code.'
-    },
-    {
-      q: 'Will my store go offline during a redesign?',
-      a: 'No, all work is built in a duplicate staging theme and published only after testing. Your live checkout, inventory, orders, and customer traffic remain completely uninterrupted while we design and build the upgrades. Once you inspect and approve the staging preview across desktop and mobile devices, we push the new theme live cleanly.'
-    },
-    {
-      q: 'How much does Shopify CRO or a store redesign cost?',
-      a: 'Project pricing depends on scope—whether you need a focused CRO audit, a high-converting Replo landing page, or a complete Shopify 2.0 store redesign. After inspecting your store URL and conversion bottlenecks, I share a fixed milestone quote with clear deliverables before any work starts. Request a free Shopify CRO audit or book a call to get an exact breakdown for your store.'
-    },
-    {
-      q: 'How do I get started?',
-      a: 'Send your store URL for a free CRO audit or book a free call. I will review your mobile storefront alongside key funnel metrics and follow up directly with clear, actionable next steps you can implement right away or have me build for you.'
-    }
-  ];
-
-  useEffect(() => {
-    const existing = document.getElementById('home-faq-schema');
-    if (existing) existing.remove();
-    const script = document.createElement('script');
-    script.id = 'home-faq-schema';
-    script.type = 'application/ld+json';
-    script.textContent = JSON.stringify({
-      '@context': 'https://schema.org',
-      '@type': 'FAQPage',
-      mainEntity: homeFaqs.map((item) => ({
-        '@type': 'Question',
-        name: item.q,
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: item.a
-        }
-      }))
-    });
-    document.head.appendChild(script);
-    return () => {
-      const el = document.getElementById('home-faq-schema');
-      if (el) el.remove();
-    };
-  }, []);
+  const homeFaqs = HOME_FAQS;
 
   const publishedPosts = getAllBlogPosts(false).slice(0, 3);
   const featuredWork = projectsData.slice(0, 6);
   const proofSnapshots = cloudinaryPortfolioData.slice(0, 6);
 
   const coreServices = [
-    { title: 'Shopify Store Design', stage: 'Stage 02 · Build' },
-    { title: 'Replo Landing Pages', stage: 'Stage 02 · Build' },
-    { title: 'CRO & Checkout Flow', stage: 'Stage 04 · Get customers' },
+    { title: 'Shopify Store Design', stage: 'Stage 01 · Build' },
+    { title: 'Replo Landing Pages', stage: 'Stage 02 · Landing Pages' },
     { title: 'Speed & Technical SEO', stage: 'Stage 03 · Speed & SEO' },
-    { title: 'Email & Retention Flows', stage: 'Stage 05 · Keep customers' },
+    { title: 'CRO & Checkout Flow', stage: 'Stage 04 · CRO' },
+    { title: 'Email & Retention Flows', stage: 'Stage 05 · Retention' },
     { title: 'Shopify Flow Automation', stage: 'Stage 06 · Automate' }
   ];
 
@@ -139,7 +82,7 @@ export default function Home() {
     {
       step: '01',
       title: 'AUDIT',
-      desc: 'Combine storefront UX checks with Shopify Analytics, Google Analytics 4 (GA4), sessions, add-to-cart, and checkout data to uncover 100% of conversion leaks.',
+      desc: 'Combine storefront UX checks with Shopify Analytics, Google Analytics 4 (GA4), sessions, add-to-cart, and checkout data to uncover the biggest conversion leaks.',
       Icon: Search
     },
     {
@@ -178,31 +121,19 @@ export default function Home() {
   return (
     <div className="bg-[#02113B] text-white text-left">
       {/* =====================================================================
-          BAND 1: SERVICE-FIRST HERO (SHOPIFY DESIGNER & CRO SPECIALIST)
+          BAND 1: HERO (SHOPIFY CRO & GROWTH SPECIALIST)
           ===================================================================== */}
-      <section className="bg-[#02113B] border-b border-white/14 pt-6 sm:pt-8 overflow-hidden">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          {/* Top Editorial Micro-Header */}
-          <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-white/12 text-[11px] sm:text-xs font-mono tracking-wider text-[#9EC0FF] uppercase">
-            <span>WhizwayDigit · Led 1-on-1 by Samson Bojesomo</span>
-            <span>Open for Shopify Projects</span>
-          </div>
-        </div>
-
-        {/* Layered Template Stage: Moving Role Backdrop (z-[1]) -> Founder Cutout (z-10) -> Left Services/CTA & Right KPIs (z-20) */}
-        <div className="relative pt-4 sm:pt-6 lg:min-h-[630px] xl:min-h-[670px] flex flex-col justify-end overflow-hidden">
+      <section className="bg-[#02113B] border-b border-white/14 pt-2 sm:pt-3 overflow-hidden">
+        {/* Layered Poster Stage: Moving Role Backdrop (z-[1]) -> Founder Cutout (z-10) -> Left Value Prop & Right KPIs (z-20) */}
+        <div className="relative pt-1 sm:pt-2 lg:min-h-[450px] xl:min-h-[480px] flex flex-col justify-end overflow-hidden">
           {/* Ambient Crimson Studio Glow behind Founder Cutout */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 z-0"
-            style={{
-              backgroundImage:
-                'radial-gradient(ellipse 46% 58% at 50% 42%, rgba(212, 38, 44, 0.28), transparent 72%)'
-            }}
+            className="pointer-events-none absolute inset-0 z-0 bg-[radial-gradient(ellipse_46%_58%_at_50%_40%,rgba(212,38,44,0.28),transparent_72%)]"
           />
 
-          {/* Layer 0: Smooth Moving Single-H1 Backdrop */}
-          <div className="relative lg:absolute lg:inset-x-0 lg:top-6 z-[1] pointer-events-none select-none overflow-hidden">
+          {/* Layer 0: Smooth Moving Single-H1 Backdrop behind Portrait */}
+          <div className="relative lg:absolute lg:inset-x-0 lg:top-4 xl:top-5 z-[1] pointer-events-none select-none overflow-hidden">
             <div className="flex w-max animate-hero-marquee">
               {[0, 1].map((half) => (
                 <div key={half} className="flex items-center shrink-0">
@@ -210,19 +141,17 @@ export default function Home() {
                     half === 0 && repeat === 0 ? (
                       <h1
                         key={repeat}
-                        className="font-display font-extrabold uppercase tracking-[-0.02em] leading-[0.86] whitespace-nowrap pr-12 sm:pr-20 bg-gradient-to-b from-[#D4262C] via-[#D4262C]/82 to-transparent bg-clip-text text-transparent"
-                        style={{ fontSize: 'clamp(3.6rem, 11vw, 9.8rem)' }}
+                        className="font-display font-extrabold uppercase tracking-[-0.02em] leading-[0.88] whitespace-nowrap pr-12 sm:pr-20 bg-gradient-to-b from-[#E0282E] via-[#D4262C] to-[#D4262C]/45 bg-clip-text text-transparent text-[clamp(2.9rem,9.5vw,4.5rem)] lg:text-[clamp(4.4rem,8.8vw,7.8rem)]"
                       >
-                        Shopify CRO Expert &amp; Store Designer
+                        Shopify CRO &amp; Growth Specialist
                       </h1>
                     ) : (
                       <span
                         key={repeat}
                         aria-hidden="true"
-                        className="font-display font-extrabold uppercase tracking-[-0.02em] leading-[0.86] whitespace-nowrap pr-12 sm:pr-20 bg-gradient-to-b from-[#D4262C] via-[#D4262C]/82 to-transparent bg-clip-text text-transparent"
-                        style={{ fontSize: 'clamp(3.6rem, 11vw, 9.8rem)' }}
+                        className="font-display font-extrabold uppercase tracking-[-0.02em] leading-[0.88] whitespace-nowrap pr-12 sm:pr-20 bg-gradient-to-b from-[#E0282E] via-[#D4262C] to-[#D4262C]/45 bg-clip-text text-transparent text-[clamp(2.9rem,9.5vw,4.5rem)] lg:text-[clamp(4.4rem,8.8vw,7.8rem)]"
                       >
-                        Shopify CRO Expert &amp; Store Designer
+                        Shopify CRO &amp; Growth Specialist
                       </span>
                     )
                   )}
@@ -231,97 +160,68 @@ export default function Home() {
             </div>
           </div>
 
-          {/* Layer 1: Centered Transparent Founder Portrait standing in front of moving marquee */}
-          <div className="relative -mt-12 sm:-mt-16 lg:mt-0 lg:absolute lg:inset-x-0 lg:top-[58px] xl:top-[68px] lg:bottom-0 z-10 flex justify-center items-end pointer-events-none">
-            <div className="relative flex justify-center h-[350px] sm:h-[440px] lg:h-full">
+          {/* Layer 1: Centered Transparent Founder Portrait standing in front of Scrolling Backdrop */}
+          <div className="relative -mt-10 sm:-mt-12 lg:mt-0 lg:absolute lg:inset-x-0 lg:top-0 lg:bottom-0 z-10 flex justify-center items-end pointer-events-none">
+            <div className="relative flex justify-center h-[280px] sm:h-[340px] lg:h-[475px] xl:h-[510px]">
               <img
                 src={founderImages.avatar2}
                 alt="Samson Bojesomo, Shopify CRO expert at WhizwayDigit"
                 fetchPriority="high"
                 decoding="async"
-                className="h-full w-auto max-w-none object-contain object-bottom drop-shadow-[0_14px_34px_rgba(2,17,59,0.85)]"
+                className="h-full w-auto max-w-none object-contain object-bottom bg-transparent drop-shadow-[0_14px_34px_rgba(2,17,59,0.85)]"
               />
               <div
                 aria-hidden="true"
-                className="absolute inset-x-0 bottom-0 h-20 sm:h-24 bg-gradient-to-t from-[#02113B] via-[#02113B]/75 to-transparent"
+                className="absolute inset-x-0 bottom-0 h-14 sm:h-16 bg-gradient-to-t from-[#02113B] via-[#02113B]/75 to-transparent"
               />
             </div>
           </div>
 
-          {/* Layer 2: Foreground 12-Col Poster Split (Left Services & Outcome CTA | Center Portrait Space | Right Proof KPIs) */}
-          <div className="relative z-20 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-10 sm:pb-12 lg:pt-36 xl:pt-40">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-6 items-end">
-              {/* Left Service-First Value Proposition & Core Services */}
-              <div className="lg:col-span-4 space-y-3.5">
-                <div className="space-y-1.5 drop-shadow-[0_2px_12px_rgba(2,17,59,0.92)]">
+          {/* Layer 2: Foreground 12-Col Poster Split (Left Value Prop & CTA | Center Portrait Space | Right Proof KPIs) */}
+          <div className="relative z-20 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-4 pb-6 sm:pb-8 lg:pt-32 xl:pt-36 lg:pb-7">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end">
+              {/* Left Service-First Value Proposition & Single Focused Paragraph */}
+              <div className="lg:col-span-4 space-y-3">
+                <div className="space-y-1 drop-shadow-[0_2px_12px_rgba(2,17,59,0.92)]">
                   <p className="font-mono text-xs font-bold uppercase tracking-wider text-[#D4262C]">
                     Shopify Design · Conversion Rate Optimization · Automation
                   </p>
-                  <h2
-                    className="font-display font-extrabold text-white uppercase leading-[0.94] tracking-tight"
-                    style={{ fontSize: 'clamp(2.35rem, 3.85vw, 3.6rem)' }}
-                  >
+                  <h2 className="font-display font-extrabold text-white uppercase leading-[0.94] tracking-tight text-[clamp(2rem,3.3vw,3rem)]">
                     Turn Your Shopify Traffic Into Sales
                   </h2>
                 </div>
 
                 <p className="text-sm text-[#D7E3FC] leading-relaxed drop-shadow-[0_1px_8px_rgba(2,17,59,0.9)]">
-                  I&apos;m Samson Bojesomo, a Shopify CRO specialist and founder of WhizwayDigit. I help Shopify and Shopify Plus brands increase conversion rates by fixing product pages that leak sales, slow themes and checkout drop-offs. Every change is backed by Shopify Analytics and GA4 data.
+                  I help DTC brands grow revenue through high-converting Shopify stores, optimized product pages, faster store experiences, and smarter automation — turning more visitors into customers through data-driven CRO.
                 </p>
 
-                {/* Visible Core Services List (never truncated on mobile or desktop) */}
-                <div className="grid grid-cols-1 gap-1 border-y border-white/12 py-2.5 bg-[#02113B]/60 backdrop-blur-xs rounded-lg px-3">
-                  {[
-                    'Shopify store redesign (Shopify 2.0 & Replo)',
-                    'Conversion rate audits with GA4',
-                    'Shopify speed & technical SEO',
-                    'Email & automation (Klaviyo, Shopify Flow)'
-                  ].map((service) => (
-                    <button
-                      key={service}
-                      type="button"
-                      onClick={() => navigate('/services')}
-                      className="flex items-start gap-2 text-left text-xs sm:text-[13px] font-medium text-white hover:text-[#9EC0FF] transition-colors py-0.5 compact-control cursor-pointer"
-                    >
-                      <CheckCircle2 className="w-3.5 h-3.5 text-[#D4262C] shrink-0 mt-0.5" aria-hidden="true" />
-                      <span>{service}</span>
-                    </button>
-                  ))}
-                </div>
-
-                <div className="flex flex-wrap items-center gap-3 pt-1">
-                  <button
-                    type="button"
-                    onClick={() => navigate('/book')}
-                    className="min-h-[46px] px-6 py-2.5 bg-[#D4262C] hover:bg-[#B81E24] text-white font-display font-bold text-base uppercase tracking-wide rounded-lg inline-flex items-center gap-2 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                <div className="flex flex-wrap items-center gap-2.5 pt-0.5">
+                  <a
+                    href="/book"
+                    className="min-h-[44px] px-5 py-2.5 bg-[#D4262C] hover:bg-[#B81E24] text-white font-display font-bold text-sm sm:text-base uppercase tracking-wide rounded-lg inline-flex items-center gap-2 transition-colors whitespace-nowrap shrink-0"
                   >
                     <PhoneCall className="w-4 h-4" aria-hidden="true" />
                     <span>Get a Free Shopify CRO Audit</span>
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => navigate('/services')}
-                    className="min-h-[46px] px-5 py-2.5 bg-[#041A54]/90 hover:bg-[#072060] border border-white/22 text-white font-display font-bold text-base uppercase tracking-wide rounded-lg inline-flex items-center gap-2 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                  </a>
+                  <a
+                    href="/services"
+                    className="min-h-[44px] px-4 py-2.5 bg-[#041A54]/90 hover:bg-[#072060] border border-white/22 text-white font-display font-bold text-sm sm:text-base uppercase tracking-wide rounded-lg inline-flex items-center gap-2 transition-colors whitespace-nowrap shrink-0"
                   >
                     <span>All Services</span>
                     <ArrowRight className="w-4 h-4" aria-hidden="true" />
-                  </button>
+                  </a>
                 </div>
               </div>
 
               {/* Center Spacer so Samson's Cutout Portrait Stands Unobstructed */}
               <div className="hidden lg:block lg:col-span-5" aria-hidden="true" />
 
-              {/* Right Statement + Vertical Stacked KPIs */}
-              <div className="lg:col-span-3 flex flex-col justify-end space-y-6">
-                <p className="text-sm text-[#D7E3FC] leading-relaxed border-b border-white/12 pb-5 drop-shadow-[0_1px_8px_rgba(2,17,59,0.9)]">
-                  I turn ad traffic into reliable Shopify sales for DTC brands in the US, UK and Europe through clearer product pages, faster stores and smart automation.
-                </p>
-
+              {/* Right Vertical Stacked Proof KPIs */}
+              <div className="lg:col-span-3 flex flex-col justify-end">
                 <div className="divide-y divide-white/12">
                   {heroStats.map((stat) => (
-                    <div key={stat.label} className="py-3.5 first:pt-0 last:pb-0 flex items-baseline justify-between gap-4">
-                      <span className="font-display font-extrabold text-3xl sm:text-4xl text-[#D4262C] tabular-nums shrink-0">
+                    <div key={stat.label} className="py-2.5 first:pt-0 last:pb-0 flex items-baseline justify-between gap-4">
+                      <span className="font-display font-extrabold text-2xl sm:text-3xl text-[#D4262C] tabular-nums shrink-0">
                         {stat.value}
                         {stat.star && <span className="text-white ml-1">{stat.star}</span>}
                       </span>
@@ -347,23 +247,145 @@ export default function Home() {
       </section>
 
       {/* =====================================================================
-          BAND 2: SELECTED PROJECTS & BEFORE/AFTER PROOF (NUMBERED TEMPLATE GRID)
+          BAND 2: 3-COLUMN BENTO (SERVICES & SKILLS | WORK PROCESS | QUOTE CARD)
           ===================================================================== */}
-      <section className="bg-[#041A54] border-b border-white/14 py-14 sm:py-20">
+      <section className="bg-[#041A54] border-b border-white/14">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 border-x border-white/12">
+            {/* Column 1: Services & Skills */}
+            <div className="lg:col-span-4 p-7 sm:p-10 border-b lg:border-b-0 lg:border-r border-white/12 space-y-8">
+              <div className="space-y-4">
+                <div className="flex items-center justify-between gap-2">
+                  <h2 className="font-display font-extrabold text-2xl uppercase tracking-wide text-white">
+                    Shopify CRO &amp; Design Services
+                  </h2>
+                  <a
+                    href="/services"
+                    className="min-h-[40px] inline-flex items-center text-xs font-mono uppercase tracking-wider text-[#D4262C] hover:underline whitespace-nowrap shrink-0"
+                  >
+                    {coreServices.length} Stages →
+                  </a>
+                </div>
+
+                <p className="text-xs font-mono font-semibold uppercase tracking-wider text-[#D4262C]">
+                  Core Shopify Services
+                </p>
+
+                <ul className="divide-y divide-white/10">
+                  {coreServices.map((srv) => (
+                    <li key={srv.title}>
+                      <a
+                        href="/services"
+                        className="w-full min-h-[44px] py-2.5 flex items-center justify-between gap-3 text-left group"
+                      >
+                        <span className="text-sm font-semibold text-white group-hover:text-[#D4262C] transition-colors">
+                          {srv.title}
+                        </span>
+                        <span className="text-xs font-mono text-[#9EC0FF] shrink-0">
+                          {srv.stage}
+                        </span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div className="space-y-3 pt-2 border-t border-white/12">
+                <p className="text-xs font-mono font-semibold uppercase tracking-wider text-[#D4262C]">
+                  Platforms &amp; Stack
+                </p>
+                <div className="grid grid-cols-3 gap-2">
+                  {skillTools.map((tool) => (
+                    <span
+                      key={tool}
+                      className="px-2 py-2 rounded border border-white/15 bg-[#02113B]/75 text-xs font-mono text-[#D7E3FC] text-center truncate"
+                    >
+                      {tool}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            {/* Column 2: 5-Step Vertical Work Process */}
+            <div className="lg:col-span-5 p-7 sm:p-10 border-b lg:border-b-0 lg:border-r border-white/12 space-y-6">
+              <h2 className="font-display font-extrabold text-2xl uppercase tracking-wide text-white">
+                My Shopify CRO Process
+              </h2>
+
+              <ol className="space-y-5">
+                {workProcess.map(({ step, title, desc, Icon }) => (
+                  <li key={step} className="flex items-start gap-4">
+                    <span className="font-display font-bold text-base text-[#D4262C] tabular-nums w-6 pt-2 shrink-0">
+                      {step}
+                    </span>
+                    <div className="w-10 h-10 rounded-full border border-[#D4262C]/60 bg-[#02113B] flex items-center justify-center shrink-0">
+                      <Icon className="w-4 h-4 text-white" aria-hidden="true" />
+                    </div>
+                    <div className="space-y-0.5 pt-0.5">
+                      <h3 className="font-display font-bold text-base uppercase tracking-wider text-white">
+                        {title}
+                      </h3>
+                      <p className="text-xs sm:text-sm text-[#CBD8F6] leading-relaxed">
+                        {desc}
+                      </p>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+            </div>
+
+            {/* Column 3: Crimson Brand Statement Card */}
+            <div className="lg:col-span-3 p-7 sm:p-10 bg-gradient-to-br from-[#D4262C] via-[#9E1920] to-[#02113B] text-white flex flex-col justify-between gap-8">
+              <div className="space-y-4">
+                <span
+                  aria-hidden="true"
+                  className="font-display font-extrabold text-6xl leading-none text-white/35 block"
+                >
+                  “
+                </span>
+                <blockquote className="text-base sm:text-lg font-medium leading-relaxed text-white">
+                  Most store owners don&apos;t have a traffic problem—they have a clarity and speed problem. Good Shopify design fixes what stops buyers.
+                </blockquote>
+                <p className="text-base italic text-[#FFE0E2] pt-2">
+                  Samson Bojesomo
+                </p>
+              </div>
+
+              <div className="pt-4 border-t border-white/20 space-y-3">
+                <p className="font-display font-bold text-sm uppercase tracking-wider text-white/95">
+                  Let&apos;s build a cleaner, faster Shopify store together.
+                </p>
+                <a
+                  href="/book"
+                  className="min-h-[44px] w-full px-4 py-2.5 bg-[#02113B] hover:bg-[#041A54] text-white font-display font-bold text-sm uppercase tracking-wider rounded-lg inline-flex items-center justify-center gap-2 transition-colors"
+                >
+                  <span>Start a project</span>
+                  <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* =====================================================================
+          BAND 3: SELECTED PROJECTS & BEFORE/AFTER PROOF (NUMBERED TEMPLATE GRID)
+          ===================================================================== */}
+      <section className="bg-[#02113B] border-b border-white/14 py-14 sm:py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
           {/* Selected Projects Header */}
           <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-white/14">
             <h2 className="font-display font-extrabold text-2xl sm:text-3xl uppercase tracking-wide text-white">
               Selected Shopify CRO &amp; Redesign Projects
             </h2>
-            <button
-              type="button"
-              onClick={() => navigate('/work')}
-              className="min-h-[44px] inline-flex items-center gap-2 text-xs sm:text-sm font-mono uppercase tracking-wider text-[#D7E3FC] hover:text-white transition-colors cursor-pointer"
+            <a
+              href="/work"
+              className="min-h-[44px] inline-flex items-center gap-2 text-xs sm:text-sm font-mono uppercase tracking-wider text-[#D7E3FC] hover:text-white transition-colors"
             >
               <span>View all 15 projects</span>
               <ArrowRight className="w-4 h-4 text-[#D4262C]" aria-hidden="true" />
-            </button>
+            </a>
           </div>
 
           {/* 3-Column Numbered Project Showcase */}
@@ -374,7 +396,7 @@ export default function Home() {
                 onClick={() => setSelectedProject(project)}
                 className="group cursor-pointer flex flex-col justify-between space-y-3"
               >
-                <div className="aspect-video rounded-lg overflow-hidden bg-[#02113B] border border-white/15 group-hover:border-[#D4262C] transition-colors">
+                <div className="aspect-video rounded-lg overflow-hidden bg-[#041A54] border border-white/15 group-hover:border-[#D4262C] transition-colors">
                   <img
                     src={project.imageUrl}
                     alt={`${project.title} Shopify redesign by WhizwayDigit`}
@@ -393,7 +415,7 @@ export default function Home() {
                       <h3 className="font-display font-bold text-lg uppercase tracking-wide text-white truncate group-hover:text-[#9EC0FF] transition-colors">
                         {project.title}
                       </h3>
-                      <p className="text-[11px] font-mono uppercase tracking-wider text-[#9EC0FF] truncate">
+                      <p className="text-xs font-mono uppercase tracking-wider text-[#9EC0FF] truncate">
                         {project.projectStatus} · {project.platformBadge}
                       </p>
                     </div>
@@ -421,7 +443,7 @@ export default function Home() {
                 </p>
               </div>
 
-              <div className="inline-flex items-center gap-1 p-1 rounded-lg bg-[#02113B] border border-white/14 self-start sm:self-auto shrink-0">
+              <div className="inline-flex items-center gap-1 p-1 rounded-lg bg-[#041A54] border border-white/14 self-start sm:self-auto shrink-0">
                 <button
                   type="button"
                   onClick={() => setProofTab('before-after')}
@@ -494,7 +516,7 @@ export default function Home() {
                     onClick={() => setLightboxImg({ url: snap.url, title: snap.title })}
                     className="group text-left cursor-pointer space-y-3"
                   >
-                    <div className="relative aspect-[4/3] w-full rounded-lg overflow-hidden bg-[#02113B] border border-white/15 group-hover:border-[#D4262C] transition-colors">
+                    <div className="relative aspect-[4/3] w-full rounded-lg overflow-hidden bg-[#041A54] border border-white/15 group-hover:border-[#D4262C] transition-colors">
                       <img
                         src={snap.url}
                         alt={snap.title}
@@ -514,7 +536,7 @@ export default function Home() {
                         <h3 className="font-display font-bold text-base uppercase tracking-wide text-white truncate">
                           {snap.title}
                         </h3>
-                        <p className="text-[11px] font-mono uppercase text-[#9EC0FF]">
+                        <p className="text-xs font-mono uppercase text-[#9EC0FF]">
                           {snap.statusLabel}
                         </p>
                       </div>
@@ -523,132 +545,6 @@ export default function Home() {
                 ))}
               </div>
             )}
-          </div>
-        </div>
-      </section>
-
-      {/* =====================================================================
-          BAND 3: 3-COLUMN BENTO (SERVICES & SKILLS | WORK PROCESS | QUOTE CARD)
-          ===================================================================== */}
-      <section className="bg-[#02113B] border-b border-white/14">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 border-x border-white/12">
-            {/* Column 1: Services & Skills */}
-            <div className="lg:col-span-4 p-7 sm:p-10 border-b lg:border-b-0 lg:border-r border-white/12 space-y-8">
-              <div className="space-y-4">
-                <div className="flex items-center justify-between gap-2">
-                  <h2 className="font-display font-extrabold text-2xl uppercase tracking-wide text-white">
-                    Shopify CRO &amp; Design Services
-                  </h2>
-                  <button
-                    type="button"
-                    onClick={() => navigate('/services')}
-                    className="compact-control text-xs font-mono uppercase tracking-wider text-[#D4262C] hover:underline cursor-pointer"
-                  >
-                    7 Stages →
-                  </button>
-                </div>
-
-                <p className="text-xs font-mono font-semibold uppercase tracking-wider text-[#D4262C]">
-                  Core Shopify Services
-                </p>
-
-                <ul className="divide-y divide-white/10">
-                  {coreServices.map((srv) => (
-                    <li key={srv.title}>
-                      <button
-                        type="button"
-                        onClick={() => navigate('/services')}
-                        className="w-full py-2.5 flex items-center justify-between gap-3 text-left group cursor-pointer"
-                      >
-                        <span className="text-sm font-semibold text-white group-hover:text-[#D4262C] transition-colors">
-                          {srv.title}
-                        </span>
-                        <span className="text-[11px] font-mono text-[#9EC0FF] shrink-0">
-                          {srv.stage}
-                        </span>
-                      </button>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              <div className="space-y-3 pt-2 border-t border-white/12">
-                <p className="text-xs font-mono font-semibold uppercase tracking-wider text-[#D4262C]">
-                  Platforms &amp; Stack
-                </p>
-                <div className="grid grid-cols-3 gap-2">
-                  {skillTools.map((tool) => (
-                    <span
-                      key={tool}
-                      className="px-2 py-2 rounded border border-white/15 bg-[#041A54]/70 text-[11px] font-mono text-[#D7E3FC] text-center truncate"
-                    >
-                      {tool}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            </div>
-
-            {/* Column 2: 5-Step Vertical Work Process */}
-            <div className="lg:col-span-5 p-7 sm:p-10 border-b lg:border-b-0 lg:border-r border-white/12 space-y-6">
-              <h2 className="font-display font-extrabold text-2xl uppercase tracking-wide text-white">
-                My Shopify CRO Process
-              </h2>
-
-              <ol className="space-y-5">
-                {workProcess.map(({ step, title, desc, Icon }) => (
-                  <li key={step} className="flex items-start gap-4">
-                    <span className="font-display font-bold text-base text-[#D4262C] tabular-nums w-6 pt-2 shrink-0">
-                      {step}
-                    </span>
-                    <div className="w-10 h-10 rounded-full border border-[#D4262C]/60 bg-[#041A54] flex items-center justify-center shrink-0">
-                      <Icon className="w-4 h-4 text-white" aria-hidden="true" />
-                    </div>
-                    <div className="space-y-0.5 pt-0.5">
-                      <h3 className="font-display font-bold text-base uppercase tracking-wider text-white">
-                        {title}
-                      </h3>
-                      <p className="text-xs sm:text-sm text-[#CBD8F6] leading-relaxed">
-                        {desc}
-                      </p>
-                    </div>
-                  </li>
-                ))}
-              </ol>
-            </div>
-
-            {/* Column 3: Crimson Brand Statement Card */}
-            <div className="lg:col-span-3 p-7 sm:p-10 bg-gradient-to-br from-[#D4262C] via-[#9E1920] to-[#041A54] text-white flex flex-col justify-between gap-8">
-              <div className="space-y-4">
-                <span
-                  aria-hidden="true"
-                  className="font-display font-extrabold text-6xl leading-none text-white/35 block"
-                >
-                  “
-                </span>
-                <blockquote className="text-base sm:text-lg font-medium leading-relaxed text-white">
-                  Most store owners don&apos;t have a traffic problem—they have a clarity and speed problem. Good Shopify design fixes what stops buyers.
-                </blockquote>
-                <p className="text-base italic text-[#FFE0E2] pt-2">
-                  Samson Bojesomo
-                </p>
-              </div>
-
-              <div className="pt-4 border-t border-white/20 space-y-3">
-                <p className="font-display font-bold text-sm uppercase tracking-wider text-white/95">
-                  Let&apos;s build a cleaner, faster Shopify store together.
-                </p>
-                <button
-                  type="button"
-                  onClick={() => navigate('/book')}
-                  className="min-h-[44px] w-full px-4 py-2.5 bg-[#02113B] hover:bg-[#041A54] text-white font-display font-bold text-sm uppercase tracking-wider rounded-lg inline-flex items-center justify-center gap-2 transition-colors cursor-pointer"
-                >
-                  <span>Start a project</span>
-                  <ArrowRight className="w-4 h-4" aria-hidden="true" />
-                </button>
-              </div>
-            </div>
           </div>
         </div>
       </section>
@@ -667,14 +563,13 @@ export default function Home() {
                 Click any card to watch video feedback from Shopify store owners.
               </p>
             </div>
-            <button
-              type="button"
-              onClick={() => navigate('/reviews')}
-              className="min-h-[44px] inline-flex items-center gap-2 text-xs sm:text-sm font-mono uppercase tracking-wider text-[#D7E3FC] hover:text-white transition-colors cursor-pointer"
+            <a
+              href="/reviews"
+              className="min-h-[44px] inline-flex items-center gap-2 text-xs sm:text-sm font-mono uppercase tracking-wider text-[#D7E3FC] hover:text-white transition-colors"
             >
               <span>See all 210+ reviews</span>
               <ArrowRight className="w-4 h-4 text-[#D4262C]" aria-hidden="true" />
-            </button>
+            </a>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5">
@@ -698,7 +593,7 @@ export default function Home() {
                 <div className="absolute inset-0 bg-gradient-to-t from-[#02113B] via-[#041A54]/30 to-[#041A54]/35 pointer-events-none" />
 
                 <div className="relative z-10 p-3.5">
-                  <span className="text-[11px] font-mono uppercase tracking-wider font-semibold text-white bg-[#D4262C] px-2.5 py-1 rounded">
+                  <span className="text-xs font-mono uppercase tracking-wider font-semibold text-white bg-[#D4262C] px-2.5 py-1 rounded">
                     Video review
                   </span>
                 </div>
@@ -707,7 +602,7 @@ export default function Home() {
                   <div className="w-12 h-12 rounded-full bg-[#D4262C] text-white flex items-center justify-center shadow-lg border-2 border-white/80 group-hover:scale-105 transition-transform">
                     <Play className="w-5 h-5 fill-current ml-0.5" aria-hidden="true" />
                   </div>
-                  <span className="text-[11px] font-mono uppercase tracking-wider text-white/95">
+                  <span className="text-xs font-mono uppercase tracking-wider text-white/95">
                     Click to watch
                   </span>
                 </div>
@@ -735,56 +630,59 @@ export default function Home() {
               <h2 className="font-display font-extrabold text-2xl sm:text-3xl uppercase tracking-wide text-white">
                 Plain-English Shopify Notes
               </h2>
-              <button
-                type="button"
-                onClick={() => navigate('/blog')}
-                className="min-h-[44px] inline-flex items-center gap-2 text-xs sm:text-sm font-mono uppercase tracking-wider text-[#D7E3FC] hover:text-white transition-colors cursor-pointer"
+              <a
+                href="/blog"
+                className="min-h-[44px] inline-flex items-center gap-2 text-xs sm:text-sm font-mono uppercase tracking-wider text-[#D7E3FC] hover:text-white transition-colors"
               >
                 <span>Read all posts</span>
                 <ArrowRight className="w-4 h-4 text-[#D4262C]" aria-hidden="true" />
-              </button>
+              </a>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               {publishedPosts.map((post) => (
                 <article
                   key={post.id}
-                  onClick={() => navigate(`/blog/${post.slug}`)}
-                  className="rounded-lg bg-[#041A54] border border-white/14 hover:border-[#D4262C] overflow-hidden flex flex-col justify-between cursor-pointer transition-colors"
+                  className="rounded-lg bg-[#041A54] border border-white/14 hover:border-[#D4262C] overflow-hidden transition-colors"
                 >
-                  <div className="aspect-video bg-[#02113B] overflow-hidden border-b border-white/12">
-                    <img
-                      src={post.coverImageUrl || OWNER_CONTACT.logoUrl}
-                      alt={post.title}
-                      loading="lazy"
-                      referrerPolicy="no-referrer"
-                      onError={(e) => {
-                        e.currentTarget.src = OWNER_CONTACT.logoUrl;
-                      }}
-                      className="w-full h-full object-cover"
-                    />
-                  </div>
-                  <div className="p-5 space-y-3 flex-1 flex flex-col justify-between">
-                    <div className="space-y-2">
-                      <div className="flex items-center gap-2 text-xs font-mono text-[#9EC0FF]">
-                        <span className="text-[#D4262C] font-semibold uppercase">
-                          {post.categoryLabel}
-                        </span>
-                        <span aria-hidden="true">·</span>
-                        <span>{post.date}</span>
-                      </div>
-                      <h3 className="font-display font-bold text-xl text-white leading-snug">
-                        {post.title}
-                      </h3>
-                      <p className="text-sm text-[#D7E3FC] line-clamp-2 leading-relaxed">
-                        {post.excerpt}
-                      </p>
+                  <a
+                    href={`/blog/${post.slug}`}
+                    className="flex flex-col justify-between h-full"
+                  >
+                    <div className="aspect-video bg-[#02113B] overflow-hidden border-b border-white/12">
+                      <img
+                        src={post.coverImageUrl || OWNER_CONTACT.logoUrl}
+                        alt={post.title}
+                        loading="lazy"
+                        referrerPolicy="no-referrer"
+                        onError={(e) => {
+                          e.currentTarget.src = OWNER_CONTACT.logoUrl;
+                        }}
+                        className="w-full h-full object-cover"
+                      />
                     </div>
-                    <span className="pt-2 text-xs font-mono uppercase tracking-wider font-bold text-white inline-flex items-center gap-1.5">
-                      <span>Read article</span>
-                      <ArrowRight className="w-3.5 h-3.5 text-[#D4262C]" aria-hidden="true" />
-                    </span>
-                  </div>
+                    <div className="p-5 space-y-3 flex-1 flex flex-col justify-between">
+                      <div className="space-y-2">
+                        <div className="flex items-center gap-2 text-xs font-mono text-[#9EC0FF]">
+                          <span className="text-[#D4262C] font-semibold uppercase">
+                            {post.categoryLabel}
+                          </span>
+                          <span aria-hidden="true">·</span>
+                          <span>{post.date}</span>
+                        </div>
+                        <h3 className="font-display font-bold text-xl text-white leading-snug">
+                          {post.title}
+                        </h3>
+                        <p className="text-sm text-[#D7E3FC] line-clamp-2 leading-relaxed">
+                          {post.excerpt}
+                        </p>
+                      </div>
+                      <span className="pt-2 text-xs font-mono uppercase tracking-wider font-bold text-white inline-flex items-center gap-1.5">
+                        <span>Read article</span>
+                        <ArrowRight className="w-3.5 h-3.5 text-[#D4262C]" aria-hidden="true" />
+                      </span>
+                    </div>
+                  </a>
                 </article>
               ))}
             </div>
@@ -849,14 +747,13 @@ export default function Home() {
               <p className="text-sm sm:text-base text-[#D7E3FC] leading-relaxed">
                 I&apos;m currently open for new Shopify builds, Replo landing pages, and conversion audits. Send your store URL for a free review.
               </p>
-              <button
-                type="button"
-                onClick={() => navigate('/book')}
-                className="min-h-[48px] px-6 py-3 bg-[#D4262C] hover:bg-[#B81E24] text-white font-display font-bold text-base uppercase tracking-wide rounded-lg inline-flex items-center gap-2 transition-colors cursor-pointer"
+              <a
+                href="/book"
+                className="min-h-[48px] px-6 py-3 bg-[#D4262C] hover:bg-[#B81E24] text-white font-display font-bold text-base uppercase tracking-wide rounded-lg inline-flex items-center gap-2 transition-colors"
               >
                 <PhoneCall className="w-4 h-4" aria-hidden="true" />
                 <span>Book a free call</span>
-              </button>
+              </a>
             </div>
 
             {/* Center Contact Lines with Outlined Crimson Icons */}
@@ -871,16 +768,15 @@ export default function Home() {
                 <span>{OWNER_CONTACT.email}</span>
               </a>
 
-              <button
-                type="button"
-                onClick={() => navigate('/work')}
-                className="flex items-center gap-3.5 text-sm text-white hover:text-[#9EC0FF] transition-colors min-h-[44px] w-full text-left cursor-pointer"
+              <a
+                href="/work"
+                className="flex items-center gap-3.5 text-sm text-white hover:text-[#9EC0FF] transition-colors min-h-[44px] w-full text-left"
               >
                 <span className="w-9 h-9 rounded-full border border-[#D4262C] bg-[#02113B] flex items-center justify-center shrink-0">
                   <Globe className="w-4 h-4 text-[#D4262C]" aria-hidden="true" />
                 </span>
                 <span>whizwaydigit.com</span>
-              </button>
+              </a>
 
               <a
                 href={`${OWNER_CONTACT.whatsappUrl}?text=${encodeURIComponent(
@@ -899,10 +795,9 @@ export default function Home() {
 
             {/* Right Framed Showcase Mockup */}
             <div className="lg:col-span-4">
-              <button
-                type="button"
-                onClick={() => navigate('/book')}
-                className="w-full rounded-xl overflow-hidden bg-[#02113B] border border-white/15 hover:border-[#D4262C] p-4 text-left space-y-3 transition-colors group cursor-pointer"
+              <a
+                href="/book"
+                className="block w-full rounded-xl overflow-hidden bg-[#02113B] border border-white/15 hover:border-[#D4262C] p-4 text-left space-y-3 transition-colors group"
               >
                 <div className="aspect-[16/10] rounded-lg overflow-hidden bg-[#041A54] border border-white/10">
                   <img
@@ -922,7 +817,7 @@ export default function Home() {
                     <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
                   </span>
                 </div>
-              </button>
+              </a>
             </div>
           </div>
         </div>
@@ -1016,16 +911,13 @@ export default function Home() {
             )}
 
             <div className="pt-4 border-t border-white/15 flex justify-end">
-              <button
-                type="button"
-                onClick={() => {
-                  setSelectedProject(null);
-                  navigate('/book');
-                }}
-                className="min-h-[44px] px-5 py-2.5 bg-[#D4262C] hover:bg-[#B81E24] text-white font-display font-bold text-sm uppercase tracking-wider rounded-lg cursor-pointer"
+              <a
+                href="/book"
+                onClick={() => setSelectedProject(null)}
+                className="min-h-[44px] px-5 py-2.5 bg-[#D4262C] hover:bg-[#B81E24] text-white font-display font-bold text-sm uppercase tracking-wider rounded-lg inline-flex items-center justify-center"
               >
                 Book a free call
-              </button>
+              </a>
             </div>
           </div>
         </div>

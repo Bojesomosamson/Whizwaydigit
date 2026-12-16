@@ -1,5 +1,4 @@
 import React, { useState } from 'react';
-import { useRouter } from '../context/RouterContext';
 import { servicesData } from '../data/services';
 import { OWNER_CONTACT } from '../data/creator_profiles';
 import {
@@ -11,7 +10,6 @@ import {
 } from 'lucide-react';
 
 export default function Services() {
-  const { navigate } = useRouter();
   const [openFaqByService, setOpenFaqByService] = useState<Record<string, number | null>>({});
 
   const toggleFaq = (serviceId: string, idx: number) => {
@@ -86,14 +84,13 @@ export default function Services() {
                   </div>
 
                   <div className="flex flex-wrap items-center gap-3 shrink-0">
-                    <button
-                      type="button"
-                      onClick={() => navigate('/book')}
-                      className="min-h-[44px] px-5 py-2.5 bg-[#D4262C] hover:bg-[#B81E24] text-white font-display font-bold text-sm rounded-lg inline-flex items-center gap-2 whitespace-nowrap cursor-pointer"
+                    <a
+                      href="/book"
+                      className="min-h-[44px] px-5 py-2.5 bg-[#D4262C] hover:bg-[#B81E24] text-white font-display font-bold text-sm rounded-lg inline-flex items-center gap-2 whitespace-nowrap"
                     >
                       <PhoneCall className="w-4 h-4" aria-hidden="true" />
                       <span>Book a free call</span>
-                    </button>
+                    </a>
                     <a
                       href={`${OWNER_CONTACT.whatsappUrl}?text=${encodeURIComponent(
                         `Hi Samson, I want to talk about Stage ${service.stageNumber}: ${service.name} for my Shopify store.`
@@ -203,13 +200,12 @@ export default function Services() {
             Every project is scoped transparently before work starts—whether you need a focused product page cleanup, a dedicated Replo landing page, or a full Shopify 2.0 rebuild. Send your store URL for a free review and straightforward quote.
           </p>
           <div className="flex flex-wrap gap-3 pt-2">
-            <button
-              type="button"
-              onClick={() => navigate('/book')}
-              className="min-h-[48px] px-6 py-3 bg-[#D4262C] hover:bg-[#B81E24] text-white font-display font-bold text-sm rounded-lg whitespace-nowrap cursor-pointer"
+            <a
+              href="/book"
+              className="min-h-[48px] px-6 py-3 bg-[#D4262C] hover:bg-[#B81E24] text-white font-display font-bold text-sm rounded-lg inline-flex items-center whitespace-nowrap"
             >
               Get a quote / Book a free call
-            </button>
+            </a>
           </div>
         </section>
       </div>

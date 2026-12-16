@@ -223,8 +223,16 @@ async function startServer() {
         },
       })
     );
-    app.get('*', (_req, res) => {
+    app.get('*', (req, res) => {
       res.setHeader('Cache-Control', 'no-cache');
+      const cleanRel = req.path.replace(/^\/+|\/+$/g, '');
+      if (cleanRel) {
+        const candidate = path.resolve(distPath, cleanRel, 'index.html');
+        if (isSafeStoragePath(candidate, distPath) && fs.existsSync(candidate)) {
+          res.sendFile(candidate);
+          return;
+        }
+      }
       res.sendFile(path.join(distPath, 'index.html'));
     });
   }

@@ -75,38 +75,46 @@ export default function Footer() {
     }
   };
 
+  const coreCapabilities = [
+    { name: 'Shopify 2.0 Redesign', path: '/services' },
+    { name: 'Replo Landing Pages', path: '/services' },
+    { name: 'CRO & GA4 Audits', path: '/services' },
+    { name: 'Speed & Technical SEO', path: '/services' },
+    { name: 'Klaviyo & Flow', path: '/services' }
+  ];
+
   return (
     <footer
       id="app-footer"
-      className="bg-[#02113B] text-[#D7E3FC] border-t border-white/12 py-8 sm:py-10 text-left"
+      className="bg-[#02113B] text-[#D7E3FC] border-t border-white/14 pt-8 sm:pt-9 pb-16 sm:pb-6 text-left"
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-6 lg:gap-8 pb-6 border-b border-white/10 items-start">
-          {/* Column 1: Brand & Social Profiles */}
-          <div className="lg:col-span-5 space-y-3">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-5">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-6 lg:gap-8 pb-6 border-b border-white/12 items-start">
+          {/* Column 1: Brand Identity & All 6 Verified Social Profiles */}
+          <div className="sm:col-span-2 lg:col-span-4 space-y-3">
             <a
               href="/"
               onClick={(e) => {
                 e.preventDefault();
                 navigate('/');
               }}
-              className="flex items-center gap-2.5 w-fit min-h-[44px]"
+              className="inline-flex items-center gap-2.5 w-fit min-h-[44px]"
             >
               <img
                 src={OWNER_CONTACT.logoUrl}
-                alt=""
+                alt="WhizwayDigit logo"
                 className="h-7 w-7 object-cover rounded bg-white p-0.5 shrink-0"
               />
-              <span className="font-display font-bold text-lg text-white tracking-tight">
+              <span className="font-display font-extrabold text-xl text-white uppercase tracking-wide">
                 WhizwayDigit
               </span>
             </a>
 
-            <p className="text-sm text-[#CBD8F6] leading-relaxed max-w-md">
-              Shopify store design, conversion rate optimization, and automation led 1-on-1 by Samson Bojesomo.
+            <p className="text-sm text-[#CBD8F6] leading-relaxed max-w-sm">
+              Shopify store design, conversion rate optimization, and retention automation led 1-on-1 by Samson Bojesomo.
             </p>
 
-            <div className="flex flex-wrap gap-2">
+            <div className="flex flex-wrap gap-2 pt-0.5">
               {verifiedProfiles.map((profile) => (
                 <a
                   key={profile.name}
@@ -115,7 +123,7 @@ export default function Footer() {
                   rel="noopener noreferrer"
                   aria-label={profile.name}
                   title={profile.name}
-                  className="min-h-[40px] min-w-[40px] w-10 h-10 rounded-lg bg-white/8 hover:bg-[#D4262C] border border-white/12 text-white transition-colors inline-flex items-center justify-center compact-control"
+                  className="w-11 h-11 min-h-[44px] min-w-[44px] rounded-lg bg-[#041A54] hover:bg-[#D4262C] border border-white/14 hover:border-[#D4262C] text-white transition-colors inline-flex items-center justify-center"
                 >
                   {renderPlatformIcon(profile.name)}
                 </a>
@@ -123,12 +131,12 @@ export default function Footer() {
             </div>
           </div>
 
-          {/* Column 2: Explore */}
-          <div className="lg:col-span-3 space-y-2">
-            <h3 className="font-display font-semibold text-sm text-white">
+          {/* Column 2: Explore Navigation */}
+          <div className="lg:col-span-2 space-y-2">
+            <h3 className="font-mono text-xs font-semibold uppercase tracking-wider text-[#9EC0FF]">
               Explore
             </h3>
-            <ul className="flex flex-wrap gap-x-5 gap-y-1">
+            <ul className="space-y-0">
               {navLinks.map((link) => (
                 <li key={link.path}>
                   <a
@@ -137,7 +145,7 @@ export default function Footer() {
                       e.preventDefault();
                       navigate(link.path);
                     }}
-                    className="min-h-[44px] inline-flex items-center text-sm text-[#CBD8F6] hover:text-white transition-colors"
+                    className="compact-control py-1.5 inline-flex items-center text-sm font-medium text-[#D7E3FC] hover:text-white transition-colors"
                   >
                     {link.name}
                   </a>
@@ -146,36 +154,68 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Column 3: Direct Contact */}
-          <div className="lg:col-span-4 space-y-2.5">
-            <h3 className="font-display font-semibold text-sm text-white">
-              Direct Contact
+          {/* Column 3: Core Services */}
+          <div className="lg:col-span-2 space-y-2">
+            <h3 className="font-mono text-xs font-semibold uppercase tracking-wider text-[#9EC0FF]">
+              Services
             </h3>
-            <p className="text-sm text-[#CBD8F6] leading-relaxed">
-              Send your store URL for a free review, or book a call to go over your priorities.
-            </p>
-            <div className="flex flex-wrap items-center gap-3 pt-1">
-              <button
-                type="button"
-                onClick={() => navigate('/book')}
-                className="min-h-[44px] inline-flex items-center gap-2 px-4 py-2 bg-[#D4262C] hover:bg-[#B81E24] text-white font-display font-bold text-sm rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer"
-              >
-                <span>Book a free call</span>
-                <ArrowRight className="w-4 h-4" aria-hidden="true" />
-              </button>
-              <a
-                href={`mailto:${OWNER_CONTACT.email}`}
-                className="min-h-[44px] inline-flex items-center gap-2 text-sm text-white hover:text-[#9EC0FF] transition-colors"
-              >
-                <Mail className="w-4 h-4 text-[#D4262C] shrink-0" aria-hidden="true" />
-                <span>{OWNER_CONTACT.email}</span>
-              </a>
+            <ul className="space-y-0">
+              {coreCapabilities.map((item) => (
+                <li key={item.name}>
+                  <a
+                    href={item.path}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      navigate(item.path);
+                    }}
+                    className="compact-control py-1.5 inline-flex items-center text-sm font-medium text-[#D7E3FC] hover:text-white transition-colors"
+                  >
+                    {item.name}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Column 4: Compact Direct Contact Card */}
+          <div className="sm:col-span-2 lg:col-span-4">
+            <div className="rounded-xl bg-[#041A54] border border-white/14 p-4 sm:p-5 space-y-3">
+              <div className="space-y-1">
+                <h3 className="font-display font-bold text-lg uppercase tracking-wide text-white">
+                  Ready to lift store conversions?
+                </h3>
+                <p className="text-xs sm:text-sm text-[#CBD8F6] leading-relaxed">
+                  Send your store URL for a free CRO review or book a quick call.
+                </p>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-2.5 pt-0.5">
+                <a
+                  href="/book"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    navigate('/book');
+                  }}
+                  className="min-h-[44px] inline-flex items-center justify-center gap-2 px-4 py-2 bg-[#D4262C] hover:bg-[#B81E24] text-white font-display font-bold text-sm uppercase tracking-wider rounded-lg transition-colors whitespace-nowrap"
+                >
+                  <span>Book a free call</span>
+                  <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                </a>
+
+                <a
+                  href={`mailto:${OWNER_CONTACT.email}`}
+                  className="min-h-[44px] inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-[#02113B] border border-white/12 hover:border-white/25 text-xs sm:text-sm text-[#D7E3FC] hover:text-white transition-colors"
+                >
+                  <Mail className="w-4 h-4 text-[#D4262C] shrink-0" aria-hidden="true" />
+                  <span>{OWNER_CONTACT.email}</span>
+                </a>
+              </div>
             </div>
           </div>
         </div>
 
-        {/* Bottom Legal Row (with clearance for floating WhatsApp button) */}
-        <div className="flex flex-col md:flex-row items-center justify-between gap-3 text-xs text-[#9CB4E4] sm:pr-36">
+        {/* Bottom Copyright & Legal Row (with clearance for floating sticky buttons) */}
+        <div className="flex flex-col md:flex-row items-center justify-between gap-2 text-xs text-[#9CB4E4] sm:pr-44">
           <p>Copyright © {new Date().getFullYear()} WhizwayDigit. All rights reserved.</p>
           <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-1">
             {legalLinks.map((link) => (
@@ -186,7 +226,7 @@ export default function Footer() {
                   e.preventDefault();
                   navigate(link.path);
                 }}
-                className="min-h-[44px] inline-flex items-center hover:text-white transition-colors"
+                className="compact-control py-1 inline-flex items-center hover:text-white transition-colors"
               >
                 {link.name}
               </a>

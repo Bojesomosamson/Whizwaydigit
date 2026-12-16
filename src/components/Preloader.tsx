@@ -17,9 +17,22 @@ export default function Preloader() {
           navigator.userAgent
         ));
 
-    if (prefersReducedMotion || isCrawlerOrAudit) {
+    let alreadyShown = false;
+    try {
+      alreadyShown = sessionStorage.getItem('whizway_intro_seen') === '1';
+    } catch {
+      alreadyShown = false;
+    }
+
+    if (prefersReducedMotion || isCrawlerOrAudit || alreadyShown) {
       setLoading(false);
       return;
+    }
+
+    try {
+      sessionStorage.setItem('whizway_intro_seen', '1');
+    } catch {
+      // ignore storage access issues
     }
 
     const interval = setInterval(() => {
@@ -29,12 +42,12 @@ export default function Preloader() {
           setFadeOut(true);
           setTimeout(() => {
             setLoading(false);
-          }, 240);
+          }, 180);
           return 100;
         }
-        return prev + 10;
+        return Math.min(100, prev + 5);
       });
-    }, 30);
+    }, 20);
 
     return () => clearInterval(interval);
   }, []);
@@ -47,9 +60,9 @@ export default function Preloader() {
       aria-label="Loading WhizwayDigit portfolio"
       onClick={() => {
         setFadeOut(true);
-        setTimeout(() => setLoading(false), 180);
+        setTimeout(() => setLoading(false), 140);
       }}
-      className={`fixed inset-0 z-[100] bg-[#02113B] text-white overflow-hidden flex flex-col items-center justify-between select-none transition-opacity duration-250 cursor-pointer ${
+      className={`fixed inset-0 z-[100] bg-[#02113B] text-white overflow-hidden flex flex-col items-center justify-between select-none transition-opacity duration-200 cursor-pointer ${
         fadeOut ? 'opacity-0 pointer-events-none' : 'opacity-100'
       }`}
     >
@@ -74,20 +87,14 @@ export default function Preloader() {
         }}
       />
 
-      {/* Top Headline Lockup: Handwritten script + Bold WhizwayDigit Brand Display */}
-      <div className="relative z-10 pt-10 sm:pt-14 px-6 text-center space-y-0.5">
-        <p
-          className="text-2xl sm:text-4xl text-[#D7E3FC] tracking-wide"
-          style={{ fontFamily: '"Caveat", cursive, sans-serif' }}
-        >
-          Explore my Expertise
-        </p>
-        <h2
+      {/* Top Brand Lockup (non-heading element) */}
+      <div className="relative z-10 pt-10 sm:pt-14 px-6 text-center">
+        <div
           className="font-display font-extrabold uppercase tracking-tight leading-[0.88] text-[#D4262C]"
           style={{ fontSize: 'clamp(3.15rem, 11.5vw, 6.5rem)' }}
         >
           WhizwayDigit
-        </h2>
+        </div>
       </div>
 
       {/* Center Stage: Passport Founder Portrait Centered Inside Dashed Circular Frame */}

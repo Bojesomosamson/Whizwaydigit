@@ -737,6 +737,11 @@ If those four fixes still leave your theme feeling rigid, then a full Shopify 2.
 ];
 
 export function getAllBlogPosts(includeDrafts: boolean = false): BlogPostItem[] {
+  if (typeof window === 'undefined' || typeof localStorage === 'undefined') {
+    const sanitized = SEED_BLOG_POSTS.map(sanitizePost);
+    return includeDrafts ? sanitized : sanitized.filter((p) => p.status !== 'draft');
+  }
+
   try {
     try {
       for (let v = 1; v <= 8; v++) {

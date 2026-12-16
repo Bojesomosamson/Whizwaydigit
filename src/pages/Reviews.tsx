@@ -1,12 +1,10 @@
 import React, { useState, useEffect } from 'react';
-import { useRouter } from '../context/RouterContext';
 import { clientVideosData, freelanceReviewsScreenshots } from '../data/cloudinary_assets';
 import { cloudinaryVideoPoster } from '../utils/media';
 import { FREELANCE_PLATFORMS } from '../data/creator_profiles';
 import { Star, Play, Maximize2, X, ExternalLink, PhoneCall } from 'lucide-react';
 
 export default function Reviews() {
-  const { navigate } = useRouter();
   const [lightboxImg, setLightboxImg] = useState<string | null>(null);
   const [activeVideoUrl, setActiveVideoUrl] = useState<string | null>(null);
   const [platformFilter, setPlatformFilter] = useState<'all' | 'gmb' | 'upwork' | 'contra'>('all');
@@ -123,7 +121,7 @@ export default function Reviews() {
                 <div className="absolute inset-0 bg-gradient-to-t from-[#02113B] via-[#041A54]/30 to-[#041A54]/35 pointer-events-none" />
 
                 <div className="relative z-10 p-3">
-                  <span className="px-2.5 py-1 rounded bg-[#D4262C] text-white text-[11px] font-semibold">
+                  <span className="px-2.5 py-1 rounded bg-[#D4262C] text-white text-xs font-semibold">
                     Video review
                   </span>
                 </div>
@@ -227,7 +225,7 @@ export default function Reviews() {
                   </span>
                 </div>
                 <div className="p-3.5 space-y-1">
-                  <span className="text-[11px] font-mono text-[#D4262C] uppercase font-bold block">
+                  <span className="text-xs font-mono text-[#D4262C] uppercase font-bold block">
                     {rev.platform === 'gmb' ? 'Google' : rev.platform === 'upwork' ? 'Upwork' : 'Contra'}
                   </span>
                   <h3 className="font-display font-bold text-xs text-[var(--text-primary)] line-clamp-2">
@@ -250,14 +248,13 @@ export default function Reviews() {
               Book a free call and let&apos;s walk through your product pages and checkout flow together.
             </p>
           </div>
-          <button
-            type="button"
-            onClick={() => navigate('/book')}
-            className="min-h-[48px] px-6 py-3 bg-[#D4262C] hover:bg-[#B81E24] text-white font-display font-bold text-sm rounded-xl flex items-center gap-2 shrink-0 cursor-pointer"
+          <a
+            href="/book"
+            className="min-h-[48px] px-6 py-3 bg-[#D4262C] hover:bg-[#B81E24] text-white font-display font-bold text-sm rounded-xl inline-flex items-center gap-2 shrink-0"
           >
             <PhoneCall className="w-4 h-4" aria-hidden="true" />
             <span>Book a free call</span>
-          </button>
+          </a>
         </section>
       </div>
 

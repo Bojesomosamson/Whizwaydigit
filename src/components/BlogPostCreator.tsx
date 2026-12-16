@@ -305,7 +305,7 @@ export default function BlogPostCreator({
                       placeholder="e.g. Why Most Shopify Product Pages Lose Mobile Shoppers"
                       className="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl text-sm text-slate-900"
                     />
-                    <span className="text-[11px] text-slate-500 block">
+                    <span className="text-xs text-slate-500 block">
                       URL: /blog/{slug || 'your-post-slug'}
                     </span>
                   </div>
@@ -484,12 +484,13 @@ export default function BlogPostCreator({
                   {faqs.map((faq, idx) => (
                     <div key={idx} className="p-3 bg-slate-50 border border-slate-200 rounded-xl space-y-2">
                       <div className="flex items-center justify-between">
-                        <span className="text-[11px] font-mono text-slate-500">Question {idx + 1}</span>
+                        <span className="text-xs font-mono text-slate-500">Question {idx + 1}</span>
                         {faqs.length > 1 && (
                           <button
                             type="button"
                             onClick={() => setFaqs(faqs.filter((_, i) => i !== idx))}
-                            className="compact-control text-rose-600 p-1 cursor-pointer"
+                            aria-label={`Remove question ${idx + 1}`}
+                            className="min-h-[40px] min-w-[40px] text-rose-600 p-2 inline-flex items-center justify-center cursor-pointer"
                           >
                             <Trash2 className="w-4 h-4" />
                           </button>

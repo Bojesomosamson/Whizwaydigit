@@ -1,10 +1,8 @@
 import React, { useEffect, useState } from 'react';
-import { useRouter } from '../context/RouterContext';
 import { OWNER_CONTACT } from '../data/creator_profiles';
 import { CheckCircle2, ArrowRight, Mail, MessageCircle } from 'lucide-react';
 
 export default function ThankYou() {
-  const { navigate } = useRouter();
   const [mailData, setMailData] = useState<{
     name?: string;
     storeUrl?: string;
@@ -71,21 +69,19 @@ export default function ThankYou() {
         </div>
 
         <div className="flex flex-wrap items-center justify-center gap-3 pt-3 border-t border-[var(--border-subtle)]">
-          <button
-            type="button"
-            onClick={() => navigate('/')}
-            className="min-h-[44px] px-5 py-2.5 rounded-xl bg-[#041A54] text-white text-xs font-bold cursor-pointer"
+          <a
+            href="/"
+            className="min-h-[44px] px-5 py-2.5 rounded-xl bg-[#041A54] text-white text-xs font-bold inline-flex items-center justify-center"
           >
             Back to home
-          </button>
-          <button
-            type="button"
-            onClick={() => navigate('/work')}
-            className="min-h-[44px] px-5 py-2.5 rounded-xl bg-[var(--bg-page)] border border-[var(--border-subtle)] text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer"
+          </a>
+          <a
+            href="/work"
+            className="min-h-[44px] px-5 py-2.5 rounded-xl bg-[var(--bg-page)] border border-[var(--border-subtle)] text-xs font-bold inline-flex items-center gap-1.5"
           >
             <span>See my work</span>
             <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-          </button>
+          </a>
         </div>
       </div>
     </div>

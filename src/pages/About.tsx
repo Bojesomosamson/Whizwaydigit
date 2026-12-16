@@ -1,12 +1,9 @@
 import React from 'react';
-import { useRouter } from '../context/RouterContext';
 import { founderImages } from '../data/cloudinary_assets';
 import { OWNER_CONTACT, FREELANCE_PLATFORMS, SOCIAL_PROFILES } from '../data/creator_profiles';
 import { PhoneCall, ExternalLink, MessageCircle, Globe } from 'lucide-react';
 
 export default function About() {
-  const { navigate } = useRouter();
-
   const stack = [
     'Shopify 2.0',
     'Liquid',
@@ -109,14 +106,13 @@ export default function About() {
             </div>
 
             <div className="flex flex-wrap gap-3 pt-2">
-              <button
-                type="button"
-                onClick={() => navigate('/book')}
-                className="min-h-[48px] px-6 py-3 bg-[#D4262C] hover:bg-[#B81E24] text-white font-display font-bold text-sm rounded-lg inline-flex items-center gap-2 whitespace-nowrap cursor-pointer"
+              <a
+                href="/book"
+                className="min-h-[48px] px-6 py-3 bg-[#D4262C] hover:bg-[#B81E24] text-white font-display font-bold text-sm rounded-lg inline-flex items-center gap-2 whitespace-nowrap"
               >
                 <PhoneCall className="w-4 h-4" aria-hidden="true" />
                 <span>Book a free call</span>
-              </button>
+              </a>
               <a
                 href={`${OWNER_CONTACT.whatsappUrl}?text=${encodeURIComponent(
                   'Hi Samson, I read your About page and want to chat about my Shopify store.'
