@@ -11,7 +11,6 @@ import Footer from './components/Footer';
 import WhatsAppButton from './components/WhatsAppButton';
 import Preloader from './components/Preloader';
 import ErrorBoundary from './components/ErrorBoundary';
-import { PhoneCall } from 'lucide-react';
 
 import Home from './pages/Home';
 import Portfolio from './pages/Portfolio';
@@ -66,19 +65,6 @@ function AppContent() {
       </main>
 
       <Footer />
-
-      {/* Mobile sticky Book a free call bar (desktop uses sticky header CTA) */}
-      {state.page !== 'book' && (
-        <div className="fixed bottom-5 left-4 z-40 sm:hidden">
-          <a
-            href="/book"
-            className="min-h-[44px] px-4 py-2.5 bg-[#D4262C] hover:bg-[#B81E24] text-white font-display font-bold text-xs rounded-xl shadow-lg flex items-center gap-2"
-          >
-            <PhoneCall className="w-3.5 h-3.5" aria-hidden="true" />
-            <span>Book a free call</span>
-          </a>
-        </div>
-      )}
 
       {/* Single floating WhatsApp contact button */}
       <WhatsAppButton />
