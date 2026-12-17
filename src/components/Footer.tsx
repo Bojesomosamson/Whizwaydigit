@@ -22,23 +22,20 @@ export default function Footer() {
   ];
 
   const verifiedProfiles = [
-    {
-      name: 'Contra',
-      url: 'https://contra.com/bojesomosamson_7r8j3ji9/work?r=bojesomosamson_7r8j3ji9&redirectTo=%2Fbojesomosamson_7r8j3ji9%3FstartInquiry%3Dtrue'
-    },
-    { name: 'Behance', url: 'https://www.behance.net/samsonboj' },
-    { name: 'LinkedIn', url: 'https://www.linkedin.com/in/samsonwhizwaydigitshopifycroexpert' },
-    { name: 'Upwork', url: 'https://www.upwork.com/freelancers/~014763bef730442a8f?mp_source=share' },
+    { name: 'Facebook', url: 'https://www.facebook.com/whizwaydigit' },
     { name: 'Instagram', url: OWNER_CONTACT.instagramUrl },
-    { name: 'X', url: 'https://x.com/bojesomo_samson' }
+    { name: 'TikTok', url: 'https://www.tiktok.com/@whizwaydigit' },
+    { name: 'X', url: 'https://x.com/bojesomo_samson' },
+    { name: 'Pinterest', url: 'https://www.pinterest.com/whizwaydigit/' },
+    { name: 'Behance', url: 'https://www.behance.net/samsonboj' }
   ];
 
   const renderPlatformIcon = (name: string) => {
     switch (name) {
-      case 'X':
+      case 'Facebook':
         return (
-          <svg viewBox="0 0 24 24" className="w-4 h-4 fill-current text-white" aria-hidden="true">
-            <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+          <svg viewBox="0 0 24 24" className="w-4 h-4 fill-current text-[#7DD3FC]" aria-hidden="true">
+            <path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12" />
           </svg>
         );
       case 'Instagram':
@@ -47,29 +44,29 @@ export default function Footer() {
             <path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4zm9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3" />
           </svg>
         );
-      case 'LinkedIn':
+      case 'TikTok':
         return (
-          <svg viewBox="0 0 24 24" className="w-4 h-4 fill-current text-[#7DD3FC]" aria-hidden="true">
-            <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93zM6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37z" />
+          <svg viewBox="0 0 24 24" className="w-4 h-4 fill-current text-white" aria-hidden="true">
+            <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.27 6.27 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.34-6.34V8.76a8.18 8.18 0 0 0 4.76 1.52V6.84a4.84 4.84 0 0 1-1-.15" />
+          </svg>
+        );
+      case 'X':
+        return (
+          <svg viewBox="0 0 24 24" className="w-4 h-4 fill-current text-white" aria-hidden="true">
+            <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+          </svg>
+        );
+      case 'Pinterest':
+        return (
+          <svg viewBox="0 0 24 24" className="w-4 h-4 fill-current text-rose-300" aria-hidden="true">
+            <path d="M12 2C6.477 2 2 6.477 2 12c0 4.237 2.636 7.855 6.356 9.312-.088-.791-.167-2.005.035-2.868.181-.78 1.172-4.97 1.172-4.97s-.299-.6-.299-1.486c0-1.39.806-2.428 1.81-2.428.852 0 1.264.64 1.264 1.408 0 .858-.546 2.14-.828 3.33-.236.995.5 1.807 1.48 1.807 1.778 0 3.144-1.874 3.144-4.58 0-2.393-1.72-4.068-4.176-4.068-2.845 0-4.516 2.135-4.516 4.34 0 .859.331 1.781.745 2.281a.3.3 0 0 1 .069.288l-.278 1.133c-.044.183-.145.223-.335.134-1.249-.581-2.03-2.407-2.03-3.874 0-3.154 2.292-6.052 6.608-6.052 3.469 0 6.165 2.473 6.165 5.776 0 3.447-2.173 6.22-5.19 6.22-1.013 0-1.965-.525-2.291-1.148l-.623 2.378c-.226.869-.835 1.958-1.244 2.621.937.29 1.931.446 2.962.446 5.523 0 10-4.477 10-10S17.523 2 12 2" />
           </svg>
         );
       case 'Behance':
+      default:
         return (
           <svg viewBox="0 0 24 24" className="w-4 h-4 fill-current text-[#9EC0FF]" aria-hidden="true">
             <path d="M9.7 11.4c.9-.4 1.4-1.2 1.4-2.2 0-1.9-1.4-2.9-3.7-2.9H2v11.4h5.6c2.5 0 4.1-1.2 4.1-3.3 0-1.4-.7-2.5-2-3m-5.1-3h2.4c1 0 1.6.4 1.6 1.2s-.6 1.2-1.6 1.2H4.6zm2.6 7.2H4.6v-2.8h2.7c1.1 0 1.8.5 1.8 1.4 0 1-.7 1.4-1.9 1.4M19.8 7.5h-4.7v1.4h4.7zm-2.3 2.1c-2.6 0-4.4 1.9-4.4 4.5s1.8 4.4 4.5 4.4c1.9 0 3.4-.9 4-2.4h-2.1c-.4.5-.9.8-1.8.8-1.3 0-2.1-.7-2.2-2h6.3c.1-.3.1-.6.1-.9 0-2.6-1.7-4.4-4.4-4.4m-2 3.5c.2-1.1 1-1.8 2.1-1.8s1.9.7 2.1 1.8z" />
-          </svg>
-        );
-      case 'Upwork':
-        return (
-          <svg viewBox="0 0 24 24" className="w-4 h-4 fill-current text-emerald-300" aria-hidden="true">
-            <path d="M17.47 6.07a4.54 4.54 0 0 0-4.38 3.69 19.9 19.9 0 0 1-2.28-4.9H8.55v6.48a2.14 2.14 0 1 1-4.28 0V4.86H2v6.48a4.41 4.41 0 1 0 8.82 0V10.2a19.6 19.6 0 0 0 1.54 2.81l-1.3 6.13h2.32l.94-4.43a4.54 4.54 0 1 0 3.15-8.64m0 6.82a2.28 2.28 0 0 1-1.77-.84l.13-.6c.3-1.41 1.07-3.11 1.64-3.11a2.28 2.28 0 1 1 0 4.55" />
-          </svg>
-        );
-      case 'Contra':
-      default:
-        return (
-          <svg viewBox="0 0 24 24" className="w-4 h-4 fill-current text-amber-300" aria-hidden="true">
-            <path d="M12 2.5 14.7 9.3 21.5 12l-6.8 2.7L12 21.5l-2.7-6.8L2.5 12l6.8-2.7z" />
           </svg>
         );
     }

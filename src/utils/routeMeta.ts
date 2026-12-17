@@ -17,31 +17,31 @@ export interface RouteMeta {
 export const HOME_FAQS = [
   {
     q: 'What is a Shopify CRO audit?',
-    a: 'A Shopify CRO audit is a conversion diagnostic that pinpoints exactly where shoppers drop off between landing on your store and completing checkout. I combine a mobile UX review of your homepage, product pages, and cart drawer with Shopify Analytics, Google Analytics 4 (GA4), and Microsoft Clarity heatmaps. You get a prioritized fix list backed by real session, add-to-cart, and checkout data rather than guesswork.'
+    a: 'It is a full review of your mobile storefront, Shopify Analytics, GA4, and Clarity data to spot where shoppers drop off and give you a clear fix list.'
   },
   {
     q: "How can I increase my Shopify store's conversion rate?",
-    a: 'You increase your Shopify conversion rate by fixing friction above the fold on mobile, clarifying product value, speeding up slow Liquid sections, and streamlining the cart drawer. Most DTC brands lose buyers because variant selectors, shipping clarity, and trust proof are buried below the scroll or slowed down by bloated apps. Paired with GA4 funnel tracking and automated Klaviyo recovery flows, clean Shopify 2.0 or Replo layouts turn existing ad traffic into more completed orders.'
+    a: 'Fix above-the-fold mobile friction, speed up slow theme code, clarify shipping and trust proof, and use clean Shopify 2.0, Replo, and Klaviyo cart recovery flows.'
   },
   {
     q: 'Why is my Shopify store getting traffic but no sales?',
-    a: 'Getting traffic without sales usually happens when ad clicks land on a slow or confusing product page that fails to build trust in the first five seconds. Hidden shipping costs, weak mobile layout hierarchy, broken cart drawers, and missing social proof cause visitors to bounce before adding to cart. Auditing Shopify Analytics alongside GA4 and Clarity session recordings reveals the exact page element leaking those shoppers.'
+    a: 'Visitors usually leave when ads land on slow or unclear product pages with weak trust proof, hidden shipping fees, or confusing mobile buy boxes.'
   },
   {
     q: 'Which Shopify themes and page builders do you work with?',
-    a: 'I work with Shopify and Shopify Plus stores across Shopify 2.0 themes, custom Liquid sections, Replo, GemPages, PageFly, and Shogun. Whether you run Dawn, Prestige, Impulse, or a bespoke storefront, I build clean, modular sections that match your brand and load fast on mobile. Every template stays easy for your team to update inside the Shopify Theme Editor without touching code.'
+    a: 'I work with Shopify and Shopify Plus across Shopify 2.0 themes (Dawn, Prestige, Impulse), custom Liquid, Replo, GemPages, PageFly, and Shogun—all easy to edit without code.'
   },
   {
     q: 'Will my store go offline during a redesign?',
-    a: 'No, all work is built in a duplicate staging theme and published only after testing. Your live checkout, inventory, orders, and customer traffic remain completely uninterrupted while we design and build the upgrades. Once you inspect and approve the staging preview across desktop and mobile devices, we push the new theme live cleanly.'
+    a: 'No. Everything is built and tested in a duplicate staging theme first, so your live checkout, orders, and traffic stay untouched until you approve the launch.'
   },
   {
     q: 'How much does Shopify CRO or a store redesign cost?',
-    a: 'Project pricing depends on scope—whether you need a focused CRO audit, a high-converting Replo landing page, or a complete Shopify 2.0 store redesign. After inspecting your store URL and conversion bottlenecks, I share a fixed milestone quote with clear deliverables before any work starts. Request a free Shopify CRO audit or book a call to get an exact breakdown for your store.'
+    a: 'Pricing depends on scope—from a CRO audit or Replo landing page to a full Shopify 2.0 redesign. After reviewing your store URL, I send a clear fixed quote.'
   },
   {
     q: 'How do I get started?',
-    a: 'Send your store URL for a free CRO audit or book a free call. I will review your mobile storefront alongside key funnel metrics and follow up directly with clear, actionable next steps you can implement right away or have me build for you.'
+    a: "Send your store URL for a free CRO audit or book a call. I'll review your mobile storefront and funnel metrics and reply with clear next steps."
   }
 ];
 
